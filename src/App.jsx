@@ -1,11 +1,9 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Braces,
-  Check,
   Cloud,
   Gauge,
   Layers3,
@@ -28,43 +26,80 @@ const contactEmail = 'hello@ranfurly.us'
 const whatsappUrl = 'https://wa.me/14089155585'
 const address = '2880 Zanker Rd, San Jose, CA 95134, USA'
 const servicePillarIcons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3]
+const homeServiceCards = [
+  { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.', highlights: ['Custom apps', 'SaaS & MVPs', 'APIs'] },
+  { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.', highlights: ['AI features', 'Document AI', 'Automation'] },
+  { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.', highlights: ['Cloud deploys', 'Containers', 'CI/CD'] },
+  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.', highlights: ['Secure builds', 'Security partner', 'Remediation'] },
+  { title: 'Product Quality & Support', description: 'Test, modernize, troubleshoot, and maintain applications as your users and requirements change.', highlights: ['Testing', 'Modernization', 'Maintenance'] },
+]
 
 const engagements = [
   {
     need: 'Launch an MVP or SaaS product',
-    heading: 'Turn a clear idea into a working product.',
-    description: 'We build custom full-stack applications, from the user interface and backend to databases, authentication, and integrations, with a practical route from MVP to launch.',
-    capabilities: ['Full-stack web apps', 'SaaS MVPs', 'APIs & databases'],
+    category: 'PRODUCT DEVELOPMENT',
+    heading: 'Turn your idea into a product people can use.',
+    description: 'We design and develop custom software, from the interface and backend to databases, authentication, and third-party integrations. Whether you’re validating an idea with an MVP or building a SaaS platform, we take it from clear requirements toward a production-ready release.',
+    deliverables: ['Full-stack web applications', 'SaaS platforms and MVPs', 'Backend systems and APIs', 'Database architecture and integrations', 'Authentication and user management', 'Third-party and payment integrations'],
+    technologyGroups: [
+      { label: 'Frontend & mobile', tools: ['TypeScript', 'React.js', 'Next.js', 'React Native'] },
+      { label: 'Backend & data', tools: ['Node.js', 'PostgreSQL', 'Prisma', 'Supabase Auth'] },
+    ],
   },
   {
-    need: 'Add AI to a web product',
-    heading: 'Make AI part of the product people use.',
-    description: 'Build AI software and SaaS into a complete application, connecting intelligent features with the workflows, data, and services around them.',
-    capabilities: ['AI applications', 'AI SaaS', 'Full-stack integration'],
+    need: 'Add AI to an existing product',
+    category: 'AI & PRODUCT INTEGRATION',
+    heading: 'Make AI useful inside the product you already have.',
+    description: 'We connect AI capabilities to your product’s workflows, data, and existing services. Start with a clear user or business need, then shape a practical feature or document workflow that fits your application.',
+    deliverables: ['AI-powered product features', 'LLM and API integrations', 'Document processing workflows', 'Connected tools and business data', 'Review and exception handling', 'Application integration and deployment'],
+    technologyGroups: [
+      { label: 'Application', tools: ['TypeScript', 'React.js', 'Node.js', 'Python'] },
+      { label: 'Data & search', tools: ['PostgreSQL', 'Typesense', 'Firebase'] },
+    ],
   },
   {
     need: 'Containerize an existing application',
-    heading: 'Make the app portable and predictable.',
-    description: 'Create or repair Dockerfiles and Compose setups, resolve image and runtime issues, and prepare an application to run consistently across environments.',
-    capabilities: ['Docker', 'Docker Compose', 'Troubleshooting'],
+    category: 'CONTAINER ENGINEERING',
+    heading: 'Make your application easier to run consistently.',
+    description: 'We package your existing application into containers, resolve build and runtime issues, and document how to run it across development and deployment environments.',
+    deliverables: ['Dockerfiles and Compose configuration', 'Application and service containers', 'Environment and dependency setup', 'Image build and runtime troubleshooting', 'Deployment-ready configuration', 'Run instructions and handover notes'],
+    technologyGroups: [
+      { label: 'Containers', tools: ['Docker', 'Kubernetes'] },
+      { label: 'Application & delivery', tools: ['Node.js', 'GitHub Actions', 'GitHub'] },
+    ],
   },
   {
     need: 'Automate builds and deployments',
-    heading: 'Ship changes through a repeatable pipeline.',
-    description: 'Set up CI/CD so code changes can build, test, and deploy consistently. Get practical configuration and handover notes for your team.',
-    capabilities: ['GitHub Actions', 'GitLab CI', 'Jenkins'],
+    category: 'CI/CD & RELEASES',
+    heading: 'Move each change through a clear, repeatable release process.',
+    description: 'We configure delivery pipelines that automate the agreed build, validation, and deployment steps. Your team gets a more consistent route from code change to release, with clear setup and handover.',
+    deliverables: ['Automated build and release workflows', 'Test and quality checks in the pipeline', 'Deployment steps and environment configuration', 'Repository and secret configuration', 'Failure visibility and troubleshooting', 'Pipeline documentation and team handover'],
+    technologyGroups: [
+      { label: 'CI/CD & repositories', tools: ['GitHub Actions', 'GitHub', 'Turborepo'] },
+      { label: 'Testing & quality', tools: ['Playwright', 'QASE', 'Postman'] },
+    ],
   },
   {
     need: 'Deploy to cloud or Kubernetes',
-    heading: 'Run your application on dependable infrastructure.',
-    description: 'Set up cloud environments and container deployments across AWS, Azure, GCP, or VPS platforms, including Kubernetes when the project calls for it.',
-    capabilities: ['AWS · Azure · GCP', 'Kubernetes', 'Terraform'],
+    category: 'CLOUD & INFRASTRUCTURE',
+    heading: 'Put your application on infrastructure built for its needs.',
+    description: 'We prepare cloud environments and container deployments around your application, operations, and delivery requirements. Cloud, Kubernetes, and infrastructure-as-code choices are scoped to the project.',
+    deliverables: ['Cloud architecture and environment setup', 'Application deployment and migration', 'Docker and Kubernetes configuration', 'Infrastructure as code', 'Production verification and documentation', 'Monitoring and maintenance planning'],
+    technologyGroups: [
+      { label: 'Cloud platforms', tools: ['AWS', 'Microsoft Azure', 'Google Cloud Platform'] },
+      { label: 'Infrastructure & delivery', tools: ['Docker', 'Kubernetes', 'Terraform', 'Vercel'] },
+    ],
   },
   {
     need: 'Resolve a delivery or infrastructure issue',
-    heading: 'Find the blocker. Fix the right layer.',
-    description: 'Diagnose problems across Docker, Kubernetes, Terraform, cloud configuration, CI/CD, SSL, and server setup, then make the next steps clear.',
-    capabilities: ['DevOps consulting', 'Cloud troubleshooting', 'Linux systems'],
+    category: 'TROUBLESHOOTING & RELIABILITY',
+    heading: 'Find what’s blocking delivery and fix the right layer.',
+    description: 'We investigate application delivery and infrastructure problems, identify the affected layer, and work through an agreed fix. You get a clear account of what changed and practical next steps for your team.',
+    deliverables: ['Issue diagnosis across app and infrastructure', 'Docker, Kubernetes, and CI/CD troubleshooting', 'Cloud and configuration fixes', 'Targeted reliability improvements', 'Verification of the agreed resolution', 'Technical notes and recommended next steps'],
+    technologyGroups: [
+      { label: 'Operations & infrastructure', tools: ['Docker', 'Kubernetes', 'Terraform', 'Sentry'] },
+      { label: 'Delivery & data', tools: ['GitHub Actions', 'PostgreSQL', 'Vercel'] },
+    ],
   },
 ]
 
@@ -113,62 +148,50 @@ const technologyLogoBase = 'https://cdn.prod.website-files.com/65d8a073ff21367ff
 const steps = [
   {
     title: 'A dedicated engineering team',
-    description: 'A consistent team of engineers works around your goals, context, and delivery needs from kickoff through launch.',
+    description: 'A consistent team learns your context and owns delivery through agreed milestones.',
   },
   {
-    title: 'Direct communication with clients',
-    description: 'Talk directly with the people shaping and building your product. Questions, decisions, and feedback stay close to the work.',
+    title: 'Direct access to your engineers',
+    description: 'Speak with the people doing the work, so questions and decisions stay close to implementation.',
   },
   {
-    title: 'Transparent milestones and delivery',
-    description: 'See the scope, priorities, checkpoints, and progress clearly, with working reviews along the way.',
+    title: 'Visible milestones',
+    description: 'Follow clear scope, regular working reviews, and progress at every checkpoint.',
   },
   {
-    title: 'Custom solutions, built for your business',
-    description: 'We design around your users and processes instead of squeezing your needs into a generic template.',
+    title: 'Built around your business',
+    description: 'Software shaped for your users, workflows, and goals.',
   },
   {
-    title: 'Support after launch',
-    description: 'Keep the product dependable with technical support, maintenance, and a clear path for future improvements.',
+    title: 'Support beyond launch',
+    description: 'Ongoing maintenance and technical support help your product evolve with changing needs.',
   },
 ]
 
 const differentiators = [
   {
-    number: '01',
     title: 'AI-First Engineering',
-    description: 'We use AI where it creates real value: intelligent applications, automated workflows, AI-assisted engineering, and smarter business operations.',
-    Icon: Sparkles,
+    description: 'We add AI when it solves a real product or operations need—from intelligent features to document workflows and automation.',
   },
   {
-    number: '02',
     title: 'Systems That Scale',
-    description: 'We build connected, maintainable systems designed to adapt as your business grows, not isolated apps that solve only today’s problems.',
-    Icon: Network,
+    description: 'We connect products, backends, and infrastructure with maintainable foundations that can evolve as usage and needs grow.',
   },
   {
-    number: '03',
     title: 'Faster, Smarter Delivery',
-    description: 'Experienced engineering and AI-powered workflows reduce repetitive work, accelerate delivery, and keep quality in view.',
-    Icon: Gauge,
+    description: 'Clear milestones and thoughtful automation reduce repeat work and keep progress visible through release.',
   },
   {
-    number: '04',
     title: 'Business-Driven Engineering',
-    description: 'We start with your business goals, find the right technical approach, and build around outcomes that matter to customers and operations.',
-    Icon: Target,
+    description: 'We start with the business goal and user need, then shape the technical work around your priorities and constraints.',
   },
   {
-    number: '05',
     title: 'End-to-End Delivery',
-    description: 'Architecture, development, integrations, security, cloud infrastructure, and deployment come together with one engineering partner.',
-    Icon: Layers3,
+    description: 'One engineering partner connects discovery, application development, integrations, cloud deployment, and ongoing support.',
   },
   {
-    number: '06',
     title: 'Security-Conscious Development',
-    description: 'Through our collaboration with SecurityWall, we bring security expertise into development to help identify risks and build more resilient applications.',
-    Icon: ShieldCheck,
+    description: 'We build with security in mind and coordinate with SecurityWall.co when a project calls for specialist security expertise.',
     featured: true,
   },
 ]
@@ -225,7 +248,6 @@ function Header() {
                 <div className="services-menu__footer"><p><strong>Not sure what you need?</strong> Tell us what you’re trying to build or improve. We’ll help identify the right approach.</p><a className="button button--small" href="/contact" onClick={() => { setServicesOpen(false); closeMenu() }}>Discuss your project <ArrowRight size={15} aria-hidden="true" /></a></div>
               </div>}
             </div>
-            <a href="/#work" onClick={closeMenu}>Work</a>
             <a href="/#why-ranfurly" onClick={closeMenu}>About</a>
             <a className="button button--small" href="/contact" onClick={closeMenu}>
               Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
@@ -238,43 +260,110 @@ function Header() {
 }
 
 function HeroArt() {
+  const cardRef = useRef(null)
+  const manualPauseUntil = useRef(0)
+  const keyboardFocusWithin = useRef(false)
+  const pointerWithin = useRef(false)
+  const [activeNode, setActiveNode] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
+  const [hasEntered, setHasEntered] = useState(false)
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  const nodes = [
+    { label: 'Software', Icon: Braces, description: 'Applications, platforms, and APIs built around your business and the people who use them.' },
+    { label: 'AI & Automation', Icon: Sparkles, description: 'Useful AI features and automated workflows connected to real business operations.' },
+    { label: 'Cloud & DevOps', Icon: Cloud, description: 'Cloud foundations and delivery pipelines that keep products ready to run and evolve.' },
+    { label: 'Security', Icon: ShieldCheck, description: 'Security-minded engineering, with specialist support coordinated when a project calls for it.' },
+  ]
+
+  useEffect(() => {
+    const element = cardRef.current
+    if (!element) return undefined
+    if (!('IntersectionObserver' in window)) {
+      setIsVisible(true)
+      setHasEntered(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting)
+      if (entry.isIntersecting) setHasEntered(true)
+    }, { threshold: 0.15 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!isVisible || prefersReducedMotion) return undefined
+    const interval = window.setInterval(() => {
+      if (!keyboardFocusWithin.current && !pointerWithin.current && Date.now() >= manualPauseUntil.current) {
+        setActiveNode((active) => (active + 1) % nodes.length)
+      }
+    }, 3600)
+    return () => window.clearInterval(interval)
+  }, [isVisible, prefersReducedMotion, nodes.length])
+
+  function selectNode(index) {
+    setActiveNode(index)
+    manualPauseUntil.current = Date.now() + 8000
+  }
+  const ActiveIcon = nodes[activeNode].Icon
+
   return (
-    <div className="hero-art" role="img" aria-label="RanFurly's delivery lifecycle: plan, design, build, integrate, secure, deploy, and maintain.">
+    <div className="hero-art">
       <div className="hero-art__glow" />
-      <div className="delivery-card">
-        <div className="delivery-card__top">
-          <span className="delivery-card__mark"><span>R</span></span>
-          <span className="delivery-card__eyebrow">End-to-end engineering</span>
-          <span className="delivery-card__index">RF / 001</span>
+      <div ref={cardRef} className={`delivery-card${hasEntered ? ' delivery-card--entered' : ''}${!isVisible ? ' delivery-card--paused' : ''}`}>
+        <div className="engineering-card__headline">
+          <span className="delivery-card__overline">One team across the lifecycle</span>
+          <h2>From idea <em>to in use.</em></h2>
         </div>
-        <div className="delivery-card__title-row">
-          <div>
-            <span className="delivery-card__overline">One team across the lifecycle</span>
-            <h2>From idea<br />to <em>in use.</em></h2>
-          </div>
-          <div className="delivery-card__orbit" aria-hidden="true">
-            <span className="delivery-card__orbit-core">R</span>
-            <i className="delivery-card__orbit-node delivery-card__orbit-node--one"><Braces /></i>
-            <i className="delivery-card__orbit-node delivery-card__orbit-node--two"><Sparkles /></i>
-            <i className="delivery-card__orbit-node delivery-card__orbit-node--three"><Network /></i>
-          </div>
-        </div>
-        <div className="delivery-card__rule" />
-        <div className="delivery-card__flow-label"><span>THE DELIVERY PATH</span><span>01 — 07</span></div>
-        <div className="delivery-flow">
-          {['Plan', 'Design', 'Build', 'Integrate', 'Secure', 'Deploy', 'Maintain'].map((item, index) => (
-            <span className={index === 4 ? 'delivery-flow__item delivery-flow__item--secure' : 'delivery-flow__item'} key={item}>
-              {item}
-            </span>
+        <div
+          className={`engineering-network engineering-network--active-${activeNode}`}
+          role="group"
+          aria-label="Interactive engineering disciplines"
+          onMouseEnter={() => { pointerWithin.current = true }}
+          onMouseLeave={() => {
+            pointerWithin.current = false
+            manualPauseUntil.current = Date.now() + 1000
+          }}
+          onFocusCapture={() => { keyboardFocusWithin.current = true }}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              keyboardFocusWithin.current = false
+              manualPauseUntil.current = Date.now() + 1000
+            }
+          }}
+        >
+          <svg className="engineering-network__lines" viewBox="0 0 380 280" aria-hidden="true" focusable="false">
+            <path className="network-line network-line--software" d="M190 112 C190 95 190 78 190 62" />
+            <path className="network-line network-line--travel network-line--software" d="M190 112 C190 95 190 78 190 62" />
+            <path className="network-line network-line--delay-1 network-line--ai" d="M218 140 C248 140 283 140 315 140" />
+            <path className="network-line network-line--travel network-line--delay-1 network-line--ai" d="M218 140 C248 140 283 140 315 140" />
+            <path className="network-line network-line--delay-2 network-line--cloud" d="M190 168 C190 185 190 202 190 218" />
+            <path className="network-line network-line--travel network-line--delay-2 network-line--cloud" d="M190 168 C190 185 190 202 190 218" />
+            <path className="network-line network-line--delay-3 network-line--security" d="M162 140 C132 140 97 140 65 140" />
+            <path className="network-line network-line--travel network-line--delay-3 network-line--security" d="M162 140 C132 140 97 140 65 140" />
+          </svg>
+          <span className="engineering-network__center" aria-hidden="true">R</span>
+          {nodes.map(({ label, Icon }, index) => (
+            <button
+              className={`engineering-node engineering-node--${index}${activeNode === index ? ' engineering-node--active' : ''}`}
+              key={label}
+              type="button"
+              aria-label={`${label}: ${nodes[index].description}`}
+              aria-pressed={activeNode === index}
+              onMouseEnter={() => selectNode(index)}
+              onFocus={() => selectNode(index)}
+              onClick={() => selectNode(index)}
+            >
+              <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+              <span>{label}</span>
+            </button>
           ))}
         </div>
-        <div className="delivery-card__bottom">
-          <span><Check size={14} aria-hidden="true" /> Product-minded</span>
-          <span><Layers3 size={14} aria-hidden="true" /> Built to scale</span>
+        <div className="engineering-card__detail" aria-live="off" aria-atomic="true">
+          <span className="engineering-card__detail-icon"><ActiveIcon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
+          <div><span className="engineering-card__detail-label">{nodes[activeNode].label}</span><p>{nodes[activeNode].description}</p></div>
         </div>
       </div>
-      <span className="hero-art__orbit-label hero-art__orbit-label--top">Software</span>
-      <span className="hero-art__orbit-label hero-art__orbit-label--bottom">AI · Cloud · Security</span>
     </div>
   )
 }
@@ -287,13 +376,13 @@ function Hero() {
           <p className="eyebrow"><span /> Your end-to-end engineering partner</p>
           <h1>We build software that moves businesses <em>forward.</em></h1>
           <p className="hero__intro">
-            RanFurly designs and develops custom software, SaaS platforms, AI-powered applications, and cloud infrastructure for startups and growing businesses. From your first MVP to complex business systems, we turn ideas into reliable products.
+            RanFurly designs and builds custom software, SaaS platforms, AI-powered applications and cloud infrastructure. From your first MVP to complex business systems, we bring the engineering together to build, deploy and maintain reliable products.
           </p>
           <div className="hero__actions">
             <a className="button" href="/contact">
               Discuss Your Project <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a className="text-link" href="#work">Explore Our Work <ArrowDown size={15} aria-hidden="true" /></a>
+            <a className="text-link" href="#services">Explore Services <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
           <p className="hero__note">Plan · Design · Build · Integrate · Secure · Deploy · Maintain</p>
         </div>
@@ -303,34 +392,22 @@ function Hero() {
   )
 }
 
-function ExpertiseStrip() {
-  const items = ['Software engineering', 'AI & automation', 'Cloud & DevOps', 'Security-minded delivery']
-  return (
-    <div className="expertise-strip">
-      <div className="container expertise-strip__inner">
-        <span className="expertise-strip__label">Built around your next step</span>
-        {items.map((item) => <span className="expertise-strip__item" key={item}>{item}</span>)}
-      </div>
-    </div>
-  )
-}
-
 function Engagements() {
   const [selected, setSelected] = useState(0)
   const engagement = engagements[selected]
+  const EngagementIcon = [Layers3, Sparkles, Braces, Network, Cloud, Gauge][selected]
 
   return (
     <section className="engagements section" id="delivery" aria-labelledby="engagements-heading">
       <div className="container">
         <div className="engagements__heading">
           <p className="eyebrow"><span /> How we help</p>
-          <h2 id="engagements-heading">Where we show up.<br /><em>And deliver.</em></h2>
+          <h2 id="engagements-heading">From your next challenge<br />to a <em>working solution.</em></h2>
         </div>
         <div className="engagement-console">
           <div className="engagement-console__bar">
             <span className="engagement-console__dots" aria-hidden="true"><i /><i /><i /></span>
             <span>RANFURLY / DELIVERY CAPABILITIES</span>
-            <span className="engagement-console__code">01—06</span>
           </div>
           <div className="engagement-console__body">
             <div className="engagement-picker" role="group" aria-label="Choose a project need">
@@ -344,38 +421,58 @@ function Engagements() {
                   aria-controls="engagement-detail"
                   onClick={() => setSelected(index)}
                 >
-                  <span className="engagement-option__number">0{index + 1}</span>
                   <span>{item.need}</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
               ))}
             </div>
-            <article className="engagement-detail" id="engagement-detail" aria-live="polite">
-              <span className="engagement-detail__eyebrow">SELECTED ENGAGEMENT / 0{selected + 1}</span>
+            <article className="engagement-detail" id="engagement-detail" key={selected} aria-live="polite">
+              <div className="engagement-detail__top">
+                <span className="engagement-detail__eyebrow">SELECTED CAPABILITY / {engagement.category}</span>
+                <span className="engagement-detail__icon"><EngagementIcon size={21} strokeWidth={1.7} aria-hidden="true" /></span>
+              </div>
               <h3>{engagement.heading}</h3>
               <p>{engagement.description}</p>
-              <ul className="engagement-tags">
-                {engagement.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
-              </ul>
+              <div className="engagement-detail__deliverables">
+                <h4>What we deliver</h4>
+                <ul>{engagement.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
               <a href="/contact" className="engagement-detail__link">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></a>
             </article>
           </div>
-        </div>
-        <div className="engagement-stack" aria-label="Technology stack">
-          {technologyStack.map((technology) => (
-            <span className="technology-badge" key={technology.name}>
-              <img
-                className={technology.monochrome ? 'technology-badge__logo technology-badge__logo--monochrome' : 'technology-badge__logo'}
-                src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                onError={(event) => { event.currentTarget.style.display = 'none' }}
-              />
-              <span>{technology.name}</span>
-            </span>
-          ))}
+          <div className="engagement-stack" aria-label="Selected technologies">
+            <div className="engagement-stack__heading">
+              <span>Selected technologies</span>
+              <p>Chosen to fit your project</p>
+            </div>
+            <div className="engagement-stack__groups">
+              {engagement.technologyGroups.map((group) => (
+                <div className="engagement-stack__group" key={group.label}>
+                  <h4>{group.label}</h4>
+                  <div className="engagement-stack__tools">
+                    {group.tools.map((name) => {
+                      const technology = technologyStack.find((item) => item.name === name)
+                      if (!technology) return null
+                      return (
+                        <span className="technology-badge" key={technology.name}>
+                          <img
+                            className={technology.monochrome ? 'technology-badge__logo technology-badge__logo--monochrome' : 'technology-badge__logo'}
+                            src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
+                            onError={(event) => { event.currentTarget.style.display = 'none' }}
+                          />
+                          <span>{technology.name}</span>
+                        </span>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -388,29 +485,29 @@ function Services() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <p className="eyebrow"><span /> How we can help</p>
-            <h2>From the first idea to a <em>secure, production-ready product.</em></h2>
+            <p className="eyebrow"><span /> Engineering capabilities</p>
+            <h2>Engineering for the <em>full product journey.</em></h2>
           </div>
-          <p>Explore five connected capabilities, from software and AI to cloud infrastructure, secure engineering, and long-term product support.</p>
+          <p>From the first release to scaling, security, and ongoing improvement, bring the essential engineering together with one team.</p>
         </div>
         <div className="service-grid">
           {servicePillars.map((pillar, index) => {
             const Icon = servicePillarIcons[index]
+            const card = homeServiceCards[index]
             return <article className="service-card" key={pillar.slug}>
               <div className="service-card__top">
-                <div className={`service-card__icon service-card__icon--${['sage', 'sky', 'sand'][index % 3]}`}><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></div>
-                <span className="service-card__number">{pillar.number} / 05</span>
+                <div className="service-card__icon"><Icon size={21} strokeWidth={1.7} aria-hidden="true" /></div>
+                <h3>{card.title}</h3>
               </div>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.intro}</p>
+              <p>{card.description}</p>
               <ul className="service-card__capabilities">
-                {pillar.services.slice(0, 3).map(([name, slug]) => <li key={slug}>{name}</li>)}
+                {card.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>
               <a className="service-card__link" href={servicePath(pillar.slug)}>Explore this pillar <ArrowUpRight size={15} aria-hidden="true" /></a>
             </article>
           })}
         </div>
-        <p className="services-footnote"><span>✳</span> <a href="/services">Browse all 35 service areas and find where to start.</a></p>
+        <p className="services-footnote"><span aria-hidden="true">✳</span> <a href="/services">Explore all five service pillars <ArrowRight size={14} aria-hidden="true" /></a></p>
       </div>
     </section>
   )
@@ -422,29 +519,18 @@ function WhyRanFurly() {
       <div className="container">
         <div className="why__heading">
           <p className="why__kicker">RANFURLY <span>/</span> OUR DIFFERENCE</p>
-          <h2 id="why-heading">Why RanFurly</h2>
-          <p>Engineering beyond the ordinary. Built to deliver, designed to scale.</p>
+          <div className="why__heading-row">
+            <h2 id="why-heading">Why RanFurly</h2>
+            <p>Clear ownership, practical engineering, and your business goals in view at every stage.</p>
+          </div>
         </div>
         <div className="why-grid">
-          {differentiators.map(({ number, title, description, Icon, featured }) => (
-            <article className={`why-card${featured ? ' why-card--featured' : ''}`} key={number}>
-              <div className="why-card__top">
-                <span className="why-card__icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-                <span className="why-card__number">{number}</span>
-              </div>
+          {differentiators.map(({ title, description, featured }) => (
+            <article className={`why-card${featured ? ' why-card--featured' : ''}`} key={title}>
               <h3>{title}</h3>
               <p>{description}</p>
             </article>
           ))}
-        </div>
-        <div className="why-next">
-          <span className="why-next__number">07</span>
-          <div className="why-next__copy">
-            <span className="why-next__kicker">BUILT FOR WHAT’S NEXT</span>
-            <h3>Stay adaptable as technology moves.</h3>
-            <p>We help businesses adopt modern architectures, AI capabilities, and automation to stay ready for what’s ahead.</p>
-          </div>
-          <a className="why-next__link" href="/contact">Build what’s next <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
@@ -458,7 +544,7 @@ function Approach() {
         <div className="approach__intro">
           <p className="eyebrow"><span /> A clear way forward</p>
           <h2>From idea<br />to <em>in use.</em></h2>
-          <p>Work with a dedicated engineering team from discovery through launch. You communicate directly with the people building your product, while priorities, decisions, and progress stay visible at every milestone.</p>
+          <p>A dedicated engineering team works directly with you from discovery through launch. Clear milestones keep priorities and progress visible, with support as your product evolves.</p>
           <a className="text-link" href="/contact">Talk through a project <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
         <div className="steps-list">
@@ -466,34 +552,8 @@ function Approach() {
             <article className="step" key={step.title}>
               <span className="step__number">0{index + 1}</span>
               <div><h3>{step.title}</h3><p>{step.description}</p></div>
-              <ArrowUpRight className="step__arrow" size={18} aria-hidden="true" />
             </article>
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Work() {
-  return (
-    <section className="section work" id="work">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow"><span /> Selected work</p>
-            <h2>Thoughtful work,<br /><em>real outcomes.</em></h2>
-          </div>
-          <p>Every project story should be grounded in what was actually built and approved for sharing.</p>
-        </div>
-        <div className="work-panel">
-          <div className="work-panel__symbol" aria-hidden="true"><Layers3 size={32} strokeWidth={1.2} /></div>
-          <div>
-            <span className="work-panel__eyebrow">Case studies in progress</span>
-            <h3>Real projects.<br />Clear stories.</h3>
-            <p>We’re preparing a small set of detailed case studies from real project records. Soon, you’ll be able to explore the challenge, the work, and the verified results behind each one.</p>
-          </div>
-          <div className="work-panel__stamp">Made with<br /><strong>intention</strong> ✳</div>
         </div>
       </div>
     </section>
@@ -527,7 +587,6 @@ function Footer() {
             <a href="/services">Services</a>
             <a href="/#why-ranfurly">Why RanFurly</a>
             <a href="/#approach">Approach</a>
-            <a href="/#work">Work</a>
             <a href="/contact">Contact</a>
             <a href={fiverrUrl} target="_blank" rel="noreferrer">Fiverr <ArrowUpRight size={13} aria-hidden="true" /></a>
           </div>
@@ -685,12 +744,11 @@ export default function App() {
       {isContactPage ? <ContactPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main>
           <Hero />
-          <ExpertiseStrip />
+          <div className="hero-separator" aria-hidden="true" />
           <Engagements />
           <Services />
           <WhyRanFurly />
           <Approach />
-          <Work />
           <Contact />
         </main>
       )}
