@@ -560,40 +560,28 @@ function Approach() {
   )
 }
 
-function Contact() {
-  return (
-    <section className="contact" id="contact">
-      <div className="container contact__inner">
-        <div>
-          <p className="eyebrow"><span /> Have a challenge in mind?</p>
-          <h2>Let’s make the next<br />step <em>clear.</em></h2>
-          <p>Tell us what you’re working on, what’s getting in the way, and what a useful outcome would look like.</p>
-        </div>
-        <a className="button button--lime" href="/contact">
-          Contact RanFurly <ArrowRight size={17} aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  )
-}
-
 function Footer() {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer__main">
-          <Brand footer />
-          <div className="footer__links">
+          <div className="footer__identity">
+            <Brand footer />
+            <p>Custom software, AI, and cloud engineering for growing businesses.</p>
+          </div>
+          <nav className="footer__links" aria-label="Footer navigation">
             <a href="/services">Services</a>
             <a href="/#why-ranfurly">Why RanFurly</a>
             <a href="/#approach">Approach</a>
             <a href="/contact">Contact</a>
             <a href={fiverrUrl} target="_blank" rel="noreferrer">Fiverr <ArrowUpRight size={13} aria-hidden="true" /></a>
-          </div>
+          </nav>
+          <a className="footer__cta" href="/contact">Discuss a project <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} RanFurly Systems</span>
-          <span>Software for what’s next.</span>
+          <span>© {new Date().getFullYear()} RanFurly Systems, Inc.</span>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <span>San Jose, California, USA</span>
         </div>
       </div>
     </footer>
@@ -604,9 +592,11 @@ function ContactDetails() {
   return (
     <aside className="contact-details" aria-label="RanFurly contact details">
       <div className="contact-details__top">
-        <span className="contact-details__label">Reach us directly</span>
+        <span className="contact-details__label">PREFER A DIRECT CONVERSATION?</span>
         <span className="contact-details__spark" aria-hidden="true">✳</span>
       </div>
+      <h2 className="contact-details__heading">Choose the channel that works for you.</h2>
+      <p className="contact-details__intro">Reach out by email or WhatsApp, or find us in San Jose.</p>
       <a className="contact-detail" href={`mailto:${contactEmail}`}>
         <span className="contact-detail__icon"><Mail size={18} aria-hidden="true" /></span>
         <span><small>Email</small><strong>{contactEmail}</strong></span>
@@ -627,7 +617,7 @@ function ContactDetails() {
         <span><small>Location</small><strong>{address}</strong></span>
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>
-      <p className="contact-details__note">Share a little about what you’re building. We’ll take it from there.</p>
+      <p className="contact-details__note">Early ideas and well-defined projects are both welcome.</p>
     </aside>
   )
 }
@@ -665,9 +655,9 @@ function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__heading">
-        <span className="contact-form__step">01 / PROJECT INQUIRY</span>
-        <h2>Tell us what you have in mind.</h2>
-        <p>Give us a little context and we’ll get back to you.</p>
+        <span className="contact-form__step">PROJECT INQUIRY</span>
+        <h2>Tell us what you’re working on.</h2>
+        <p>A few details will help us understand what you need.</p>
       </div>
       <div className="contact-form__grid">
         <label className="form-field">
@@ -675,7 +665,7 @@ function ContactForm() {
           <input name="name" type="text" autoComplete="name" placeholder="Jane Smith" maxLength="100" required />
         </label>
         <label className="form-field">
-          <span>Email address</span>
+          <span>Your email address</span>
           <input name="email" type="email" autoComplete="email" placeholder="jane@company.com" maxLength="254" required />
         </label>
       </div>
@@ -684,15 +674,15 @@ function ContactForm() {
         <input name="company" type="text" autoComplete="organization" placeholder="Your company" maxLength="120" />
       </label>
       <label className="form-field">
-        <span>What would you like to build?</span>
-        <textarea name="message" rows="5" placeholder="A few details about your project, goals, or the challenge you’re solving…" maxLength="5000" required />
+        <span>Project or challenge</span>
+        <textarea name="message" rows="5" placeholder="What are you hoping to build, improve, or solve? Include any goals, timing, or details that might help." maxLength="5000" required />
       </label>
       <div className="contact-form__trap" aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>
         <input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" />
       </div>
       <div className="contact-form__submit-row">
-        <p className="contact-form__privacy">Your details are only used to respond to your inquiry.</p>
+        <p className="contact-form__privacy">We’ll use your details to follow up about your inquiry.</p>
         <button className="button" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Send inquiry'}
           <ArrowRight size={17} aria-hidden="true" />
@@ -712,14 +702,13 @@ function ContactPage() {
         <a className="contact-page__back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to home</a>
         <div className="contact-page__intro">
           <p className="eyebrow"><span /> Start a conversation</p>
-          <h1>Good work starts<br />with a <em>conversation.</em></h1>
-          <p>Tell us where you want to go. We’ll help you find a practical way to get there.</p>
+          <h1>Tell us what<br />you’re <em>working on.</em></h1>
+          <p>Share what you’re building, improving, or trying to solve. We’ll help you identify a practical next step.</p>
         </div>
         <div className="contact-page__grid">
           <ContactDetails />
           <ContactForm />
         </div>
-        <p className="contact-page__address-note">RanFurly Systems, Inc. · {address}</p>
       </div>
     </main>
   )
@@ -749,7 +738,6 @@ export default function App() {
           <Services />
           <WhyRanFurly />
           <Approach />
-          <Contact />
         </main>
       )}
       <Footer />
