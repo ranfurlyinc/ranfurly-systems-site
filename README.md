@@ -27,4 +27,3 @@ Use Node.js 20.19+ or 22.12+ for the current Vite release line. Use `pnpm build`
 - Contact route: the existing Fiverr profile at `fiverr.com/dexecutioner`.
 - Portfolio: intentionally marked in progress until project facts and publication permission are verified.
 
-The site does not say that the company has already been incorporated or that the domain is owned. Verisign RDAP returned no registration record for `ranfurlysystems.com` during the initial check; confirm with a registrar before relying on availability.
