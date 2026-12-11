@@ -1,4 +1,4 @@
-# RanFurly Systems website
+# RanFurly Systems, Inc
 
 React 19 + Vite 8 single-page company website. The app is split into reusable page components, includes a responsive mobile navigation menu, and uses Lucide icons.
 
