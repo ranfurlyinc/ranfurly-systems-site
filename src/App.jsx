@@ -208,7 +208,22 @@ function Brand({ footer = false }) {
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
   const menuCloseTimer = useRef(null)
+
+  useEffect(() => {
+    let previousY = window.scrollY
+    const updateHeader = () => {
+      const currentY = window.scrollY
+      setIsScrolled(currentY > 12)
+      if (currentY < 100 || currentY < previousY - 6) setIsHidden(false)
+      else if (currentY > previousY + 8 && currentY > 180 && !menuOpen && !servicesOpen) setIsHidden(true)
+      previousY = currentY
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [menuOpen, servicesOpen])
 
   const closeMenu = () => setMenuOpen(false)
   const cancelServicesClose = () => window.clearTimeout(menuCloseTimer.current)
@@ -218,7 +233,7 @@ function Header() {
   }
 
   return (
-    <header className="site-header" onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
+    <header className={`site-header${isScrolled ? ' site-header--scrolled' : ''}${isHidden ? ' site-header--hidden' : ''}`} onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
       <div className="container">
         <nav className="nav" aria-label="Main navigation">
           <Brand />
@@ -250,7 +265,7 @@ function Header() {
             </div>
             <a href="/#why-ranfurly" onClick={closeMenu}>About</a>
             <a className="button button--small" href="/contact" onClick={closeMenu}>
-              Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
+              Discuss your project <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </nav>

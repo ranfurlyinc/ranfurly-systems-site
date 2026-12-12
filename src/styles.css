@@ -27,7 +27,11 @@ button { font: inherit; }
 .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
 .topline { height: 5px; background: linear-gradient(90deg, var(--green) 0 72%, var(--lime) 72%); }
 
-.site-header { position: relative; z-index: 10; background: var(--paper); }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); transition: transform .24s ease, background .24s ease; }
+.site-header--hidden { transform: translateY(-110%); }
+.site-header--scrolled { background: transparent; }
+.site-header--scrolled > .container { padding-top: 10px; }
+.site-header--scrolled .nav { min-height: 66px; padding-inline: 20px; border: 1px solid rgba(213,225,216,.9); border-radius: 13px; background: rgba(247,249,246,.93); box-shadow: 0 12px 32px rgba(17,43,31,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 18px var(--display); letter-spacing: -.055em; }
 .brand__mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--lime); background: var(--green); font: 800 22px/1 var(--display); letter-spacing: -.09em; }
@@ -36,6 +40,8 @@ button { font: inherit; }
 .menu-toggle { display: none; border: 0; color: var(--ink); background: transparent; cursor: pointer; }
 .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 0 19px; border: 1px solid transparent; border-radius: 7px; color: #fff; background: var(--green); font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
 .button:hover { transform: translateY(-2px); background: #0f392b; }
+.button svg { transition: transform .2s ease; }
+.button:hover svg { transform: translate(3px, -1px); }
 .button--small { min-height: 43px; padding-inline: 16px; }
 .button--lime { color: var(--green); background: var(--lime); }
 .button--lime:hover { background: #d8f89b; }
@@ -259,6 +265,8 @@ h1 em, h2 em { color: var(--green); font: italic 500 1.02em/1 Georgia, "Times Ne
   .container { width: min(var(--max), calc(100% - 36px)); }
   html { scroll-padding-top: 73px; }
   .nav { min-height: 72px; }
+  .site-header--scrolled > .container { padding-top: 7px; }
+  .site-header--scrolled .nav { min-height: 60px; padding-inline: 14px; border-radius: 11px; }
   .brand { font-size: 16px; }
   .brand__mark { width: 31px; height: 31px; font-size: 21px; }
   .menu-toggle { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 8px; }
