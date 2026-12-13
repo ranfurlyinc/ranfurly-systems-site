@@ -11,11 +11,9 @@ import {
   Folder,
   Layers3,
   LockKeyhole,
-  Mail,
   MapPin,
   Menu,
   Palette,
-  Phone,
   ShieldCheck,
   Sparkles,
   Workflow,
@@ -43,11 +41,11 @@ const heroLifecycleStages = [
   { label: 'Maintain', Icon: Wrench },
 ]
 const homeServiceCards = [
-  { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.', highlights: ['Web applications', 'Mobile applications', 'SaaS products', 'Backend & integrations'] },
-  { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.', highlights: ['Generative AI', 'Agents & LLM integration', 'Document processing', 'n8n & MCP integrations'] },
-  { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.', highlights: ['Cloud architecture', 'Cloud migration', 'Docker & Kubernetes', 'CI/CD & Terraform'] },
-  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.', highlights: ['Secure application design', 'Authentication & access control', 'DevSecOps practices', 'Security assessment coordination'] },
-  { title: 'Product Quality & Support', description: 'Evaluate, improve, troubleshoot, and support applications as your users and requirements change.', highlights: ['Technical discovery', 'Architecture reviews', 'Functional & integration QA', 'Legacy code improvements', 'Performance & reliability', 'Post-launch support'] },
+  { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.' },
+  { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.' },
+  { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.' },
+  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.' },
+  { title: 'Product Quality & Support', description: 'Evaluate, improve, troubleshoot, and support applications as your users and requirements change.' },
 ]
 
 const serviceDeliverables = (pillarIndex, deliverableIndexes) => (
@@ -59,42 +57,38 @@ const serviceDeliverables = (pillarIndex, deliverableIndexes) => (
 const engagements = [
   {
     need: 'Launch an MVP or SaaS product',
-    heading: 'Turn your idea into a product people can use.',
-    description: 'We design and develop custom software, from the interface and backend to databases, authentication, and third-party integrations. Whether you’re validating an idea with an MVP or building a SaaS platform, we take it from clear requirements toward a production-ready release.',
-    deliverables: serviceDeliverables(0, [0, 1, 2, 3, 4, 5, 6]),
+    serviceSlug: 'software-development',
+    heading: 'From first release to a product ready to grow.',
+    description: 'Plan and build an MVP, SaaS platform, web or mobile app, or the backend services that bring your product together.',
+    deliverables: serviceDeliverables(0, [0, 1, 3, 6]),
   },
   {
-    need: 'Add AI to an existing product',
-    heading: 'Make AI useful inside the product you already have.',
-    description: 'We connect AI capabilities to your product’s workflows, data, and existing services. Start with a clear user or business need, then shape a practical feature or document workflow that fits your application.',
-    deliverables: serviceDeliverables(1, [0, 1, 2, 3, 4, 5, 6]),
+    need: 'Add AI or automate a workflow',
+    serviceSlug: 'ai-automation',
+    heading: 'Put AI and automation to work on a real task.',
+    description: 'Add useful AI features to a product or automate information-heavy work across your business systems.',
+    deliverables: serviceDeliverables(1, [0, 1, 2, 4]),
   },
   {
-    need: 'Containerize an existing application',
-    heading: 'Make your application easier to run consistently.',
-    description: 'We package your existing application into containers, resolve build and runtime issues, and document how to run it across development and deployment environments.',
-    deliverables: serviceDeliverables(2, [2, 3, 4, 5, 6]),
+    need: 'Set up cloud or automate delivery',
+    serviceSlug: 'cloud-devops',
+    heading: 'Run and release your software with confidence.',
+    description: 'Set up cloud infrastructure, containerize an application, automate builds and deployments, or troubleshoot a delivery issue.',
+    deliverables: serviceDeliverables(2, [0, 3, 4, 5]),
   },
   {
-    need: 'Automate builds and deployments',
-    heading: 'Move each change through a clear, repeatable release process.',
-    description: 'We configure delivery pipelines that automate the agreed build, validation, and deployment steps. Your team gets a more consistent route from code change to release, with clear setup and handover.',
-    deliverables: serviceDeliverables(2, [0, 4, 5, 6]),
+    need: 'Improve or support existing software',
+    serviceSlug: 'product-quality-support',
+    heading: 'Make your software more reliable and easier to evolve.',
+    description: 'Improve quality with testing, modernization, performance work, troubleshooting, or ongoing maintenance.',
+    deliverables: serviceDeliverables(4, [2, 3, 4, 6]),
   },
   {
-    need: 'Deploy to cloud or Kubernetes',
-    heading: 'Put your application on infrastructure built for its needs.',
-    description: 'We prepare cloud environments and container deployments around your application, operations, and delivery requirements. Cloud, Kubernetes, and infrastructure-as-code choices are scoped to the project.',
-    deliverables: serviceDeliverables(2, [0, 1, 3, 4, 6]),
-  },
-  {
-    need: 'Resolve a delivery or infrastructure issue',
-    heading: 'Find what’s blocking delivery and fix the right layer.',
-    description: 'We investigate application delivery and infrastructure problems, identify the affected layer, and work through an agreed fix. You get a clear account of what changed and practical next steps for your team.',
-    deliverables: [
-      ...serviceDeliverables(2, [6]),
-      ...serviceDeliverables(4, [3, 5, 6]),
-    ],
+    need: 'Strengthen application security',
+    serviceSlug: 'security-engineering',
+    heading: 'Address security as part of the engineering work.',
+    description: 'Review risks and implement practical improvements to application controls, infrastructure, and delivery workflows.',
+    deliverables: serviceDeliverables(3, [0, 1, 4, 5]),
   },
 ]
 
@@ -180,9 +174,9 @@ const differentiators = [
   },
 ]
 
-function Brand({ footer = false }) {
+function Brand() {
   return (
-    <a className={`brand${footer ? ' brand--footer' : ''}`} href="/" aria-label="ranfurly Systems, Inc. home">
+    <a className="brand" href="/" aria-label="ranfurly Systems, Inc. home">
       <img
         className="brand__logo"
         src="/ranfurly-logo-dark.png"
@@ -199,7 +193,10 @@ function Header({ home = false }) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const menuCloseTimer = useRef(null)
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {
+    setMenuOpen(false)
+    setServicesOpen(false)
+  }
   const cancelServicesClose = () => window.clearTimeout(menuCloseTimer.current)
   const scheduleServicesClose = () => {
     cancelServicesClose()
@@ -223,7 +220,7 @@ function Header({ home = false }) {
           </button>
           <div id="primary-navigation" className={`nav__links${menuOpen ? ' nav__links--open' : ''}`}>
             <a href="/" onClick={closeMenu}>Home</a>
-            <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} onMouseEnter={() => { cancelServicesClose(); setServicesOpen(true) }} onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
+            <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { cancelServicesClose(); setServicesOpen(true) } }} onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
               <button className="nav-services__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((open) => !open)}>Services <ChevronDown size={15} aria-hidden="true" /></button>
               {servicesOpen && <div className="services-menu" id="services-mega-menu">
                 <div className="services-menu__intro"><div><p>Explore our engineering capabilities, from the first product idea to production and ongoing support.</p></div><a href="/services" onClick={() => { setServicesOpen(false); closeMenu() }}>All services <ArrowUpRight size={15} aria-hidden="true" /></a></div>
@@ -238,7 +235,6 @@ function Header({ home = false }) {
               </div>}
             </div>
             <a href="/approach" onClick={closeMenu}>Approach</a>
-            <a href="/#why-ranfurly" onClick={closeMenu}>About</a>
             <a className="button button--small" href="/contact" onClick={closeMenu}>
               Discuss a Project <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -274,7 +270,7 @@ function Hero() {
 
 function LifecycleBand() {
   return (
-    <section className="lifecycle-band" aria-label="Ranfurly's seven-stage delivery lifecycle">
+    <div className="lifecycle-band" role="group" aria-label="Ranfurly's seven-stage delivery lifecycle" data-reveal>
       <div className="container lifecycle-band__inner">
         <p className="lifecycle-band__eyebrow">The delivery lifecycle</p>
         <div className="lifecycle-band__flow">
@@ -289,7 +285,7 @@ function LifecycleBand() {
           </ol>
         </div>
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -306,7 +302,7 @@ function MetricsBand() {
       <div className="container">
         <ul className="metrics-band__grid">
           {metrics.map(({ value, label }) => (
-            <li className="metrics-band__item" key={label}>
+            <li className="metrics-band__item" key={label} data-reveal>
               <span className="metrics-band__value" aria-label={`${value}+`}>{value}<span className="metrics-band__suffix" aria-hidden="true">+</span></span>
               <span className="metrics-band__label">{label}</span>
             </li>
@@ -320,6 +316,7 @@ function MetricsBand() {
 function Engagements() {
   const [selected, setSelected] = useState(0)
   const engagement = engagements[selected]
+  const relatedService = servicePillars.find((item) => item.slug === engagement.serviceSlug)
 
   return (
     <section className="engagements section" id="delivery" aria-labelledby="engagements-heading" data-reveal>
@@ -359,7 +356,10 @@ function Engagements() {
                 <h4>What we deliver</h4>
                 <ul>{engagement.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
-              <a href="/contact" className="engagement-detail__link">Talk to an Expert <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <div className="engagement-detail__actions">
+                {relatedService && <a href={servicePath(relatedService.slug)} className="engagement-detail__link engagement-detail__link--service">Explore {relatedService.short} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                <a href="/contact" className="engagement-detail__link">Talk to an Expert <ArrowUpRight size={15} aria-hidden="true" /></a>
+              </div>
             </article>
           </div>
         </div>
@@ -405,9 +405,6 @@ function Services() {
                 <h3>{card.title}</h3>
               </div>
               <p>{card.description}</p>
-              <ul className="service-card__capabilities">
-                {card.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-              </ul>
               <a className="service-card__link" href={servicePath(pillar.slug)}>Explore this pillar <ArrowUpRight size={15} aria-hidden="true" /></a>
             </article>
           })}
@@ -423,7 +420,6 @@ function WhyRanFurly() {
     <section className="why section" id="why-ranfurly" aria-labelledby="why-heading" data-reveal>
       <div className="container">
         <div className="why__heading">
-          <p className="why__kicker"><strong className="brand-word">ranfurly</strong> <span>/</span> OUR DIFFERENCE</p>
           <div className="why__heading-row">
             <h2 id="why-heading">Why ranfurly</h2>
             <p>Clear ownership, practical engineering, and your business goals in view at every stage.</p>
@@ -461,6 +457,7 @@ function Approach() {
           ))}
         </div>
       </div>
+      <LifecycleBand />
     </section>
   )
 }
@@ -470,21 +467,12 @@ function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__main">
-          <div className="footer__identity">
-            <Brand footer />
+          <div className="footer__bottom">
+            <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
           </div>
-          <nav className="footer__links" aria-label="Footer navigation">
-            <a href="/services">Services</a>
-            <a href="/#why-ranfurly">Why ranfurly</a>
-            <a href="/approach">Approach</a>
-            <a href="/contact">Contact</a>
+          <nav className="footer__links" aria-label="Footer links">
             <a href={fiverrUrl} target="_blank" rel="noreferrer">Fiverr <ArrowUpRight size={13} aria-hidden="true" /></a>
           </nav>
-        </div>
-        <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-          <span>San Jose, California, USA</span>
         </div>
       </div>
     </footer>
@@ -493,21 +481,19 @@ function Footer() {
 
 function ContactDetails() {
   return (
-    <aside className="contact-details" aria-label="ranfurly contact details">
+    <aside className="contact-details" aria-label="ranfurly contact details" data-reveal>
       <div className="contact-details__top">
-        <span className="contact-details__label">PREFER A DIRECT CONVERSATION?</span>
+        <span className="contact-details__label">GET IN TOUCH</span>
         <span className="contact-details__spark" aria-hidden="true">✳</span>
       </div>
-      <h2 className="contact-details__heading">Choose the channel that works for you.</h2>
-      <p className="contact-details__intro">Reach out by email or WhatsApp, or find us in San Jose.</p>
-      <a className="contact-detail" href={`mailto:${contactEmail}`}>
-        <span className="contact-detail__icon"><Mail size={18} aria-hidden="true" /></span>
-        <span><small>Email</small><strong>{contactEmail}</strong></span>
+      <a className="contact-detail" href={`mailto:${contactEmail}`} aria-label={`Email ${contactEmail}`}>
+        <span className="contact-detail__icon contact-detail__icon--email" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg></span>
+        <span><strong>{contactEmail}</strong></span>
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>
-      <a className="contact-detail" href={whatsappUrl} target="_blank" rel="noreferrer">
-        <span className="contact-detail__icon"><Phone size={18} aria-hidden="true" /></span>
-        <span><small>WhatsApp</small><strong>+1 (408) 915-5585</strong></span>
+      <a className="contact-detail" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Message us on WhatsApp at +1 (408) 915-5585">
+        <span className="contact-detail__icon contact-detail__icon--whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" /><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2.1 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.3 1.2-.8 1.5-.5.4-1.2.6-2 .4-1-.2-2.3-.8-3.5-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.7.3-2.2Z" /></svg></span>
+        <span><strong>+1 (408) 915-5585</strong></span>
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>
       <a
@@ -515,12 +501,13 @@ function ContactDetails() {
         href="https://maps.google.com/?q=2880+Zanker+Road,+San+Jose,+California"
         target="_blank"
         rel="noreferrer"
+        aria-label={`View ${address} on a map`}
       >
-        <span className="contact-detail__icon"><MapPin size={18} aria-hidden="true" /></span>
-        <span><small>Location</small><strong>{address}</strong></span>
+        <span className="contact-detail__icon contact-detail__icon--location" aria-hidden="true"><MapPin size={19} /></span>
+        <span><strong>{address}</strong></span>
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>
-      <p className="contact-details__note">Early ideas and well-defined projects are both welcome.</p>
+      <p className="contact-details__note">Whether you’re exploring an early idea or ready to start development, you’re welcome to get in touch.</p>
     </aside>
   )
 }
@@ -548,7 +535,7 @@ function ContactForm() {
 
       form.reset()
       setStatus('success')
-      setFeedback('Thanks for reaching out. Your message is on its way to our team.')
+      setFeedback('received')
     } catch {
       setStatus('error')
       setFeedback(`We couldn’t send that just now. Email us directly at ${contactEmail}.`)
@@ -556,11 +543,9 @@ function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} data-reveal>
       <div className="contact-form__heading">
         <span className="contact-form__step">PROJECT INQUIRY</span>
-        <h2>Tell us what you’re working on.</h2>
-        <p>A few details will help us understand what you need.</p>
       </div>
       <div className="contact-form__grid">
         <label className="form-field">
@@ -568,7 +553,7 @@ function ContactForm() {
           <input name="name" type="text" autoComplete="name" placeholder="Jane Smith" maxLength="100" required />
         </label>
         <label className="form-field">
-          <span>Your email address</span>
+          <span>Work email</span>
           <input name="email" type="email" autoComplete="email" placeholder="jane@company.com" maxLength="254" required />
         </label>
       </div>
@@ -577,22 +562,33 @@ function ContactForm() {
         <input name="company" type="text" autoComplete="organization" placeholder="Your company" maxLength="120" />
       </label>
       <label className="form-field">
-        <span>Project or challenge</span>
-        <textarea name="message" rows="5" placeholder="What are you hoping to build, improve, or solve? Include any goals, timing, or details that might help." maxLength="5000" required />
+        <span>What do you need help with?</span>
+        <select name="need" defaultValue="" required>
+          <option value="" disabled>Select a project type</option>
+          <option>Build a new product</option>
+          <option>Improve an existing product</option>
+          <option>AI or workflow automation</option>
+          <option>Cloud, DevOps, or security</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label className="form-field">
+        <span>Tell us about your project</span>
+        <textarea name="message" rows="6" placeholder="What are you hoping to build, improve, or solve? Share any useful context." maxLength="5000" required />
       </label>
       <div className="contact-form__trap" aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>
         <input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" />
       </div>
       <div className="contact-form__submit-row">
-        <p className="contact-form__privacy">We’ll use your details to follow up about your inquiry.</p>
+        <p className="contact-form__privacy">We’ll only use your information to respond to your inquiry.</p>
         <button className="button" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : 'Send inquiry'}
+          {status === 'sending' ? 'Sending…' : 'Send Project Inquiry'}
           <ArrowRight size={17} aria-hidden="true" />
         </button>
       </div>
       <p className={`form-feedback${status === 'success' ? ' form-feedback--success' : ''}`} role="status" aria-live="polite">
-        {feedback}
+        {feedback === 'received' ? <><strong>Thanks for reaching out.</strong><br />We’ve received your inquiry. The RanFurly team will review the details and get back to you.</> : feedback}
       </p>
     </form>
   )
@@ -602,11 +598,11 @@ function ContactPage() {
   return (
     <main className="contact-page">
       <div className="container">
-        <a className="contact-page__back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to home</a>
+        <a className="contact-page__back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Home</a>
         <div className="contact-page__intro" data-reveal>
-          <p className="eyebrow"><span /> Start a conversation</p>
-          <h1>Tell us what<br />you’re <em>working on.</em></h1>
-          <p>Share what you’re building, improving, or trying to solve. We’ll help you identify a practical next step.</p>
+          <p className="eyebrow"><span /> Contact</p>
+          <h1>Let’s talk about<br /><em>what you’re building.</em></h1>
+          <p>Have a software idea, a project to improve, or a technical challenge to solve? Tell us what you have in mind. We’ll review your requirements and discuss a practical way forward.</p>
         </div>
         <div className="contact-page__grid" data-reveal>
           <ContactDetails />
@@ -664,7 +660,6 @@ export default function App() {
         <main>
           <Hero />
           <MetricsBand />
-          <LifecycleBand />
           <Engagements />
           <Services />
           <WhyRanFurly />

@@ -36,16 +36,29 @@ const toolkitGroups = [
 ]
 const technologyLogoBase = 'https://cdn.prod.website-files.com/65d8a073ff21367ff62a8eba/'
 const aiStack = [
-  { title: 'AI Models & Providers', tools: ['OpenAI', 'Anthropic Claude', 'Google Gemini', 'Mistral', 'Cohere', 'Groq', 'Hugging Face', 'Together AI', 'Replicate'] },
-  { title: 'Model Hosting, Routing & Local Inference', tools: ['Ollama', 'LM Studio', 'vLLM', 'llama.cpp', 'OpenRouter', 'LiteLLM', 'Portkey', 'Cloudflare AI Gateway'] },
-  { title: 'AI Agents & Application Frameworks', tools: ['LangGraph', 'LangChain', 'CrewAI', 'Microsoft AutoGen', 'LlamaIndex', 'PydanticAI', 'Mastra', 'Vercel AI SDK', 'MCP', 'Function Calling', 'Composio'] },
-  { title: 'Vector Databases, RAG & Knowledge Systems', tools: ['Pinecone', 'Qdrant', 'Weaviate', 'Chroma', 'Milvus', 'pgvector', 'Mem0', 'Zep', 'Neo4j', 'Graphiti', 'Unstructured', 'Docling', 'LlamaParse', 'Firecrawl', 'Crawl4AI', 'Jina Reader'] },
-  { title: 'Workflow & Browser Automation', tools: ['n8n', 'Make', 'Zapier', 'Activepieces', 'Pipedream', 'Dify', 'Flowise', 'Playwright', 'Browserbase', 'Stagehand', 'Skyvern', 'Puppeteer', 'Selenium', 'UiPath', 'Automation Anywhere', 'Microsoft Power Automate'] },
-  { title: 'Voice, Audio & Speech AI', tools: ['ElevenLabs', 'Deepgram', 'Whisper', 'LiveKit', 'Vapi', 'Cartesia'] },
-  { title: 'Image & Video AI', tools: ['Flux', 'Midjourney', 'OpenAI Image', 'Stability AI', 'ComfyUI', 'Fal.ai', 'Runway', 'Kling', 'Sora', 'HeyGen', 'Luma Dream Machine'] },
-  { title: 'Fine-Tuning & Model Operations', tools: ['Unsloth', 'Axolotl', 'Modal', 'RunPod', 'Weights & Biases', 'MLflow', 'Hugging Face Hub', 'Google Vertex AI', 'AWS Bedrock'] },
-  { title: 'AI Observability, Evaluation & Guardrails', tools: ['LangSmith', 'Langfuse', 'Helicone', 'Arize Phoenix', 'Braintrust', 'Promptfoo', 'Ragas', 'DeepEval', 'Inspect AI', 'NeMo Guardrails', 'Guardrails AI', 'Lakera Guard', 'Llama Guard'] },
-  { title: 'AI Coding & Development Tools', tools: ['Cursor', 'Windsurf', 'Zed', 'GitHub Copilot', 'Amazon Q Developer', 'Claude Code', 'OpenAI Codex CLI', 'Aider', 'Cline', 'Roo Code', 'OpenHands', 'Devin', 'v0', 'Bolt.new', 'Lovable', 'Replit Agent'] },
+  { title: 'Models & providers', tools: [['OpenAI','/openai-mark.svg'],['Anthropic Claude','https://cdn.simpleicons.org/anthropic'],['Google Gemini','https://cdn.simpleicons.org/googlegemini'],['Grok Bot','https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/grok/official-icon.svg']] },
+  { title: 'AI frameworks & protocols', tools: [['LangChain','https://cdn.simpleicons.org/langchain'],['Vercel AI SDK','https://cdn.simpleicons.org/vercel'],['Model Context Protocol','https://cdn.simpleicons.org/modelcontextprotocol'],['LlamaIndex','https://raw.githubusercontent.com/gilbarbara/logos/main/logos/llama-index-icon.svg']] },
+  { title: 'Knowledge & retrieval', tools: [['Pinecone','https://www.pinecone.io/images/brand/pinecone-logomark-black.svg'],['pgvector','/pgvector-mark.svg'],['PostgreSQL','65ef24681c59e6d7d90713b3_postgresql.png']] },
+  { title: 'Workflow automation', tools: [['n8n','https://cdn.simpleicons.org/n8n'],['Zapier','https://cdn.simpleicons.org/zapier'],['Playwright','6aebd37d0925f4c93545a906_Playwright.png']] },
+]
+const cloudTools = [
+  { title: 'Cloud platforms', tools: [
+    ['AWS','6a2ea98699f47e772c6cbd14_aws.svg'], ['Microsoft Azure','6aebd38861b54d1d14f422d9_Microsoft%20Azure.png'], ['Google Cloud','65ef24661cf6776bde7c92fa_google_cloud.png'], ['DigitalOcean','https://cdn.simpleicons.org/digitalocean'],
+  ] },
+  { title: 'Containers & infrastructure', tools: [
+    ['Docker','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg'], ['Kubernetes','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg'], ['Terraform','6aebd37de303ff7450eae083_Terraform.png'], ['Linux','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg'], ['Nginx','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg'],
+  ] },
+  { title: 'CI/CD & source control', tools: [
+    ['GitHub Actions','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg'], ['GitLab CI/CD','https://cdn.simpleicons.org/gitlab'], ['GitHub','65ef2468c40fcc781bcdd7e8_github.png'],
+  ] },
+  { title: 'Monitoring & observability', tools: [
+    ['Prometheus','https://cdn.simpleicons.org/prometheus'], ['Grafana','https://cdn.simpleicons.org/grafana'], ['Datadog','https://cdn.simpleicons.org/datadog'], ['AWS CloudWatch','https://awsfundamentals.com/assets/aws-icons/Arch_Amazon-CloudWatch_64.svg'], ['OpenTelemetry','https://cdn.simpleicons.org/opentelemetry'],
+  ] },
+]
+const qualityTools = [
+  { title: 'Testing & quality', tools: [['Playwright','6aebd37d0925f4c93545a906_Playwright.png'],['Cypress','https://cdn.simpleicons.org/cypress'],['Jest','https://cdn.simpleicons.org/jest'],['Vitest','https://cdn.simpleicons.org/vitest'],['QASE','6aebd37d773e9676cde9758c_QASE.png'],['Postman','6aebd37dd1b9373fbe6b1aec_Postman.png']] },
+  { title: 'Performance & monitoring', tools: [['Sentry','6aebd37da2b02c7e5bbdbb83_Sentry.png'],['Datadog','https://cdn.simpleicons.org/datadog'],['Grafana','https://cdn.simpleicons.org/grafana'],['Prometheus','https://cdn.simpleicons.org/prometheus'],['LogRocket','https://cdn.simpleicons.org/logrocket']] },
+  { title: 'Application & data', tools: [['GitHub','65ef2468c40fcc781bcdd7e8_github.png'],['Node.js','65ef246828f175600449f520_node.js.png'],['Python','6a2ea986810063a4339fc7c0_python.svg'],['PostgreSQL','65ef24681c59e6d7d90713b3_postgresql.png'],['MongoDB','https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg']] },
 ]
 
 function PageMeta({ title, description }) {
@@ -64,7 +77,7 @@ function PageMeta({ title, description }) {
 
 function ServiceCTA({ title = 'Have a project in mind?' }) {
   return (
-    <section className="services-cta">
+    <section className="services-cta" data-reveal>
       <div>
         <p className="eyebrow"><span /> {title}</p>
         <h2>Let’s find the right<br /><em>way forward.</em></h2>
@@ -91,9 +104,11 @@ function Breadcrumbs({ current, parent }) {
   return (
     <nav className="service-breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a><ChevronRight size={14} aria-hidden="true" />
-      <a href="/services">Services</a>
-      {parent && <><ChevronRight size={14} aria-hidden="true" /><a href={servicePath(parent.slug)}>{parent.short}</a></>}
-      <ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{current}</span>
+      {current === 'Services' ? <span aria-current="page">Services</span> : <>
+        <a href="/services">Services</a>
+        {parent && <><ChevronRight size={14} aria-hidden="true" /><a href={servicePath(parent.slug)}>{parent.short}</a></>}
+        <ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{current}</span>
+      </>}
     </nav>
   )
 }
@@ -135,6 +150,9 @@ export function ServicePage({ slug }) {
   const Icon = icons[pillarIndex]
   if (pillar.slug === 'software-development') return <SoftwareDevelopmentPage pillar={pillar} />
   if (isAiPillar) return <AiAutomationPage pillar={pillar} />
+  if (pillar.slug === 'cloud-devops') return <CloudDevOpsPage pillar={pillar} />
+  if (pillar.slug === 'security-engineering') return <SecurityEngineeringPage pillar={pillar} />
+  if (pillar.slug === 'product-quality-support') return <ProductQualityPage pillar={pillar} />
   return (
     <main className={`services-page service-detail-page service-detail-page--${pillar.slug}`}>
       <PageMeta title={`${pillar.title} | ranfurly Systems`} description={pillar.intro} />
@@ -145,7 +163,6 @@ export function ServicePage({ slug }) {
             <p className="eyebrow"><span /> {pillar.number} / {pillar.short.toUpperCase()}</p>
             <h1>{pillar.headline}</h1>
             <p>{pillar.intro}</p>
-            <a className="button" href="/contact">Talk to an Expert <ArrowRight size={17} aria-hidden="true" /></a>
           </div>
           <PillarVisual pillar={pillar} Icon={Icon} />
         </section>
@@ -155,12 +172,12 @@ export function ServicePage({ slug }) {
           <p>{pillar.detail}</p>
         </section>
         <section className="service-content-grid" data-reveal>
-          <article className="service-content-card">
+          <article className="service-content-card" data-reveal>
             <p className="eyebrow"><span /> WHAT WE DELIVER</p>
             <h2>Practical capabilities<br />for real projects.</h2>
             <ul className="service-check-list">{pillar.deliverables.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
           </article>
-          <article className="service-content-card service-content-card--process">
+          <article className="service-content-card service-content-card--process" data-reveal>
             <p className="eyebrow"><span /> HOW WE WORK</p>
             <h2>Clear stages.<br />Visible progress.</h2>
             <ol className="service-process-list">{pillar.process.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ol>
@@ -170,7 +187,7 @@ export function ServicePage({ slug }) {
         {!isAiPillar && (
           <section className="service-subservices" data-reveal>
             <div className="service-subservices__heading"><div><p className="eyebrow"><span /> CAPABILITIES IN THIS PILLAR</p><h2>One capability.<br /><em>Many ways to help.</em></h2></div><p>These are the services we bring together within {pillar.short.toLowerCase()}. We’ll shape the scope around your priorities.</p></div>
-            <div className="service-subservice-grid">{pillar.services.map(([name], index) => <div className="service-subservice" key={name}><span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong></div>)}</div>
+            <div className="service-subservice-grid">{pillar.services.map(([name], index) => <div className="service-subservice" key={name} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong></div>)}</div>
           </section>
         )}
         <ServiceCTA />
@@ -179,17 +196,128 @@ export function ServicePage({ slug }) {
   )
 }
 
+function ProductQualityPage({ pillar }) {
+  const capabilities = [
+    ['Technical Discovery & Architecture', ['Existing application and codebase reviews', 'Technical architecture reviews', 'Identify technical debt and improvement areas', 'Practical recommendations and improvement planning']],
+    ['Quality Assurance & Testing', ['Functional and regression testing', 'API and integration testing', 'Automated testing', 'Bug identification and reporting', 'Test important application workflows']],
+    ['Application Modernization', ['Legacy application improvements', 'Code refactoring and cleanup', 'Framework and dependency updates', 'Backend, frontend, database and API improvements']],
+    ['Performance & Reliability', ['Application performance analysis', 'Slow query and API troubleshooting', 'Frontend and backend optimization', 'Error monitoring and troubleshooting', 'Reliability improvements']],
+    ['Bug Fixing & Technical Support', ['Application bug fixing', 'Production issue investigation', 'API and integration troubleshooting', 'Compatibility and dependency issues', 'Technical problem resolution']],
+    ['Ongoing Maintenance & Development', ['Regular application updates', 'Feature improvements and enhancements', 'Dependency and framework maintenance', 'Documentation and technical handover', 'Continued development support']],
+  ]
+  const stages = [
+    ['Understand', 'Review the application, codebase, architecture and reported issues.'], ['Assess', 'Identify defects, technical debt, performance concerns and opportunities.'],
+    ['Prioritize', 'Agree on the fixes and improvements that matter most.'], ['Improve', 'Implement the agreed changes, fixes and enhancements.'],
+    ['Test', 'Verify changes and check important existing functionality.'], ['Maintain', 'Release improvements, document the work and support next steps.'],
+  ]
+  const services = ['Technical Discovery & Planning', 'Software Architecture Review', 'Quality Assurance & Testing', 'Application Modernization', 'Performance & Reliability Improvements', 'Ongoing Maintenance & Support']
+  return (
+    <main className="services-page service-detail-page service-quality-page">
+      <PageMeta title={`${pillar.title} | ranfurly Systems`} description="Test, maintain and improve existing software with practical engineering support." />
+      <div className="container">
+        <Breadcrumbs current={pillar.short} />
+        <section className="quality-hero" data-reveal><h1>Keep your software reliable and <em>ready to evolve.</em></h1><p>We help businesses test, maintain and improve their software. From resolving technical issues and improving performance to modernizing existing applications, we help keep products useful as requirements change.</p></section>
+        <section className="cloud-section quality-deliver" data-reveal><div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p></div>
+          <div className="cloud-capabilities">{capabilities.map(([title, items]) => <article key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+        </section>
+        <section className="cloud-section quality-process" data-reveal><div className="security-process__heading"><div><p className="eyebrow"><span /> HOW WE WORK</p><h2>From technical review to continuous improvement.</h2></div><p>We assess the current product, agree priorities, then make and verify improvements in practical steps.</p></div>
+          <div className="quality-process__grid">{stages.map(([title, description]) => <article key={title} data-reveal><h3>{title}</h3><p>{description}</p></article>)}</div>
+        </section>
+        <section className="cloud-section quality-services" data-reveal><div className="software-section-heading"><p className="eyebrow"><span /> CHOOSE WHERE TO START</p><h2>Focused support for your product.</h2></div>
+          <div className="cloud-services-grid">{services.map((name) => <article key={name} data-reveal><h3>{name}</h3></article>)}</div>
+        </section>
+        <section className="software-stack-visual quality-toolkit" data-reveal><h2 className="cloud-toolkit__title">Tools for quality and ongoing improvement.</h2>
+          <div className="cloud-toolkit-groups">{qualityTools.map((group) => <div className="cloud-toolkit-group" key={group.title} data-reveal><h3>{group.title}</h3><div className="cloud-toolkit-tools">{group.tools.map(([name, logo]) => <div className="cloud-toolkit-tool" key={name}><img src={logo.startsWith('http') ? logo : `${technologyLogoBase}${logo}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} /><span>{name}</span></div>)}</div></div>)}</div>
+        </section>
+        <section className="cloud-cta quality-cta" data-reveal><div><p className="eyebrow"><span /> IMPROVE YOUR EXISTING SOFTWARE</p><h2>Let’s make your software<br /><em>work better.</em></h2><p>Whether you need to resolve technical issues, improve an existing application or keep your product evolving, let’s discuss what needs attention.</p></div><a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a></section>
+      </div>
+    </main>
+  )
+}
+
+function SecurityEngineeringPage({ pillar }) {
+  const capabilities = [
+    ['Secure Application Development', ['Security-conscious application architecture', 'Secure coding practices', 'Authentication and authorization', 'Input validation and data protection', 'Secure API development and integrations']],
+    ['Application & Infrastructure Security', ['Application configuration and access controls', 'Server and environment security configuration', 'Dependency and package security improvements', 'Secrets and credential management', 'Security improvements across development and deployment']],
+    ['DevSecOps Engineering', ['Security checks within CI/CD workflows', 'Automated dependency and vulnerability checks', 'Secure build and deployment practices', 'Environment and configuration validation', 'Security-conscious development workflows']],
+    ['Security Assessment & Remediation', ['Application and infrastructure security reviews', 'Vulnerability identification and prioritization', 'Implementation of application and configuration fixes', 'Verification of completed remediation']],
+  ]
+  const stages = [
+    ['Understand the environment', 'Review your application, infrastructure, data and integrations.'],
+    ['Assess security needs', 'Identify risks, security requirements and the right level of review.'],
+    ['Engineer improvements', 'Apply secure development practices and address agreed findings.'],
+    ['Verify and hand over', 'Review completed changes and document the work delivered.'],
+  ]
+  return (
+    <main className="services-page service-detail-page service-security-page">
+      <PageMeta title={`${pillar.title} | ranfurly Systems`} description="Security-conscious application engineering, infrastructure improvements and in-house security reviews and remediation." />
+      <div className="container">
+        <Breadcrumbs current={pillar.short} />
+        <section className="security-hero" data-reveal><h1>Make <em>security</em> part of the engineering process.</h1>
+          <p>Our security engineer works alongside our development team to build security into applications, infrastructure and deployment—and to assess and address risks as the product evolves.</p>
+        </section>
+        <section className="cloud-section security-deliver" data-reveal><div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p><h2>Security-conscious engineering.</h2></div>
+          <div className="cloud-capabilities">{capabilities.map(([title, items]) => <article key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+        </section>
+        <section className="cloud-section security-process" data-reveal><div className="security-process__heading"><div><p className="eyebrow"><span /> HOW WE WORK</p><h2>Security built into every step.</h2></div><p>From understanding your environment to verifying improvements, your security engineer works alongside the people building your product.</p></div>
+          <div className="security-process__grid">{stages.map(([title, description]) => <article key={title} data-reveal><h3>{title}</h3><p>{description}</p></article>)}</div>
+        </section>
+        <section className="cloud-cta security-cta" data-reveal><div><p className="eyebrow"><span /> BUILD WITH SECURITY IN MIND</p><h2>Let’s make your software<br /><em>more secure.</em></h2><p>Whether you’re developing a new application, improving existing infrastructure or addressing security findings, let’s discuss how we can help.</p></div><a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a></section>
+      </div>
+    </main>
+  )
+}
+
+function CloudDevOpsPage({ pillar }) {
+  const capabilities = [
+    ['Cloud Architecture & Infrastructure', ['Cloud infrastructure planning and setup', 'AWS, Azure and Google Cloud', 'VPS and Linux server configuration', 'Hosting environments and networking']],
+    ['Cloud Deployment & Migration', ['Application deployment', 'Cloud and VPS migration', 'Server and production environment setup', 'Domain, DNS and SSL configuration']],
+    ['Docker & Kubernetes', ['Application containerization', 'Docker and Docker Compose', 'Kubernetes deployment and configuration', 'Container management']],
+    ['CI/CD & Deployment Automation', ['CI/CD pipeline development', 'GitHub Actions and GitLab CI/CD', 'Automated build, testing and deployment', 'Release and deployment workflows']],
+    ['Infrastructure as Code', ['Infrastructure provisioning with Terraform', 'Infrastructure configuration and automation', 'Environment setup and management']],
+    ['Monitoring & Maintenance', ['Server and application monitoring', 'Logging and performance monitoring', 'Infrastructure troubleshooting', 'Updates, maintenance and optimization']],
+  ]
+  return (
+    <main className="services-page service-detail-page service-cloud-page">
+      <PageMeta title={`${pillar.title} | ranfurly Systems`} description="Design, deploy and manage reliable cloud infrastructure, automated delivery pipelines and production environments." />
+      <div className="container">
+        <Breadcrumbs current={pillar.short} />
+        <section className="cloud-hero" data-reveal>
+          <div className="cloud-hero__copy"><h1>Take your application from development to <em>production.</em></h1>
+            <p>We set up dependable cloud environments, automate deployments, and maintain production infrastructure so your application is easier to release, operate, and scale.</p>
+          </div>
+          <div className="cloud-pipeline" role="group" aria-label="Delivery workflow from application code to monitoring">
+            <p className="eyebrow"><span /> FROM CODE TO PRODUCTION</p>
+            <ol className="cloud-pipeline__steps">{[['Application','Source code'],['Container','Docker'],['Pipeline','Build, test & release'],['Infrastructure','Cloud or VPS'],['Deployment','Production'],['Operations','Monitor & maintain']].map(([title, detail]) => <li className="cloud-pipeline__step" key={title}><span className="cloud-pipeline__node" /><div><strong>{title}</strong><small>{detail}</small></div></li>)}</ol>
+          </div>
+        </section>
+        <section className="cloud-section" data-reveal><div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p><h2>Infrastructure that keeps delivery moving.</h2></div>
+          <div className="cloud-capabilities">{capabilities.map(([title, items]) => <article key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+        </section>
+        <section className="software-stack-visual cloud-toolkit" aria-label="Cloud and DevOps technologies" data-reveal><h2 className="cloud-toolkit__title">Technologies behind reliable infrastructure.</h2>
+          <div className="cloud-toolkit-groups">{cloudTools.map((group) => <div className="cloud-toolkit-group" key={group.title} data-reveal><h3>{group.title}</h3><div className="cloud-toolkit-tools">{group.tools.map(([name, logo]) => <div className="cloud-toolkit-tool" key={name}><img src={logo.startsWith('http') ? logo : `${technologyLogoBase}${logo}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} /><span>{name}</span></div>)}</div></div>)}</div>
+        </section>
+        <section className="cloud-cta" data-reveal>
+          <div><p className="eyebrow"><span /> READY TO DEPLOY?</p><h2>Let’s build your<br /><em>cloud foundation.</em></h2>
+            <p>Whether you’re deploying a new application, improving your infrastructure, or automating your delivery process, let’s find the right Cloud &amp; DevOps approach.</p>
+          </div>
+          <a className="button" href="/contact">Talk to an Expert <ArrowRight size={17} aria-hidden="true" /></a>
+        </section>
+      </div>
+    </main>
+  )
+}
+
 function AiAutomationPage({ pillar }) {
   const capabilities = [
-    ['AI Assistants & Copilots', ['Chat grounded in approved business information', 'Summaries, answers, and task support inside your product', 'Tool access with permissions and human review']],
-    ['AI Agents & Workflow Automation', ['Automate multi-step work across business systems', 'Coordinate tasks with APIs, n8n, and agent frameworks', 'Add review, exception handling, and escalation']],
-    ['Knowledge Search & RAG', ['Search internal documents and data in natural language', 'Build retrieval pipelines with vector databases', 'Ground answers in relevant source information']],
-    ['Intelligent Document Processing', ['Extract and classify information from forms and files', 'Route captured data into business systems', 'Flag uncertain results for human review']],
-    ['AI Integrations & Model Setup', ['Connect OpenAI, Claude, Gemini, and other model APIs', 'Choose hosted models, local inference, or model routing', 'Integrate AI with products, APIs, and databases']],
-    ['Voice & Multimodal AI', ['Build voice agents for support, intake, and scheduling', 'Add image, audio, and video understanding or generation', 'Connect media workflows to your application']],
-    ['AI Prototypes & MVPs', ['Validate an AI product idea with a focused prototype', 'Build an MVP around a real customer workflow', 'Develop promising experiments into production software']],
-    ['AI Quality, Monitoring & Guardrails', ['Evaluate answer quality and task success', 'Trace prompts, model behavior, and failures', 'Add safety checks, access controls, and usage monitoring']],
-    ['AI Development Workflow Setup', ['Configure coding assistants and agent workflows', 'Set team guidance, repository context, and review practices', 'Support secure adoption across the software lifecycle']],
+    ['Generative AI Application Development', ['AI-powered features for web and business applications', 'Conversational experiences, content generation and summarization', 'Integrate model outputs into useful product workflows']],
+    ['AI Agent Development', ['Agents that use approved tools and business data', 'Multi-step task execution with clear boundaries', 'Human approval and exception handling where needed']],
+    ['AI Integration & LLM Solutions', ['Connect OpenAI, Claude, Gemini, Grok and other model APIs', 'Model selection, routing and structured outputs', 'Integrate AI with existing applications, APIs and databases']],
+    ['Intelligent Document Processing', ['Extract and classify information from forms and files', 'Validate and route structured data into business systems', 'Flag uncertain results for human review']],
+    ['Business Process Automation', ['Automate repetitive work across connected business systems', 'Coordinate API and application workflows', 'Add approvals, exception handling and monitoring']],
+    ['n8n Workflow Automation', ['Design and implement n8n workflows', 'Connect triggers, APIs, AI models and business data', 'Configure retries, monitoring and error handling']],
+    ['MCP Integrations', ['Connect AI assistants to approved tools and information', 'Build MCP servers and tool integrations', 'Manage permissions and validate actions']],
+    ['Grok Bots', ['Build conversational bots powered by Grok', 'Connect bots to approved knowledge and business workflows', 'Add clear escalation and human handoff paths']],
   ]
   return (
     <main className="services-page service-detail-page service-software-page service-ai-page">
@@ -197,29 +325,27 @@ function AiAutomationPage({ pillar }) {
       <div className="container">
         <Breadcrumbs current={pillar.short} />
         <section className="ai-hero" data-reveal>
-          <div className="ai-hero__copy"><p className="eyebrow"><span /> AI SOLUTIONS &amp; ENGINEERING</p><h1>Put AI to work on <em>real business problems.</em></h1>
+          <div className="ai-hero__copy"><h1>Put AI to work on <em>real business problems.</em></h1>
             <p>We design and build AI-powered applications, intelligent agents and automated workflows that connect your systems, simplify complex processes and make information more useful.</p>
-          </div>
-          <div className="ai-flow" aria-label="AI workflow: application inputs connect to knowledge retrieval, model processing, tools, and useful outputs">
-            <div className="ai-flow__label">FROM BUSINESS INPUT TO USEFUL OUTPUT</div>
-            <div className="ai-flow__row"><span>Inputs</span><i>→</i><span>Knowledge</span><i>→</i><span>AI model</span></div>
-            <div className="ai-flow__branch"><span>Business tools &amp; workflows</span><span>Human review</span></div>
-            <div className="ai-flow__result">Useful, grounded results</div>
           </div>
         </section>
         <section className="software-outcomes" data-reveal>
-          <div className="software-outcome-grid">{capabilities.map(([title, items]) => <article className="software-outcome" key={title}><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+          <div className="software-section-heading ai-services-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p><h2>Practical AI for everyday work.</h2></div>
+          <div className="software-outcome-grid">{capabilities.map(([title, items]) => <article className="software-outcome" key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
         <section className="software-stack-visual" aria-label="AI and automation technologies" data-reveal>
-          <div className="software-stack-visual__heading"><span className="software-stack-visual__dot" /> THE AI TOOLKIT</div>
           <h2 className="ai-toolkit-title">Technologies we work with.</h2>
-          <p className="ai-toolkit-intro">We select models, frameworks and platforms around the application, data, infrastructure, cost and level of human oversight.</p>
-          <div className="ai-toolkit-groups">{aiStack.map((group) => <div className="ai-toolkit-group" key={group.title}>
-            <details><summary>{group.title}<span>{String(group.tools.length).padStart(2, '0')} tools</span></summary><ul>{group.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></details>
+          <div className="ai-toolkit-groups">{aiStack.map((group) => <div className="ai-toolkit-group" key={group.title} data-reveal>
+            <h3>{group.title}</h3><div className="ai-toolkit-logos">{group.tools.map(([name, logo]) => <div className="ai-toolkit-logo" key={name}><img src={logo.startsWith('http') || logo.startsWith('/') ? logo : `${technologyLogoBase}${logo}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} /><span>{name}</span></div>)}</div>
           </div>)}</div>
         </section>
-        <section className="ai-approach"><div><p className="eyebrow"><span /> OUR APPROACH</p><h2>The right tools for the problem.<br /><em>The right level of automation.</em></h2></div><p>We choose technologies around your requirements, systems, data, constraints and expected outcomes. The focus is reliable integration, measurable usefulness and appropriate human oversight.</p></section>
-        <ServiceCTA title="Have an AI project in mind?" />
+        <section className="services-cta ai-final-cta" data-reveal>
+          <div><h2>Turn complex workflows<br /><em>into intelligent systems.</em></h2>
+            <p>We build AI-powered applications, intelligent agents and business automations that reduce manual work, connect your systems and help your business operate more efficiently.</p>
+            <p>Start with one practical use case. We’ll help define the right solution and a clear next step.</p>
+          </div>
+          <a className="button" href="/contact">Discuss Your Project <ArrowRight size={17} aria-hidden="true" /></a>
+        </section>
       </div>
     </main>
   )
@@ -248,20 +374,26 @@ function SoftwareDevelopmentPage({ pillar }) {
             <p>We turn your goals into dependable software, from an initial release to a platform ready to scale.</p>
           </div>
         </section>
-        <section className="software-outcomes" data-reveal>
-          <div className="software-outcome-grid">{outcomes.map(([title, items]) => <article className="software-outcome" key={title}><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+        <section className="software-outcomes" aria-labelledby="software-outcomes-heading" data-reveal>
+          <div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE BUILD</p><h2 id="software-outcomes-heading">Software for every stage of your product.</h2></div>
+          <div className="software-outcome-grid">{outcomes.map(([title, items]) => <article className="software-outcome" key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
         <section className="software-stack-visual" aria-label="Software engineering technologies" data-reveal>
             <div className="software-stack-visual__heading"><span className="software-stack-visual__dot" /> THE ENGINEERING TOOLKIT</div>
-            <div className="software-toolkit-groups">{toolkitGroups.map((group) => <div className="software-toolkit-group" key={group.title}>
+            <div className="software-toolkit-groups">{toolkitGroups.map((group) => <div className="software-toolkit-group" key={group.title} data-reveal>
               <h3>{group.title}</h3><div className="software-stack-visual__grid">
                 {group.technologies.map((name) => { const technology = softwareStack.find((item) => item.name === name); return <div className="software-tech" key={name}>
-                  <img src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`} alt="" loading="lazy" />
+                  <img src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
                   <span>{technology.name}</span>
                 </div> })}
               </div>
             </div>)}</div>
-            <p>Selected for the product, your team, and the job to be done.</p>
+        </section>
+        <section className="software-idea-cta" data-reveal>
+          <div><p className="eyebrow"><span /> BRING YOUR SOFTWARE IDEA TO LIFE</p><h2>Let’s build something that<br /><em>moves your business forward.</em></h2>
+            <p>Whether you’re starting a new product, building a custom business application or expanding an existing platform, let’s discuss what you want to create.</p>
+          </div>
+          <a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a>
         </section>
       </div>
     </main>
@@ -269,5 +401,5 @@ function SoftwareDevelopmentPage({ pillar }) {
 }
 
 function NotFoundService() {
-  return <main className="services-page"><div className="container service-not-found"><p className="eyebrow"><span /> PAGE NOT FOUND</p><h1>Let’s get you<br /><em>back on track.</em></h1><a className="button" href="/services">Explore our service pillars <ArrowRight size={17} aria-hidden="true" /></a></div></main>
+  return <main className="services-page"><div className="container service-not-found" data-reveal><p className="eyebrow"><span /> PAGE NOT FOUND</p><h1>Let’s get you<br /><em>back on track.</em></h1><a className="button" href="/services">Explore our service pillars <ArrowRight size={17} aria-hidden="true" /></a></div></main>
 }

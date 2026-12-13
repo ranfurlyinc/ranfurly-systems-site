@@ -68,7 +68,7 @@ export default function ApproachPage() {
           </div>
           <div className="lifecycle-details__list">
             {stages.map(({ title, description }) => (
-              <details className="lifecycle-detail" key={title}>
+              <details className="lifecycle-detail" key={title} data-reveal>
                 <summary><strong>{title}</strong><ChevronDown size={18} aria-hidden="true" /></summary>
                 <p>{description}</p>
               </details>
@@ -83,7 +83,7 @@ export default function ApproachPage() {
             <p>These capabilities support the entire process, maintaining consistency from initial planning through production. They are applied according to the project’s requirements.</p>
           </div>
           <div className="lifecycle-practices__list">
-            {practices.map(({ title, description }) => <article className="lifecycle-practice" key={title}><Check size={16} aria-hidden="true" /><div><strong>{title}</strong><p>{description}</p></div></article>)}
+            {practices.map(({ title, description }) => <article className="lifecycle-practice" key={title} data-reveal><Check size={16} aria-hidden="true" /><div><strong>{title}</strong><p>{description}</p></div></article>)}
           </div>
         </section>
 

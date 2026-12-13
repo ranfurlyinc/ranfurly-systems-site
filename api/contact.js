@@ -41,6 +41,7 @@ export default async function handler(request, response) {
   const name = cleanText(body.name, 100)
   const email = cleanText(body.email, 254)
   const company = cleanText(body.company, 120)
+  const need = cleanText(body.need, 200)
   const message = cleanText(body.message, 5000)
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -57,6 +58,7 @@ export default async function handler(request, response) {
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Company:</strong> ${escapeHtml(company || 'Not provided')}</p>
+    <p><strong>Project type:</strong> ${escapeHtml(need || 'Not provided')}</p>
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replaceAll('\n', '<br>')}</p>
   `

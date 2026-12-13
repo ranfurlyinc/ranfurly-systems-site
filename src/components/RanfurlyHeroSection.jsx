@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 
 /**
  * ============================================================================
@@ -45,6 +45,26 @@ const LIFECYCLE_STAGES = [
 ];
 
 const CYCLE_DURATION_MS = 5000;
+
+const routeCircuit = (start, end) => {
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  if (Math.abs(dx) < 28) {
+    return {
+      d: `M ${start.x} ${start.y} C ${start.x + dx * 0.6} ${start.y + dy * 0.28}, ${end.x - dx * 0.6} ${end.y - dy * 0.32}, ${end.x} ${end.y}`,
+      port: { x: start.x + dx * 0.5, y: start.y + dy * 0.3 },
+    };
+  }
+  const directionX = Math.sign(dx);
+  const directionY = Math.sign(dy);
+  const radius = Math.min(11, Math.abs(dx) * 0.12, Math.abs(dy) * 0.1);
+  const elbowX = start.x + dx * 0.34;
+  const elbowY = start.y + dy * 0.62;
+  return {
+    d: `M ${start.x} ${start.y} L ${elbowX - directionX * radius} ${start.y} Q ${elbowX} ${start.y} ${elbowX} ${start.y + directionY * radius} L ${elbowX} ${elbowY - directionY * radius} Q ${elbowX} ${elbowY} ${elbowX + directionX * radius} ${elbowY} L ${end.x - directionX * radius} ${elbowY} Q ${end.x} ${elbowY} ${end.x} ${elbowY + directionY * radius} L ${end.x} ${end.y}`,
+    port: { x: elbowX, y: start.y + directionY * 18 },
+  };
+};
 
 /**
  * ============================================================================
@@ -224,6 +244,8 @@ const SCOPED_CSS = `
 
   /* Central 3D Isometric Layered Software Monument ('R' Prism) */
   .rf-prism-viewport {
+    --rf-prism-scale: 0.72;
+    --rf-prism-start-scale: 0.68;
     position: relative;
     width: 250px;
     height: 250px;
@@ -380,9 +402,9 @@ const SCOPED_CSS = `
   .rf-cap-node {
     position: absolute;
     z-index: 16;
-    width: 196px;
-    min-height: 64px;
-    padding: 12px 14px;
+    width: 168px;
+    min-height: 60px;
+    padding: 10px 12px;
     border-radius: 14px;
     background: var(--rf-surface-glass);
     backdrop-filter: blur(14px);
@@ -391,7 +413,7 @@ const SCOPED_CSS = `
     box-shadow: 0 14px 32px -10px rgba(2, 8, 5, 0.72);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     text-align: left;
     cursor: pointer;
     transition:
@@ -425,11 +447,11 @@ const SCOPED_CSS = `
 
   .rf-node-icon-box {
     position: relative;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgba(184, 255, 59, 0.06);
-    border: 1px solid rgba(184, 255, 59, 0.18);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: transparent;
+    border: 0;
     display: grid;
     place-items: center;
     color: var(--rf-lime);
@@ -488,7 +510,7 @@ const SCOPED_CSS = `
   }
 
   .rf-node-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--rf-off-white);
     letter-spacing: -0.01em;
@@ -584,8 +606,8 @@ const SCOPED_CSS = `
 
   /* Keyframes */
   @keyframes rfPrismRise {
-    from { opacity: 0; transform: translateY(20px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translateY(20px) scale(var(--rf-prism-start-scale)); }
+    to { opacity: 1; transform: translateY(0) scale(var(--rf-prism-scale)); }
   }
   @keyframes rfPingRing {
     0% { transform: scale(0.9); opacity: 0.9; }
@@ -654,19 +676,24 @@ const SCOPED_CSS = `
       height: 430px;
     }
     .rf-prism-viewport {
-      transform: scale(0.8);
+      --rf-prism-scale: 0.6;
+      --rf-prism-start-scale: 0.56;
     }
     .rf-cap-node {
-      width: 156px;
-      padding: 10px 11px;
-      gap: 9px;
+      width: 40%;
+      min-height: 58px;
+      padding: 8px 9px;
+      gap: 7px;
     }
     .rf-node-icon-box {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
     }
     .rf-node-title {
       font-size: 12px;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .rf-lifecycle-inner {
       padding: 0 12px;
@@ -701,6 +728,7 @@ export function RanfurlyHeroSection({
   onPillarChange,
 }) {
   const [activeId, setActiveId] = useState(initialPillar);
+  const [circuit, setCircuit] = useState({ width: 680, height: 490, paths: null });
 
   // Refs for 60fps imperative updates (zero React re-render overhead)
   const rootRef = useRef(null);
@@ -709,6 +737,52 @@ export function RanfurlyHeroSection({
   const prismTiltRef = useRef(null);
   const nodeButtonRefs = useRef([]);
   const stageButtonRefs = useRef([]);
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+
+    const updateCircuit = () => {
+      const stageRect = stage.getBoundingClientRect();
+      const nodes = nodeButtonRefs.current;
+      const prism = prismTiltRef.current?.parentElement;
+      if (!stageRect.width || !stageRect.height || nodes.some((node) => !node) || !prism) return;
+
+      const edgePoint = (node, edge) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          x: edge === 'right' ? rect.right - stageRect.left : rect.left - stageRect.left,
+          y: rect.top - stageRect.top + rect.height / 2,
+        };
+      };
+      const scale = Number.parseFloat(getComputedStyle(prism).getPropertyValue('--rf-prism-scale')) || 1;
+      const center = { x: stageRect.width / 2, y: stageRect.height / 2 };
+      const offsetX = 250 * scale * 0.224;
+      const offsetY = 250 * scale * 0.276;
+      const paths = [
+        routeCircuit(edgePoint(nodes[0], 'right'), { x: center.x - offsetX, y: center.y - offsetY }),
+        routeCircuit(edgePoint(nodes[1], 'left'), { x: center.x + offsetX, y: center.y - offsetY }),
+        routeCircuit(edgePoint(nodes[2], 'right'), { x: center.x - offsetX, y: center.y + offsetY }),
+        routeCircuit(edgePoint(nodes[3], 'left'), { x: center.x + offsetX, y: center.y + offsetY }),
+      ];
+      const next = { width: stageRect.width, height: stageRect.height, paths };
+      setCircuit((current) => {
+        if (Math.abs(current.width - next.width) < 0.5 && Math.abs(current.height - next.height) < 0.5 && current.paths?.every((path, index) => path.d === next.paths[index].d)) return current;
+        return next;
+      });
+    };
+
+    const observer = new ResizeObserver(updateCircuit);
+    observer.observe(stage);
+    nodeButtonRefs.current.forEach((node) => node && observer.observe(node));
+    if (prismTiltRef.current?.parentElement) observer.observe(prismTiltRef.current.parentElement);
+    window.addEventListener('resize', updateCircuit);
+    updateCircuit();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateCircuit);
+    };
+  }, []);
 
   // Mutable animation loop state stored in a single ref
   const animState = useRef({
@@ -941,40 +1015,36 @@ export function RanfurlyHeroSection({
           {/* 45-Degree Orthogonal SVG Circuit Pathways */}
           <svg
             className="rf-circuit-svg"
-            viewBox="0 0 680 490"
-            preserveAspectRatio="xMidYMid meet"
+            viewBox={`0 0 ${circuit.width} ${circuit.height}`}
+            preserveAspectRatio="none"
             aria-hidden="true"
           >
             <g className={`rf-circuit-group ${activeId === 0 ? 'is-focused' : ''}`}>
-              <path className="rf-circuit-base" d="M 196 84 L 246 84 L 284 122 L 284 176" />
-              <path className="rf-circuit-active-line" d="M 196 84 L 246 84 L 284 122 L 284 176" />
-              <path className="rf-circuit-packet" d="M 196 84 L 246 84 L 284 122 L 284 176" />
-              <circle className="rf-circuit-port" cx="246" cy="84" r="3" />
-              <circle className="rf-circuit-port" cx="284" cy="176" r="3.5" />
+              <path className="rf-circuit-base" d={circuit.paths?.[0]?.d || 'M 200 76 L 232 76 L 232 130 L 296 191'} />
+              <path className="rf-circuit-active-line" d={circuit.paths?.[0]?.d || 'M 200 76 L 232 76 L 232 130 L 296 191'} />
+              <path className="rf-circuit-packet" d={circuit.paths?.[0]?.d || 'M 200 76 L 232 76 L 232 130 L 296 191'} />
+              <circle className="rf-circuit-port" cx={circuit.paths?.[0]?.port.x ?? 232} cy={circuit.paths?.[0]?.port.y ?? 76} r="3" />
             </g>
 
             <g className={`rf-circuit-group ${activeId === 1 ? 'is-focused' : ''}`}>
-              <path className="rf-circuit-base" d="M 484 84 L 434 84 L 396 122 L 396 176" />
-              <path className="rf-circuit-active-line" d="M 484 84 L 434 84 L 396 122 L 396 176" />
-              <path className="rf-circuit-packet" d="M 484 84 L 434 84 L 396 122 L 396 176" />
-              <circle className="rf-circuit-port" cx="434" cy="84" r="3" />
-              <circle className="rf-circuit-port" cx="396" cy="176" r="3.5" />
+              <path className="rf-circuit-base" d={circuit.paths?.[1]?.d || 'M 480 76 L 448 76 L 448 130 L 384 191'} />
+              <path className="rf-circuit-active-line" d={circuit.paths?.[1]?.d || 'M 480 76 L 448 76 L 448 130 L 384 191'} />
+              <path className="rf-circuit-packet" d={circuit.paths?.[1]?.d || 'M 480 76 L 448 76 L 448 130 L 384 191'} />
+              <circle className="rf-circuit-port" cx={circuit.paths?.[1]?.port.x ?? 448} cy={circuit.paths?.[1]?.port.y ?? 76} r="3" />
             </g>
 
             <g className={`rf-circuit-group ${activeId === 2 ? 'is-focused' : ''}`}>
-              <path className="rf-circuit-base" d="M 196 406 L 246 406 L 284 368 L 284 314" />
-              <path className="rf-circuit-active-line" d="M 196 406 L 246 406 L 284 368 L 284 314" />
-              <path className="rf-circuit-packet" d="M 196 406 L 246 406 L 284 368 L 284 314" />
-              <circle className="rf-circuit-port" cx="246" cy="406" r="3" />
-              <circle className="rf-circuit-port" cx="284" cy="314" r="3.5" />
+              <path className="rf-circuit-base" d={circuit.paths?.[2]?.d || 'M 200 414 L 232 414 L 232 360 L 296 299'} />
+              <path className="rf-circuit-active-line" d={circuit.paths?.[2]?.d || 'M 200 414 L 232 414 L 232 360 L 296 299'} />
+              <path className="rf-circuit-packet" d={circuit.paths?.[2]?.d || 'M 200 414 L 232 414 L 232 360 L 296 299'} />
+              <circle className="rf-circuit-port" cx={circuit.paths?.[2]?.port.x ?? 232} cy={circuit.paths?.[2]?.port.y ?? 414} r="3" />
             </g>
 
             <g className={`rf-circuit-group ${activeId === 3 ? 'is-focused' : ''}`}>
-              <path className="rf-circuit-base" d="M 484 406 L 434 406 L 396 368 L 396 314" />
-              <path className="rf-circuit-active-line" d="M 484 406 L 434 406 L 396 368 L 396 314" />
-              <path className="rf-circuit-packet" d="M 484 406 L 434 406 L 396 368 L 396 314" />
-              <circle className="rf-circuit-port" cx="434" cy="406" r="3" />
-              <circle className="rf-circuit-port" cx="396" cy="314" r="3.5" />
+              <path className="rf-circuit-base" d={circuit.paths?.[3]?.d || 'M 480 414 L 448 414 L 448 360 L 384 299'} />
+              <path className="rf-circuit-active-line" d={circuit.paths?.[3]?.d || 'M 480 414 L 448 414 L 448 360 L 384 299'} />
+              <path className="rf-circuit-packet" d={circuit.paths?.[3]?.d || 'M 480 414 L 448 414 L 448 360 L 384 299'} />
+              <circle className="rf-circuit-port" cx={circuit.paths?.[3]?.port.x ?? 448} cy={circuit.paths?.[3]?.port.y ?? 414} r="3" />
             </g>
           </svg>
 
