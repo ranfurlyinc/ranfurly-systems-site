@@ -1,5 +1,5 @@
 const recipient = 'hello@ranfurly.us'
-const defaultSender = 'RanFurly Website <contact@send.ranfurly.us>'
+const defaultSender = 'ranfurly Website <contact@send.ranfurly.us>'
 
 function cleanText(value, maxLength) {
   return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
@@ -53,7 +53,7 @@ export default async function handler(request, response) {
   }
 
   const html = `
-    <h2>New RanFurly website inquiry</h2>
+    <h2>New ranfurly website inquiry</h2>
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Company:</strong> ${escapeHtml(company || 'Not provided')}</p>

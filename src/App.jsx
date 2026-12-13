@@ -4,143 +4,127 @@ import {
   ArrowRight,
   ArrowUpRight,
   Braces,
+  CalendarDays,
   Cloud,
-  Gauge,
+  CloudUpload,
+  CreditCard,
+  Folder,
   Layers3,
+  LockKeyhole,
   Mail,
   MapPin,
   Menu,
-  Network,
+  Palette,
   Phone,
   ShieldCheck,
   Sparkles,
-  Target,
+  Workflow,
+  Wrench,
   X,
   ChevronDown,
 } from 'lucide-react'
 import { servicePath, servicePillars } from './serviceCatalog.js'
 import { ServicesOverview, ServicePage } from './ServicesPages.jsx'
+import ApproachPage from './ApproachPage.jsx'
+import { RanfurlyHeroSection } from './components/RanfurlyHeroSection.jsx'
 
 const fiverrUrl = 'https://www.fiverr.com/dexecutioner'
 const contactEmail = 'hello@ranfurly.us'
 const whatsappUrl = 'https://wa.me/14089155585'
 const address = '2880 Zanker Rd, San Jose, CA 95134, USA'
 const servicePillarIcons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3]
-const homeServiceCards = [
-  { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.', highlights: ['Custom apps', 'SaaS & MVPs', 'APIs'] },
-  { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.', highlights: ['AI features', 'Document AI', 'Automation'] },
-  { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.', highlights: ['Cloud deploys', 'Containers', 'CI/CD'] },
-  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.', highlights: ['Secure builds', 'Security partner', 'Remediation'] },
-  { title: 'Product Quality & Support', description: 'Test, modernize, troubleshoot, and maintain applications as your users and requirements change.', highlights: ['Testing', 'Modernization', 'Maintenance'] },
+const heroLifecycleStages = [
+  { label: 'Plan', Icon: CalendarDays },
+  { label: 'Design', Icon: Palette },
+  { label: 'Build', Icon: Folder },
+  { label: 'Integrate', Icon: Workflow },
+  { label: 'Secure', Icon: CreditCard },
+  { label: 'Deploy', Icon: CloudUpload },
+  { label: 'Maintain', Icon: Wrench },
 ]
+const homeServiceCards = [
+  { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.', highlights: ['Web applications', 'Mobile applications', 'SaaS products', 'Backend & integrations'] },
+  { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.', highlights: ['Generative AI', 'Agents & LLM integration', 'Document processing', 'n8n & MCP integrations'] },
+  { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.', highlights: ['Cloud architecture', 'Cloud migration', 'Docker & Kubernetes', 'CI/CD & Terraform'] },
+  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.', highlights: ['Secure application design', 'Authentication & access control', 'DevSecOps practices', 'Security assessment coordination'] },
+  { title: 'Product Quality & Support', description: 'Evaluate, improve, troubleshoot, and support applications as your users and requirements change.', highlights: ['Technical discovery', 'Architecture reviews', 'Functional & integration QA', 'Legacy code improvements', 'Performance & reliability', 'Post-launch support'] },
+]
+
+const serviceDeliverables = (pillarIndex, deliverableIndexes) => (
+  deliverableIndexes
+    .map((index) => servicePillars[pillarIndex].deliverables[index])
+    .filter((deliverable) => typeof deliverable === 'string' && deliverable.trim().length > 0)
+)
 
 const engagements = [
   {
     need: 'Launch an MVP or SaaS product',
-    category: 'PRODUCT DEVELOPMENT',
     heading: 'Turn your idea into a product people can use.',
     description: 'We design and develop custom software, from the interface and backend to databases, authentication, and third-party integrations. Whether you’re validating an idea with an MVP or building a SaaS platform, we take it from clear requirements toward a production-ready release.',
-    deliverables: ['Full-stack web applications', 'SaaS platforms and MVPs', 'Backend systems and APIs', 'Database architecture and integrations', 'Authentication and user management', 'Third-party and payment integrations'],
-    technologyGroups: [
-      { label: 'Frontend & mobile', tools: ['TypeScript', 'React.js', 'Next.js', 'React Native'] },
-      { label: 'Backend & data', tools: ['Node.js', 'PostgreSQL', 'Prisma', 'Supabase Auth'] },
-    ],
+    deliverables: serviceDeliverables(0, [0, 1, 2, 3, 4, 5, 6]),
   },
   {
     need: 'Add AI to an existing product',
-    category: 'AI & PRODUCT INTEGRATION',
     heading: 'Make AI useful inside the product you already have.',
     description: 'We connect AI capabilities to your product’s workflows, data, and existing services. Start with a clear user or business need, then shape a practical feature or document workflow that fits your application.',
-    deliverables: ['AI-powered product features', 'LLM and API integrations', 'Document processing workflows', 'Connected tools and business data', 'Review and exception handling', 'Application integration and deployment'],
-    technologyGroups: [
-      { label: 'Application', tools: ['TypeScript', 'React.js', 'Node.js', 'Python'] },
-      { label: 'Data & search', tools: ['PostgreSQL', 'Typesense', 'Firebase'] },
-    ],
+    deliverables: serviceDeliverables(1, [0, 1, 2, 3, 4, 5, 6]),
   },
   {
     need: 'Containerize an existing application',
-    category: 'CONTAINER ENGINEERING',
     heading: 'Make your application easier to run consistently.',
     description: 'We package your existing application into containers, resolve build and runtime issues, and document how to run it across development and deployment environments.',
-    deliverables: ['Dockerfiles and Compose configuration', 'Application and service containers', 'Environment and dependency setup', 'Image build and runtime troubleshooting', 'Deployment-ready configuration', 'Run instructions and handover notes'],
-    technologyGroups: [
-      { label: 'Containers', tools: ['Docker', 'Kubernetes'] },
-      { label: 'Application & delivery', tools: ['Node.js', 'GitHub Actions', 'GitHub'] },
-    ],
+    deliverables: serviceDeliverables(2, [2, 3, 4, 5, 6]),
   },
   {
     need: 'Automate builds and deployments',
-    category: 'CI/CD & RELEASES',
     heading: 'Move each change through a clear, repeatable release process.',
     description: 'We configure delivery pipelines that automate the agreed build, validation, and deployment steps. Your team gets a more consistent route from code change to release, with clear setup and handover.',
-    deliverables: ['Automated build and release workflows', 'Test and quality checks in the pipeline', 'Deployment steps and environment configuration', 'Repository and secret configuration', 'Failure visibility and troubleshooting', 'Pipeline documentation and team handover'],
-    technologyGroups: [
-      { label: 'CI/CD & repositories', tools: ['GitHub Actions', 'GitHub', 'Turborepo'] },
-      { label: 'Testing & quality', tools: ['Playwright', 'QASE', 'Postman'] },
-    ],
+    deliverables: serviceDeliverables(2, [0, 4, 5, 6]),
   },
   {
     need: 'Deploy to cloud or Kubernetes',
-    category: 'CLOUD & INFRASTRUCTURE',
     heading: 'Put your application on infrastructure built for its needs.',
     description: 'We prepare cloud environments and container deployments around your application, operations, and delivery requirements. Cloud, Kubernetes, and infrastructure-as-code choices are scoped to the project.',
-    deliverables: ['Cloud architecture and environment setup', 'Application deployment and migration', 'Docker and Kubernetes configuration', 'Infrastructure as code', 'Production verification and documentation', 'Monitoring and maintenance planning'],
-    technologyGroups: [
-      { label: 'Cloud platforms', tools: ['AWS', 'Microsoft Azure', 'Google Cloud Platform'] },
-      { label: 'Infrastructure & delivery', tools: ['Docker', 'Kubernetes', 'Terraform', 'Vercel'] },
-    ],
+    deliverables: serviceDeliverables(2, [0, 1, 3, 4, 6]),
   },
   {
     need: 'Resolve a delivery or infrastructure issue',
-    category: 'TROUBLESHOOTING & RELIABILITY',
     heading: 'Find what’s blocking delivery and fix the right layer.',
     description: 'We investigate application delivery and infrastructure problems, identify the affected layer, and work through an agreed fix. You get a clear account of what changed and practical next steps for your team.',
-    deliverables: ['Issue diagnosis across app and infrastructure', 'Docker, Kubernetes, and CI/CD troubleshooting', 'Cloud and configuration fixes', 'Targeted reliability improvements', 'Verification of the agreed resolution', 'Technical notes and recommended next steps'],
-    technologyGroups: [
-      { label: 'Operations & infrastructure', tools: ['Docker', 'Kubernetes', 'Terraform', 'Sentry'] },
-      { label: 'Delivery & data', tools: ['GitHub Actions', 'PostgreSQL', 'Vercel'] },
+    deliverables: [
+      ...serviceDeliverables(2, [6]),
+      ...serviceDeliverables(4, [3, 5, 6]),
     ],
   },
 ]
 
 const technologyStack = [
-  { name: 'TypeScript', logo: '6a2ea986de5c19bff7484388_typscript.svg' },
-  { name: 'Zod', logo: '6aaa8b24fcd500e156e0e41c_icon%20(1).png' },
   { name: 'React.js', logo: '6a2ea986ff6ee0eb74eb9adb_react.svg' },
-  { name: 'React Native', logo: '6a2ea986ff6ee0eb74eb9adb_react.svg' },
-  { name: 'Shadcn', logo: '6aebd13980abfd9659fbe7c0_Shadcn.png', monochrome: true },
-  { name: 'Tailwind CSS', logo: '6aebd1397860ffa7840237f3_Tailwind%20CSS.png' },
-  { name: 'React Hook Form', logo: '6aebd139b77ba7adee7459c0_React%20Hook%20Form.png' },
-  { name: 'i18next', logo: '6aebd1399424f15c281ecc4b_i18next.png' },
   { name: 'Next.js', logo: '65ef2477e53824fb010b5e60_next.js.png', monochrome: true },
-  { name: 'tRPC', logo: '6aebd2c81caa85113398c7d8_tRPC.png' },
   { name: 'Node.js', logo: '65ef246828f175600449f520_node.js.png' },
   { name: 'Python', logo: '6a2ea986810063a4339fc7c0_python.svg' },
-  { name: 'JWT (JSON Web Token)', logo: '6aebd2c83515fb85c9b4e4e3_JWT.png' },
-  { name: 'Prisma', logo: '6aebd2c83e0c9ab9cfd97809_Prisma.png' },
+  { name: 'FastAPI', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
+  { name: 'TypeScript', logo: '6a2ea986de5c19bff7484388_typscript.svg' },
+  { name: 'PHP', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
+  { name: 'OpenAI', logo: 'https://cdn.simpleicons.org/openai' },
+  { name: 'Anthropic', logo: 'https://cdn.simpleicons.org/anthropic' },
+  { name: 'Google Gemini', logo: 'https://cdn.simpleicons.org/googlegemini' },
+  { name: 'LangChain', logo: 'https://cdn.simpleicons.org/langchain' },
+  { name: 'n8n', logo: 'https://cdn.simpleicons.org/n8n' },
+  { name: 'MCP', logo: 'https://cdn.simpleicons.org/modelcontextprotocol' },
   { name: 'PostgreSQL', logo: '65ef24681c59e6d7d90713b3_postgresql.png' },
-  { name: 'PostGIS', logo: '6aebd2c865573ada8f461a0e_PostGIS.png' },
-  { name: 'Supabase Auth', logo: '6aebd37d03c443bccbce5b01_Supabase%20AUth.png' },
-  { name: 'Typesense', logo: '6aebd37dd521c3c3693d919b_Typesense.png' },
-  { name: 'Firebase', logo: '6aebd37d3b2f603b308c18a3_Firebase.png' },
-  { name: 'Vercel', logo: '6aebd37da02fac73a009909e_Vercel.png', monochrome: true },
-  { name: 'Sentry', logo: '6aebd37da2b02c7e5bbdbb83_Sentry.png' },
-  { name: 'Terraform', logo: '6aebd37de303ff7450eae083_Terraform.png' },
-  { name: 'GitHub', logo: '65ef2468c40fcc781bcdd7e8_github.png', monochrome: true },
-  { name: 'Turborepo', logo: '6aebd37dbca3b9ea07ee24d5_Turborepo.png' },
-  { name: 'Google Cloud Platform', logo: '65ef24661cf6776bde7c92fa_google_cloud.png' },
+  { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+  { name: 'Redis', logo: 'https://cdn.simpleicons.org/redis' },
+  { name: 'Supabase', logo: 'https://cdn.simpleicons.org/supabase' },
   { name: 'AWS', logo: '6a2ea98699f47e772c6cbd14_aws.svg' },
   { name: 'Microsoft Azure', logo: '6aebd38861b54d1d14f422d9_Microsoft%20Azure.png' },
-  { name: 'QASE', logo: '6aebd37d773e9676cde9758c_QASE.png' },
-  { name: 'Postman', logo: '6aebd37dd1b9373fbe6b1aec_Postman.png' },
-  { name: 'Playwright', logo: '6aebd37d0925f4c93545a906_Playwright.png' },
-  { name: 'Angular', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg' },
-  { name: 'PHP', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
-  { name: 'Laravel', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg' },
-  { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+  { name: 'Google Cloud', logo: '65ef24661cf6776bde7c92fa_google_cloud.png' },
   { name: 'Docker', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
   { name: 'Kubernetes', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg' },
+  { name: 'Terraform', logo: '6aebd37de303ff7450eae083_Terraform.png' },
   { name: 'GitHub Actions', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg' },
+  { name: 'Playwright', logo: '6aebd37d0925f4c93545a906_Playwright.png' },
+  { name: 'Postman', logo: '6aebd37dd1b9373fbe6b1aec_Postman.png' },
 ]
 
 const technologyLogoBase = 'https://cdn.prod.website-files.com/65d8a073ff21367ff62a8eba/'
@@ -198,32 +182,22 @@ const differentiators = [
 
 function Brand({ footer = false }) {
   return (
-    <a className={`brand${footer ? ' brand--footer' : ''}`} href="/" aria-label="RanFurly Systems home">
-      <span className="brand__mark" aria-hidden="true">R</span>
-      <span>RanFurly Systems, Inc.</span>
+    <a className={`brand${footer ? ' brand--footer' : ''}`} href="/" aria-label="ranfurly Systems, Inc. home">
+      <img
+        className="brand__logo"
+        src="/ranfurly-logo-dark.png"
+        alt="ranfurly"
+        width="1534"
+        height="353"
+      />
     </a>
   )
 }
 
-function Header() {
+function Header({ home = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isHidden, setIsHidden] = useState(false)
   const menuCloseTimer = useRef(null)
-
-  useEffect(() => {
-    let previousY = window.scrollY
-    const updateHeader = () => {
-      const currentY = window.scrollY
-      setIsScrolled(currentY > 12)
-      if (currentY < 100 || currentY < previousY - 6) setIsHidden(false)
-      else if (currentY > previousY + 8 && currentY > 180 && !menuOpen && !servicesOpen) setIsHidden(true)
-      previousY = currentY
-    }
-    window.addEventListener('scroll', updateHeader, { passive: true })
-    return () => window.removeEventListener('scroll', updateHeader)
-  }, [menuOpen, servicesOpen])
 
   const closeMenu = () => setMenuOpen(false)
   const cancelServicesClose = () => window.clearTimeout(menuCloseTimer.current)
@@ -233,7 +207,7 @@ function Header() {
   }
 
   return (
-    <header className={`site-header${isScrolled ? ' site-header--scrolled' : ''}${isHidden ? ' site-header--hidden' : ''}`} onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
+    <header className={`site-header${home ? ' site-header--home' : ''}`} onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
       <div className="container">
         <nav className="nav" aria-label="Main navigation">
           <Brand />
@@ -252,7 +226,7 @@ function Header() {
             <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} onMouseEnter={() => { cancelServicesClose(); setServicesOpen(true) }} onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
               <button className="nav-services__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((open) => !open)}>Services <ChevronDown size={15} aria-hidden="true" /></button>
               {servicesOpen && <div className="services-menu" id="services-mega-menu">
-                <div className="services-menu__intro"><div><p className="eyebrow"><span /> RANFURLY / CAPABILITIES</p><h2>What we build</h2><p>Explore our engineering capabilities, from the first product idea to production and ongoing support.</p></div><a href="/services" onClick={() => { setServicesOpen(false); closeMenu() }}>All services <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+                <div className="services-menu__intro"><div><p>Explore our engineering capabilities, from the first product idea to production and ongoing support.</p></div><a href="/services" onClick={() => { setServicesOpen(false); closeMenu() }}>All services <ArrowUpRight size={15} aria-hidden="true" /></a></div>
                 <div className="services-menu__grid">
                   {servicePillars.map((pillar) => <section className="services-menu__pillar" key={pillar.slug}>
                     <div className="services-menu__pillar-heading"><a href={servicePath(pillar.slug)} onClick={() => { setServicesOpen(false); closeMenu() }}>{pillar.title}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
@@ -260,126 +234,18 @@ function Header() {
                     <a className="services-menu__explore" href={servicePath(pillar.slug)} onClick={() => { setServicesOpen(false); closeMenu() }}>Pillar overview <ArrowRight size={14} aria-hidden="true" /></a>
                   </section>)}
                 </div>
-                <div className="services-menu__footer"><p><strong>Not sure what you need?</strong> Tell us what you’re trying to build or improve. We’ll help identify the right approach.</p><a className="button button--small" href="/contact" onClick={() => { setServicesOpen(false); closeMenu() }}>Discuss your project <ArrowRight size={15} aria-hidden="true" /></a></div>
+                <div className="services-menu__footer"><p><strong>Not sure what you need?</strong> Tell us what you’re trying to build or improve. We’ll help identify the right approach.</p><a className="button button--small" href="/contact" onClick={() => { setServicesOpen(false); closeMenu() }}>Talk to an Expert <ArrowRight size={15} aria-hidden="true" /></a></div>
               </div>}
             </div>
+            <a href="/approach" onClick={closeMenu}>Approach</a>
             <a href="/#why-ranfurly" onClick={closeMenu}>About</a>
             <a className="button button--small" href="/contact" onClick={closeMenu}>
-              Discuss your project <ArrowUpRight size={16} aria-hidden="true" />
+              Discuss a Project <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </nav>
       </div>
     </header>
-  )
-}
-
-function HeroArt() {
-  const cardRef = useRef(null)
-  const manualPauseUntil = useRef(0)
-  const keyboardFocusWithin = useRef(false)
-  const pointerWithin = useRef(false)
-  const [activeNode, setActiveNode] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-  const [hasEntered, setHasEntered] = useState(false)
-  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-  const nodes = [
-    { label: 'Software', Icon: Braces, description: 'Applications, platforms, and APIs built around your business and the people who use them.' },
-    { label: 'AI & Automation', Icon: Sparkles, description: 'Useful AI features and automated workflows connected to real business operations.' },
-    { label: 'Cloud & DevOps', Icon: Cloud, description: 'Cloud foundations and delivery pipelines that keep products ready to run and evolve.' },
-    { label: 'Security', Icon: ShieldCheck, description: 'Security-minded engineering, with specialist support coordinated when a project calls for it.' },
-  ]
-
-  useEffect(() => {
-    const element = cardRef.current
-    if (!element) return undefined
-    if (!('IntersectionObserver' in window)) {
-      setIsVisible(true)
-      setHasEntered(true)
-      return undefined
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsVisible(entry.isIntersecting)
-      if (entry.isIntersecting) setHasEntered(true)
-    }, { threshold: 0.15 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!isVisible || prefersReducedMotion) return undefined
-    const interval = window.setInterval(() => {
-      if (!keyboardFocusWithin.current && !pointerWithin.current && Date.now() >= manualPauseUntil.current) {
-        setActiveNode((active) => (active + 1) % nodes.length)
-      }
-    }, 3600)
-    return () => window.clearInterval(interval)
-  }, [isVisible, prefersReducedMotion, nodes.length])
-
-  function selectNode(index) {
-    setActiveNode(index)
-    manualPauseUntil.current = Date.now() + 8000
-  }
-  const ActiveIcon = nodes[activeNode].Icon
-
-  return (
-    <div className="hero-art">
-      <div className="hero-art__glow" />
-      <div ref={cardRef} className={`delivery-card${hasEntered ? ' delivery-card--entered' : ''}${!isVisible ? ' delivery-card--paused' : ''}`}>
-        <div className="engineering-card__headline">
-          <span className="delivery-card__overline">One team across the lifecycle</span>
-          <h2>From idea <em>to in use.</em></h2>
-        </div>
-        <div
-          className={`engineering-network engineering-network--active-${activeNode}`}
-          role="group"
-          aria-label="Interactive engineering disciplines"
-          onMouseEnter={() => { pointerWithin.current = true }}
-          onMouseLeave={() => {
-            pointerWithin.current = false
-            manualPauseUntil.current = Date.now() + 1000
-          }}
-          onFocusCapture={() => { keyboardFocusWithin.current = true }}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              keyboardFocusWithin.current = false
-              manualPauseUntil.current = Date.now() + 1000
-            }
-          }}
-        >
-          <svg className="engineering-network__lines" viewBox="0 0 380 280" aria-hidden="true" focusable="false">
-            <path className="network-line network-line--software" d="M190 112 C190 95 190 78 190 62" />
-            <path className="network-line network-line--travel network-line--software" d="M190 112 C190 95 190 78 190 62" />
-            <path className="network-line network-line--delay-1 network-line--ai" d="M218 140 C248 140 283 140 315 140" />
-            <path className="network-line network-line--travel network-line--delay-1 network-line--ai" d="M218 140 C248 140 283 140 315 140" />
-            <path className="network-line network-line--delay-2 network-line--cloud" d="M190 168 C190 185 190 202 190 218" />
-            <path className="network-line network-line--travel network-line--delay-2 network-line--cloud" d="M190 168 C190 185 190 202 190 218" />
-            <path className="network-line network-line--delay-3 network-line--security" d="M162 140 C132 140 97 140 65 140" />
-            <path className="network-line network-line--travel network-line--delay-3 network-line--security" d="M162 140 C132 140 97 140 65 140" />
-          </svg>
-          <span className="engineering-network__center" aria-hidden="true">R</span>
-          {nodes.map(({ label, Icon }, index) => (
-            <button
-              className={`engineering-node engineering-node--${index}${activeNode === index ? ' engineering-node--active' : ''}`}
-              key={label}
-              type="button"
-              aria-label={`${label}: ${nodes[index].description}`}
-              aria-pressed={activeNode === index}
-              onMouseEnter={() => selectNode(index)}
-              onFocus={() => selectNode(index)}
-              onClick={() => selectNode(index)}
-            >
-              <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-              <span>{label}</span>
-            </button>
-          ))}
-        </div>
-        <div className="engineering-card__detail" aria-live="off" aria-atomic="true">
-          <span className="engineering-card__detail-icon"><ActiveIcon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
-          <div><span className="engineering-card__detail-label">{nodes[activeNode].label}</span><p>{nodes[activeNode].description}</p></div>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -391,17 +257,61 @@ function Hero() {
           <p className="eyebrow"><span /> Your end-to-end engineering partner</p>
           <h1>We build software that moves businesses <em>forward.</em></h1>
           <p className="hero__intro">
-            RanFurly designs and builds custom software, SaaS platforms, AI-powered applications and cloud infrastructure. From your first MVP to complex business systems, we bring the engineering together to build, deploy and maintain reliable products.
+            ranfurly designs and builds custom software, SaaS platforms, AI-powered applications and cloud infrastructure. From your first MVP to complex business systems, we bring the engineering together to build, deploy and maintain reliable products.
           </p>
           <div className="hero__actions">
             <a className="button" href="/contact">
-              Discuss Your Project <ArrowRight size={17} aria-hidden="true" />
+              Discuss a Project <ArrowRight size={17} aria-hidden="true" />
             </a>
             <a className="text-link" href="#services">Explore Services <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
-          <p className="hero__note">Plan · Design · Build · Integrate · Secure · Deploy · Maintain</p>
         </div>
-        <HeroArt />
+        <RanfurlyHeroSection embedded initialPillar={1} />
+      </div>
+    </section>
+  )
+}
+
+function LifecycleBand() {
+  return (
+    <section className="lifecycle-band" aria-label="Ranfurly's seven-stage delivery lifecycle">
+      <div className="container lifecycle-band__inner">
+        <p className="lifecycle-band__eyebrow">The delivery lifecycle</p>
+        <div className="lifecycle-band__flow">
+          <div className="lifecycle-band__track" aria-hidden="true"><span /></div>
+          <ol className="lifecycle-band__stages">
+            {heroLifecycleStages.map(({ label, Icon }) => (
+              <li key={label}>
+                <span className="lifecycle-band__icon" aria-hidden="true"><Icon size={16} strokeWidth={1.8} /></span>
+                <span className="lifecycle-band__label">{label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function MetricsBand() {
+  const metrics = [
+    { value: '500', label: 'Projects delivered' },
+    { value: '400', label: 'Happy customers' },
+    { value: '10', label: 'Engineers' },
+    { value: '5', label: 'Years of experience' },
+  ]
+
+  return (
+    <section className="metrics-band" aria-label="ranfurly at a glance">
+      <div className="container">
+        <ul className="metrics-band__grid">
+          {metrics.map(({ value, label }) => (
+            <li className="metrics-band__item" key={label}>
+              <span className="metrics-band__value" aria-label={`${value}+`}>{value}<span className="metrics-band__suffix" aria-hidden="true">+</span></span>
+              <span className="metrics-band__label">{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -410,23 +320,24 @@ function Hero() {
 function Engagements() {
   const [selected, setSelected] = useState(0)
   const engagement = engagements[selected]
-  const EngagementIcon = [Layers3, Sparkles, Braces, Network, Cloud, Gauge][selected]
 
   return (
-    <section className="engagements section" id="delivery" aria-labelledby="engagements-heading">
+    <section className="engagements section" id="delivery" aria-labelledby="engagements-heading" data-reveal>
       <div className="container">
         <div className="engagements__heading">
           <p className="eyebrow"><span /> How we help</p>
-          <h2 id="engagements-heading">From your next challenge<br />to a <em>working solution.</em></h2>
+          <h2 id="engagements-heading">What do you need to<br />move <em>forward?</em></h2>
         </div>
         <div className="engagement-console">
           <div className="engagement-console__bar">
             <span className="engagement-console__dots" aria-hidden="true"><i /><i /><i /></span>
-            <span>RANFURLY / DELIVERY CAPABILITIES</span>
+            <span className="engagement-console__address"><LockKeyhole size={13} aria-hidden="true" /> https://ranfurly.us</span>
+            <span aria-hidden="true" />
           </div>
           <div className="engagement-console__body">
-            <div className="engagement-picker" role="group" aria-label="Choose a project need">
-              <p className="engagement-picker__prompt">What do you need to move forward?</p>
+            <div className="engagement-picker" role="group" aria-label="Choose a project need" aria-describedby="engagement-picker-hint">
+              <p className="engagement-picker__prompt">Choose your starting point</p>
+              <p className="engagement-picker__hint" id="engagement-picker-hint">Select a need to see what ranfurly can deliver.</p>
               {engagements.map((item, index) => (
                 <button
                   className={`engagement-option${selected === index ? ' engagement-option--active' : ''}`}
@@ -437,58 +348,37 @@ function Engagements() {
                   onClick={() => setSelected(index)}
                 >
                   <span>{item.need}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="engagement-option__indicator" aria-hidden="true"><ArrowRight size={16} /></span>
                 </button>
               ))}
             </div>
             <article className="engagement-detail" id="engagement-detail" key={selected} aria-live="polite">
-              <div className="engagement-detail__top">
-                <span className="engagement-detail__eyebrow">SELECTED CAPABILITY / {engagement.category}</span>
-                <span className="engagement-detail__icon"><EngagementIcon size={21} strokeWidth={1.7} aria-hidden="true" /></span>
-              </div>
               <h3>{engagement.heading}</h3>
               <p>{engagement.description}</p>
               <div className="engagement-detail__deliverables">
                 <h4>What we deliver</h4>
                 <ul>{engagement.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
-              <a href="/contact" className="engagement-detail__link">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a href="/contact" className="engagement-detail__link">Talk to an Expert <ArrowUpRight size={15} aria-hidden="true" /></a>
             </article>
           </div>
-          <div className="engagement-stack" aria-label="Selected technologies">
-            <div className="engagement-stack__heading">
-              <span>Selected technologies</span>
-              <p>Chosen to fit your project</p>
-            </div>
-            <div className="engagement-stack__groups">
-              {engagement.technologyGroups.map((group) => (
-                <div className="engagement-stack__group" key={group.label}>
-                  <h4>{group.label}</h4>
-                  <div className="engagement-stack__tools">
-                    {group.tools.map((name) => {
-                      const technology = technologyStack.find((item) => item.name === name)
-                      if (!technology) return null
-                      return (
-                        <span className="technology-badge" key={technology.name}>
-                          <img
-                            className={technology.monochrome ? 'technology-badge__logo technology-badge__logo--monochrome' : 'technology-badge__logo'}
-                            src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`}
-                            alt=""
-                            aria-hidden="true"
-                            loading="lazy"
-                            decoding="async"
-                            onError={(event) => { event.currentTarget.style.display = 'none' }}
-                          />
-                          <span>{technology.name}</span>
-                        </span>
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
+        <ul className="technology-cloud" aria-label="Technologies">
+          {technologyStack.map((technology) => (
+            <li className="technology-badge" key={technology.name}>
+              <img
+                className={technology.monochrome ? 'technology-badge__logo technology-badge__logo--monochrome' : 'technology-badge__logo'}
+                src={technology.logo.startsWith('http') ? technology.logo : `${technologyLogoBase}${technology.logo}`}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                onError={(event) => { event.currentTarget.style.display = 'none' }}
+              />
+              <span>{technology.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -496,7 +386,7 @@ function Engagements() {
 
 function Services() {
   return (
-    <section className="section services" id="services">
+    <section className="section services" id="services" data-reveal>
       <div className="container">
         <div className="section-heading">
           <div>
@@ -509,7 +399,7 @@ function Services() {
           {servicePillars.map((pillar, index) => {
             const Icon = servicePillarIcons[index]
             const card = homeServiceCards[index]
-            return <article className="service-card" key={pillar.slug}>
+            return <article className="service-card" key={pillar.slug} data-reveal>
               <div className="service-card__top">
                 <div className="service-card__icon"><Icon size={21} strokeWidth={1.7} aria-hidden="true" /></div>
                 <h3>{card.title}</h3>
@@ -530,18 +420,18 @@ function Services() {
 
 function WhyRanFurly() {
   return (
-    <section className="why section" id="why-ranfurly" aria-labelledby="why-heading">
+    <section className="why section" id="why-ranfurly" aria-labelledby="why-heading" data-reveal>
       <div className="container">
         <div className="why__heading">
-          <p className="why__kicker">RANFURLY <span>/</span> OUR DIFFERENCE</p>
+          <p className="why__kicker"><strong className="brand-word">ranfurly</strong> <span>/</span> OUR DIFFERENCE</p>
           <div className="why__heading-row">
-            <h2 id="why-heading">Why RanFurly</h2>
+            <h2 id="why-heading">Why ranfurly</h2>
             <p>Clear ownership, practical engineering, and your business goals in view at every stage.</p>
           </div>
         </div>
         <div className="why-grid">
           {differentiators.map(({ title, description, featured }) => (
-            <article className={`why-card${featured ? ' why-card--featured' : ''}`} key={title}>
+            <article className={`why-card${featured ? ' why-card--featured' : ''}`} key={title} data-reveal>
               <h3>{title}</h3>
               <p>{description}</p>
             </article>
@@ -554,13 +444,13 @@ function WhyRanFurly() {
 
 function Approach() {
   return (
-    <section className="section approach" id="approach">
+    <section className="section approach" id="approach" data-reveal>
       <div className="container approach__grid">
         <div className="approach__intro">
           <p className="eyebrow"><span /> A clear way forward</p>
           <h2>From idea<br />to <em>in use.</em></h2>
           <p>A dedicated engineering team works directly with you from discovery through launch. Clear milestones keep priorities and progress visible, with support as your product evolves.</p>
-          <a className="text-link" href="/contact">Talk through a project <ArrowRight size={15} aria-hidden="true" /></a>
+          <a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="steps-list">
           {steps.map((step, index) => (
@@ -582,19 +472,17 @@ function Footer() {
         <div className="footer__main">
           <div className="footer__identity">
             <Brand footer />
-            <p>Custom software, AI, and cloud engineering for growing businesses.</p>
           </div>
           <nav className="footer__links" aria-label="Footer navigation">
             <a href="/services">Services</a>
-            <a href="/#why-ranfurly">Why RanFurly</a>
-            <a href="/#approach">Approach</a>
+            <a href="/#why-ranfurly">Why ranfurly</a>
+            <a href="/approach">Approach</a>
             <a href="/contact">Contact</a>
             <a href={fiverrUrl} target="_blank" rel="noreferrer">Fiverr <ArrowUpRight size={13} aria-hidden="true" /></a>
           </nav>
-          <a className="footer__cta" href="/contact">Discuss a project <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} RanFurly Systems, Inc.</span>
+          <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           <span>San Jose, California, USA</span>
         </div>
@@ -605,7 +493,7 @@ function Footer() {
 
 function ContactDetails() {
   return (
-    <aside className="contact-details" aria-label="RanFurly contact details">
+    <aside className="contact-details" aria-label="ranfurly contact details">
       <div className="contact-details__top">
         <span className="contact-details__label">PREFER A DIRECT CONVERSATION?</span>
         <span className="contact-details__spark" aria-hidden="true">✳</span>
@@ -715,12 +603,12 @@ function ContactPage() {
     <main className="contact-page">
       <div className="container">
         <a className="contact-page__back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to home</a>
-        <div className="contact-page__intro">
+        <div className="contact-page__intro" data-reveal>
           <p className="eyebrow"><span /> Start a conversation</p>
           <h1>Tell us what<br />you’re <em>working on.</em></h1>
           <p>Share what you’re building, improving, or trying to solve. We’ll help you identify a practical next step.</p>
         </div>
-        <div className="contact-page__grid">
+        <div className="contact-page__grid" data-reveal>
           <ContactDetails />
           <ContactForm />
         </div>
@@ -732,23 +620,51 @@ function ContactPage() {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/$/, '') || '/'
   const isContactPage = pathname === '/contact'
+  const isApproachPage = pathname === '/approach'
   const isServicesOverview = pathname === '/services'
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice('/services/'.length) : null
 
+  useEffect(() => {
+    const targets = document.querySelectorAll('[data-reveal]')
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'))
+      return undefined
+    }
+    document.documentElement.classList.add('motion-ready')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+    targets.forEach((target) => observer.observe(target))
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('motion-ready')
+    }
+  }, [])
+
   if (isContactPage) {
-    document.title = 'Contact RanFurly Systems — Start a conversation'
+    document.title = 'Contact ranfurly Systems — Start a conversation'
+  } else if (isApproachPage) {
+    document.title = 'Our Approach | ranfurly Systems'
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.content = 'Explore ranfurly’s software delivery process, from discovery and architecture through engineering, security, deployment, and ongoing operations.'
   } else if (pathname === '/') {
-    document.title = 'RanFurly Systems'
+    document.title = 'ranfurly Systems'
   }
 
   return (
     <>
-      <div className="topline" />
-      <Header />
-      {isContactPage ? <ContactPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
+      <Header home={pathname === '/'} />
+      {isContactPage ? <ContactPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main>
           <Hero />
-          <div className="hero-separator" aria-hidden="true" />
+          <MetricsBand />
+          <LifecycleBand />
           <Engagements />
           <Services />
           <WhyRanFurly />
