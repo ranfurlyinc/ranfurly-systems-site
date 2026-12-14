@@ -4,42 +4,27 @@ import {
   ArrowRight,
   ArrowUpRight,
   Braces,
-  CalendarDays,
   Cloud,
-  CloudUpload,
-  CreditCard,
-  Folder,
   Layers3,
   LockKeyhole,
   MapPin,
   Menu,
-  Palette,
   ShieldCheck,
   Sparkles,
-  Workflow,
-  Wrench,
   X,
   ChevronDown,
 } from 'lucide-react'
 import { servicePath, servicePillars } from './serviceCatalog.js'
 import { ServicesOverview, ServicePage } from './ServicesPages.jsx'
 import ApproachPage from './ApproachPage.jsx'
+import AboutPage from './AboutPage.jsx'
 import { RanfurlyHeroSection } from './components/RanfurlyHeroSection.jsx'
+import LifecycleBand from './components/LifecycleBand.jsx'
 
-const fiverrUrl = 'https://www.fiverr.com/dexecutioner'
 const contactEmail = 'hello@ranfurly.us'
 const whatsappUrl = 'https://wa.me/14089155585'
 const address = '2880 Zanker Rd, San Jose, CA 95134, USA'
 const servicePillarIcons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3]
-const heroLifecycleStages = [
-  { label: 'Plan', Icon: CalendarDays },
-  { label: 'Design', Icon: Palette },
-  { label: 'Build', Icon: Folder },
-  { label: 'Integrate', Icon: Workflow },
-  { label: 'Secure', Icon: CreditCard },
-  { label: 'Deploy', Icon: CloudUpload },
-  { label: 'Maintain', Icon: Wrench },
-]
 const homeServiceCards = [
   { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.' },
   { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.' },
@@ -235,6 +220,7 @@ function Header({ home = false }) {
               </div>}
             </div>
             <a href="/approach" onClick={closeMenu}>Approach</a>
+            <a href="/about" onClick={closeMenu}>About</a>
             <a className="button button--small" href="/contact" onClick={closeMenu}>
               Discuss a Project <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -265,27 +251,6 @@ function Hero() {
         <RanfurlyHeroSection embedded initialPillar={1} />
       </div>
     </section>
-  )
-}
-
-function LifecycleBand() {
-  return (
-    <div className="lifecycle-band" role="group" aria-label="Ranfurly's seven-stage delivery lifecycle" data-reveal>
-      <div className="container lifecycle-band__inner">
-        <p className="lifecycle-band__eyebrow">The delivery lifecycle</p>
-        <div className="lifecycle-band__flow">
-          <div className="lifecycle-band__track" aria-hidden="true"><span /></div>
-          <ol className="lifecycle-band__stages">
-            {heroLifecycleStages.map(({ label, Icon }) => (
-              <li key={label}>
-                <span className="lifecycle-band__icon" aria-hidden="true"><Icon size={16} strokeWidth={1.8} /></span>
-                <span className="lifecycle-band__label">{label}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -471,7 +436,7 @@ function Footer() {
             <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
           </div>
           <nav className="footer__links" aria-label="Footer links">
-            <a href={fiverrUrl} target="_blank" rel="noreferrer">Fiverr <ArrowUpRight size={13} aria-hidden="true" /></a>
+            <a href="/contact">Contact Us</a>
           </nav>
         </div>
       </div>
@@ -616,6 +581,7 @@ function ContactPage() {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/$/, '') || '/'
   const isContactPage = pathname === '/contact'
+  const isAboutPage = pathname === '/about'
   const isApproachPage = pathname === '/approach'
   const isServicesOverview = pathname === '/services'
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice('/services/'.length) : null
@@ -649,6 +615,17 @@ export default function App() {
     document.title = 'Our Approach | ranfurly Systems'
     const description = document.querySelector('meta[name="description"]')
     if (description) description.content = 'Explore ranfurly’s software delivery process, from discovery and architecture through engineering, security, deployment, and ongoing operations.'
+  } else if (isAboutPage) {
+    document.title = 'About RanFurly | Software Development & Engineering Company'
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.content = 'Discover RanFurly, a software engineering company delivering custom software development, AI solutions, cloud infrastructure and DevOps services.'
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.append(canonical)
+    }
+    canonical.href = 'https://ranfurly.us/about'
   } else if (pathname === '/') {
     document.title = 'ranfurly Systems'
   }
@@ -656,7 +633,7 @@ export default function App() {
   return (
     <>
       <Header home={pathname === '/'} />
-      {isContactPage ? <ContactPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
+      {isContactPage ? <ContactPage /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main>
           <Hero />
           <MetricsBand />
