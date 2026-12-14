@@ -884,19 +884,6 @@ h1 em, h2 em { font-family: var(--display); font-weight: 500; }
 .security-process__grid article { min-height: 180px; padding: 21px 19px; border: 1px solid #dce5dd; border-radius: 12px; background: linear-gradient(155deg,#fff 55%,#f4f8f1); box-shadow: 0 5px 16px rgba(27,52,37,.035); }
 .security-process__grid h3 { margin: 0 0 11px; color: #20392c; font: 700 16px/1.35 var(--sans); }
 .security-process__grid p { margin: 0; color: #4e5e53; font-size: 14px; line-height: 1.55; }
-.securitywall-panel { position: relative; margin: 22px 16px 15px; padding: 32px; border: 1px solid #dce5dd; border-radius: 15px; background: radial-gradient(ellipse at 100% 0%,rgba(204,225,189,.38),transparent 36%),linear-gradient(145deg,#f8faf6,#edf3ec); }
-.securitywall-panel .eyebrow { margin-bottom: 13px; color: #4c6555; }
-.securitywall-panel h2 { margin: 0 0 12px; color: #20392c; font: 700 clamp(30px,3.6vw,40px)/1.12 var(--display); letter-spacing: -.05em; }
-.securitywall-panel__intro { max-width: 760px; margin: 0 0 24px; color: #4e5e53; font-size: 16px; line-height: 1.65; }
-.securitywall-roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.securitywall-roles article { min-height: 142px; padding: 21px 22px; border: 1px solid #d8e2d5; border-radius: 11px; background: rgba(255,255,255,.9); box-shadow: 0 4px 14px rgba(27,52,37,.04); }
-.securitywall-roles article > span { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 8px; border-radius: 5px; color: #44623b; background: #eaf1e5; font: 750 10px/1.4 var(--sans); letter-spacing: .09em; }
-.securitywall-roles article:last-child > span { color: #31583d; background: #e2eee3; }
-.securitywall-role-logo { display: block; width: 142px; height: 30px; margin: 0 0 9px; object-fit: contain; object-position: left center; }
-.securitywall-role-logo--ranfurly { width: 142px; }
-.securitywall-roles h3 { margin: 11px 0 7px; color: #20392c; font: 700 18px/1.35 var(--sans); }
-.securitywall-roles p { max-width: 490px; margin: 0; color: #4e5e53; font-size: 14px; line-height: 1.6; }
-.securitywall-panel__scope { margin: 19px 0 0; padding-top: 14px; border-top: 1px solid #dce5dd; color: #536158; font-size: 13px; line-height: 1.5; }
 .service-security-page .cloud-cta { margin-top: 18px; padding: 29px 31px; }
 .service-quality-page > .container { padding-bottom: 10px; }
 .service-quality-page .service-breadcrumbs { padding-bottom: 14px; }
@@ -1078,8 +1065,6 @@ h1 em, h2 em { font-family: var(--display); font-weight: 500; }
   .security-process__grid article { min-height: 170px; }
   .security-deliver .cloud-capabilities article { padding: 19px; }
   .security-process { padding-top: 20px; }
-  .securitywall-panel { margin: 18px 0 12px; padding: 23px 19px; }
-  .securitywall-roles { grid-template-columns: 1fr; gap: 10px; }
   .service-security-page .cloud-cta { margin-top: 16px; padding: 24px 20px; }
   .quality-hero { padding: 19px 0 22px; }
   .quality-hero h1 { font-size: clamp(38px,10vw,54px); }

@@ -23,7 +23,7 @@ const CAPABILITIES = [
   {
     id: 2,
     title: 'Security',
-    desc: 'Security-conscious development, with specialist expertise through SecurityWall.co when needed.',
+    desc: 'Security-conscious development supported by RanFurly’s in-house security engineers.',
     stages: ['Integrate', 'Secure', 'Maintain'],
   },
   {

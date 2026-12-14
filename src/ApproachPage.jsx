@@ -11,7 +11,7 @@ const stages = [
 ]
 
 const practices = [
-  { title: 'Security & DevSecOps', description: 'Security-conscious architecture, development, and delivery, with SecurityWall.co collaboration when specialist expertise is needed.' },
+  { title: 'Security & DevSecOps', description: 'Security-conscious architecture, development, and delivery supported by RanFurly’s in-house security engineers.' },
   { title: 'Quality assurance', description: 'Code reviews, functional and integration testing, and automated validation.' },
   { title: 'Software architecture', description: 'Technical decisions that support maintainability, integration, and future development.' },
   { title: 'Automation & integration', description: 'Automated workflows, CI/CD pipelines, APIs, and connected business systems.' },

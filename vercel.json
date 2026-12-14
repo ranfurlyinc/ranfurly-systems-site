@@ -1,8 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ranfurly.us" }],
+      "destination": "https://ranfurly.us/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/contact", "destination": "/" },
     { "source": "/services", "destination": "/" },
-    { "source": "/services/:path*", "destination": "/" }
+    { "source": "/services/:path*", "destination": "/" },
+    { "source": "/about", "destination": "/" },
+    { "source": "/approach", "destination": "/" }
   ]
 }

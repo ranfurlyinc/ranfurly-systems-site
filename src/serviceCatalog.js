@@ -51,11 +51,11 @@ export const servicePillars = [
     title: 'Cybersecurity & Secure Engineering',
     menuDescription: 'Secure development · Security reviews · Risk reduction',
     headline: 'Make security part of the engineering process.',
-    intro: 'Our in-house security engineer works with product and development teams to build security into applications, infrastructure and deployment.',
+    intro: 'Our security engineers work with product and development teams to build security into applications, infrastructure and deployment.',
     detail: 'We assess application and infrastructure risks, advise on practical controls, and work with engineers to implement and verify security improvements throughout the development lifecycle.',
     deliverables: ['Security-conscious application architecture and coding', 'Authentication and authorization implementation', 'Application configuration and access-control improvements', 'DevSecOps practices in delivery workflows', 'Application and infrastructure security reviews', 'Vulnerability remediation and verification'],
     process: ['Review the application, users, data, integrations, and environment', 'Identify and prioritize security risks', 'Apply appropriate controls during engineering', 'Implement agreed security improvements', 'Verify and document completed work'],
-    securityNote: 'Security reviews and remediation are delivered by RanFurly’s in-house security engineer in collaboration with the product and development team.',
+    securityNote: 'Security reviews and remediation are delivered by RanFurly’s in-house security engineers in collaboration with the product and development team.',
     services: [
       ['Secure Application Development', 'secure-application-development'], ['DevSecOps Engineering', 'devsecops-engineering'], ['Security Assessment Collaboration', 'security-assessment-collaboration'], ['Security Improvements & Remediation', 'security-remediation'],
     ],

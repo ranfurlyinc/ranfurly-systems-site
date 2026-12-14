@@ -29,7 +29,7 @@ const homeServiceCards = [
   { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.' },
   { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.' },
   { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.' },
-  { title: 'Secure Engineering', description: 'Build with security in mind, with specialist SecurityWall collaboration where a project calls for it.' },
+  { title: 'Secure Engineering', description: 'Build with security in mind, supported by RanFurly’s in-house security engineers.' },
   { title: 'Product Quality & Support', description: 'Evaluate, improve, troubleshoot, and support applications as your users and requirements change.' },
 ]
 
@@ -154,7 +154,7 @@ const differentiators = [
   },
   {
     title: 'Security-Conscious Development',
-    description: 'We build with security in mind and coordinate with SecurityWall.co when a project calls for specialist security expertise.',
+    description: 'Our security engineers work with the development team to build security into applications, infrastructure, and delivery workflows.',
     featured: true,
   },
 ]
@@ -249,30 +249,6 @@ function Hero() {
           </div>
         </div>
         <RanfurlyHeroSection embedded initialPillar={1} />
-      </div>
-    </section>
-  )
-}
-
-function MetricsBand() {
-  const metrics = [
-    { value: '500', label: 'Projects delivered' },
-    { value: '400', label: 'Happy customers' },
-    { value: '10', label: 'Engineers' },
-    { value: '5', label: 'Years of experience' },
-  ]
-
-  return (
-    <section className="metrics-band" aria-label="ranfurly at a glance">
-      <div className="container">
-        <ul className="metrics-band__grid">
-          {metrics.map(({ value, label }) => (
-            <li className="metrics-band__item" key={label} data-reveal>
-              <span className="metrics-band__value" aria-label={`${value}+`}>{value}<span className="metrics-band__suffix" aria-hidden="true">+</span></span>
-              <span className="metrics-band__label">{label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -630,13 +606,22 @@ export default function App() {
     document.title = 'ranfurly Systems'
   }
 
+  useEffect(() => {
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.append(canonical)
+    }
+    canonical.href = `https://ranfurly.us${pathname === '/' ? '/' : pathname}`
+  }, [pathname])
+
   return (
     <>
       <Header home={pathname === '/'} />
       {isContactPage ? <ContactPage /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main>
           <Hero />
-          <MetricsBand />
           <Engagements />
           <Services />
           <WhyRanFurly />

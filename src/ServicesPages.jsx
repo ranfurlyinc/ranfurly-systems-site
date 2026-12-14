@@ -254,12 +254,12 @@ function SecurityEngineeringPage({ pillar }) {
       <div className="container">
         <Breadcrumbs current={pillar.short} />
         <section className="security-hero" data-reveal><h1>Make <em>security</em> part of the engineering process.</h1>
-          <p>Our security engineer works alongside our development team to build security into applications, infrastructure and deployment—and to assess and address risks as the product evolves.</p>
+          <p>Our security engineers work alongside the development team to build security into applications, infrastructure and deployment, and to assess and address risks as products evolve.</p>
         </section>
         <section className="cloud-section security-deliver" data-reveal><div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p><h2>Security-conscious engineering.</h2></div>
           <div className="cloud-capabilities">{capabilities.map(([title, items]) => <article key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
-        <section className="cloud-section security-process" data-reveal><div className="security-process__heading"><div><p className="eyebrow"><span /> HOW WE WORK</p><h2>Security built into every step.</h2></div><p>From understanding your environment to verifying improvements, your security engineer works alongside the people building your product.</p></div>
+        <section className="cloud-section security-process" data-reveal><div className="security-process__heading"><div><p className="eyebrow"><span /> HOW WE WORK</p><h2>Security built into every step.</h2></div><p>Our security engineers work with the product and development team to understand your environment, identify project needs, implement improvements, and verify the work.</p></div>
           <div className="security-process__grid">{stages.map(([title, description]) => <article key={title} data-reveal><h3>{title}</h3><p>{description}</p></article>)}</div>
         </section>
         <section className="cloud-cta security-cta" data-reveal><div><p className="eyebrow"><span /> BUILD WITH SECURITY IN MIND</p><h2>Let’s make your software<br /><em>more secure.</em></h2><p>Whether you’re developing a new application, improving existing infrastructure or addressing security findings, let’s discuss how we can help.</p></div><a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a></section>
@@ -317,7 +317,6 @@ function AiAutomationPage({ pillar }) {
     ['Business Process Automation', ['Automate repetitive work across connected business systems', 'Coordinate API and application workflows', 'Add approvals, exception handling and monitoring']],
     ['n8n Workflow Automation', ['Design and implement n8n workflows', 'Connect triggers, APIs, AI models and business data', 'Configure retries, monitoring and error handling']],
     ['MCP Integrations', ['Connect AI assistants to approved tools and information', 'Build MCP servers and tool integrations', 'Manage permissions and validate actions']],
-    ['Grok Bots', ['Build conversational bots powered by Grok', 'Connect bots to approved knowledge and business workflows', 'Add clear escalation and human handoff paths']],
   ]
   return (
     <main className="services-page service-detail-page service-software-page service-ai-page">
