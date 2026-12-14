@@ -18,7 +18,8 @@ Use Node.js 20.19+ or 22.12+ for the current Vite release line. Use `pnpm build`
 - `src/styles.css` — responsive visual system and layouts
 - `src/main.jsx` — React entry point
 - `api/contact.js` — Vercel Function that sends contact form inquiries through Resend
-- `public/favicon.svg` — RanFurly mark
+- `public/favicon.ico`, `public/favicon-*.png` — browser tab and bookmark icons
+- `public/apple-touch-icon.png`, `public/android-chrome-*.png`, `public/site.webmanifest` — mobile home-screen icons and app metadata
 
 ## Current content choices
 
