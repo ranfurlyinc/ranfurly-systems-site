@@ -324,11 +324,12 @@ function AiAutomationPage({ pillar }) {
       <div className="container">
         <Breadcrumbs current={pillar.short} />
         <section className="ai-hero" data-reveal>
-          <div className="ai-hero__copy"><h1>Put AI to work on <em>real business problems.</em></h1>
+          <div className="ai-hero__copy"><p className="eyebrow"><span /> AI &amp; AUTOMATION</p><h1>Put AI to work on <em>real business problems.</em></h1>
             <p>We design and build AI-powered applications, intelligent agents and automated workflows that connect your systems, simplify complex processes and make information more useful.</p>
+            <div className="ai-hero__actions"><a className="button" href="/contact">Discuss an AI Project <ArrowRight size={17} aria-hidden="true" /></a><a className="ai-hero__secondary" href="#ai-capabilities">Explore capabilities <ArrowRight size={15} aria-hidden="true" /></a></div>
           </div>
         </section>
-        <section className="software-outcomes" data-reveal>
+        <section className="software-outcomes" id="ai-capabilities" data-reveal>
           <div className="software-section-heading ai-services-heading"><p className="eyebrow"><span /> WHAT WE DELIVER</p><h2>Practical AI for everyday work.</h2></div>
           <div className="software-outcome-grid">{capabilities.map(([title, items]) => <article className="software-outcome" key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
@@ -368,9 +369,32 @@ function SoftwareDevelopmentPage({ pillar }) {
       <div className="container">
         <Breadcrumbs current={pillar.short} />
         <section className="software-intro" data-reveal>
-          <h1>From first idea to <em>real product.</em></h1>
-          <div className="software-intro__support">
+          <div className="software-intro__copy">
+            <p className="eyebrow"><span /> SOFTWARE DEVELOPMENT</p>
+            <h1>From first idea to <em>real product.</em></h1>
             <p>We turn your goals into dependable software, from an initial release to a platform ready to scale.</p>
+            <div className="software-intro__actions">
+              <a className="button" href="/contact">Discuss Your Project <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="software-intro__secondary" href="#software-outcomes-heading">Explore what we build <ArrowRight size={15} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <div className="software-hero-art" role="img" aria-label="Illustration of a product dashboard with messaging, a delivery checklist, and product analytics">
+            <div className="software-hero-art__scene" aria-hidden="true">
+              <div className="software-product-window">
+                <div className="software-product-window__bar"><span className="software-product-window__brand"><i /> NORTHSTAR</span><span className="software-product-window__profile">AM</span></div>
+                <div className="software-product-window__body">
+                  <div className="software-product-window__rail"><i /><i /><i /><i /></div>
+                  <div className="software-product-window__content">
+                    <div className="software-product-window__heading"><div><small>YOUR WORKSPACE</small><strong>Project overview</strong></div><span>•••</span></div>
+                    <div className="software-product-window__stats"><div><small>Active projects</small><strong>12</strong><i>+2 this month</i></div><div><small>Release health</small><strong>98<span>%</span></strong><i>On track</i></div></div>
+                    <div className="software-product-window__chart"><div><small>Product activity</small><span>Last 7 days</span></div><svg viewBox="0 0 300 74" preserveAspectRatio="none"><path className="software-product-window__chart-fill" d="M0 61 C25 56 30 45 55 50 S90 39 112 45 S146 24 171 34 S205 19 230 27 S267 9 300 13 V74 H0Z" /><path className="software-product-window__chart-line" d="M0 61 C25 56 30 45 55 50 S90 39 112 45 S146 24 171 34 S205 19 230 27 S267 9 300 13" /></svg><div className="software-product-window__chart-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div>
+                  </div>
+                </div>
+              </div>
+              <div className="software-product-float software-product-float--message"><div className="software-product-float__title"><span className="software-product-float__avatar">J</span><span><strong>Team chat</strong><small>Jordan · just now</small></span></div><p>That new flow feels much clearer.</p><div className="software-product-float__reply">Thanks! It’s ready for review <span>✓</span></div></div>
+              <div className="software-product-float software-product-float--tasks"><strong>Release checklist</strong><span><i>✓</i> Design approved</span><span><i>✓</i> API connected</span><span><b /> Ready to deploy</span></div>
+              <div className="software-product-float software-product-float--progress"><span className="software-product-float__progress-ring">85%</span><span><strong>Project progress</strong><small>Moving right along</small></span></div>
+            </div>
           </div>
         </section>
         <section className="software-outcomes" aria-labelledby="software-outcomes-heading" data-reveal>

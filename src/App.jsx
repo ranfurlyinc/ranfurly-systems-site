@@ -350,7 +350,7 @@ function Services() {
             </article>
           })}
         </div>
-        <p className="services-footnote"><span aria-hidden="true">✳</span> <a href="/services">Explore all five service pillars <ArrowRight size={14} aria-hidden="true" /></a></p>
+        <p className="services-footnote"><a href="/services">Explore all five service pillars <ArrowRight size={14} aria-hidden="true" /></a></p>
       </div>
     </section>
   )
@@ -412,7 +412,7 @@ function Footer() {
             <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
           </div>
           <nav className="footer__links" aria-label="Footer links">
-            <a href="/contact">Contact Us</a>
+            <a href="/contact">Contact Us <ArrowUpRight size={13} aria-hidden="true" /></a>
           </nav>
         </div>
       </div>
@@ -425,7 +425,6 @@ function ContactDetails() {
     <aside className="contact-details" aria-label="ranfurly contact details" data-reveal>
       <div className="contact-details__top">
         <span className="contact-details__label">GET IN TOUCH</span>
-        <span className="contact-details__spark" aria-hidden="true">✳</span>
       </div>
       <a className="contact-detail" href={`mailto:${contactEmail}`} aria-label={`Email ${contactEmail}`}>
         <span className="contact-detail__icon contact-detail__icon--email" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg></span>
