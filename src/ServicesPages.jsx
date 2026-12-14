@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowRight, ArrowUpRight, Braces, Check, ChevronRight, Cloud, Layers3, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Braces, Check, ChevronRight, Cloud, Database, Globe, Layers3, PanelsTopLeft, PlugZap, ShieldCheck, Smartphone, Sparkles, Wrench } from 'lucide-react'
 import { servicePath, servicePillars } from './serviceCatalog.js'
 
 const icons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3]
@@ -352,6 +352,7 @@ function AiAutomationPage({ pillar }) {
 }
 
 function SoftwareDevelopmentPage({ pillar }) {
+  const outcomeIcons = [Braces, Globe, Smartphone, Layers3, PanelsTopLeft, Braces, Database, PlugZap, Wrench]
   const outcomes = [
     ['Custom Software Development', ['Business-specific applications', 'Internal business tools', 'Custom management systems', 'Workflow-driven software']],
     ['Web Application Development', ['Customer portals', 'Business dashboards', 'Responsive web applications', 'Interactive web platforms']],
@@ -399,7 +400,14 @@ function SoftwareDevelopmentPage({ pillar }) {
         </section>
         <section className="software-outcomes" aria-labelledby="software-outcomes-heading" data-reveal>
           <div className="software-section-heading"><p className="eyebrow"><span /> WHAT WE BUILD</p><h2 id="software-outcomes-heading">Software for every stage of your product.</h2></div>
-          <div className="software-outcome-grid">{outcomes.map(([title, items]) => <article className="software-outcome" key={title} data-reveal><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+          <div className="software-outcome-grid">{outcomes.map(([title, items], index) => {
+            const Icon = outcomeIcons[index]
+            return <article className="software-outcome" key={title} data-reveal>
+              <div className="software-outcome__top"><span className="software-outcome__icon"><Icon size={19} strokeWidth={1.8} aria-hidden="true" /></span><span className="software-outcome__number">0{index + 1}</span></div>
+              <h3>{title}</h3>
+              <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </article>
+          })}</div>
         </section>
         <section className="software-stack-visual" aria-label="Software engineering technologies" data-reveal>
             <div className="software-stack-visual__heading"><span className="software-stack-visual__dot" /> THE ENGINEERING TOOLKIT</div>
