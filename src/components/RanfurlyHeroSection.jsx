@@ -23,7 +23,7 @@ const CAPABILITIES = [
   {
     id: 2,
     title: 'Security',
-    desc: 'Security-conscious development supported by RanFurly’s in-house security engineers.',
+    desc: 'Security-conscious development supported by ranfurly’s in-house security engineers.',
     stages: ['Integrate', 'Secure', 'Maintain'],
   },
   {
@@ -1102,11 +1102,11 @@ export function RanfurlyHeroSection({
                   </svg>
                 </div>
 
-                {/* Middle Plane: RanFurly engineering core */}
+                {/* Middle Plane: ranfurly engineering core */}
                 <div
                   className="rf-iso-slab rf-slab-mid"
                   onClick={() => selectPillar(1)}
-                  title="RanFurly engineering core"
+                  title="ranfurly engineering core"
                   role="button"
                   tabIndex={0}
                   aria-label="Select AI and automation"

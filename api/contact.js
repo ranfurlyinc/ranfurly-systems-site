@@ -42,6 +42,13 @@ export default async function handler(request, response) {
   const email = cleanText(body.email, 254)
   const company = cleanText(body.company, 120)
   const need = cleanText(body.need, 200)
+  const guide = cleanText(body.guide, 100)
+  const budget = cleanText(body.budget, 100)
+  const timeline = cleanText(body.timeline, 100)
+  const callDate = cleanText(body.callDate, 20)
+  const callTime = cleanText(body.callTime, 20)
+  const callZone = cleanText(body.callZone, 80)
+  const callZoneDetails = cleanText(body.callZoneDetails, 80)
   const message = cleanText(body.message, 5000)
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -59,6 +66,10 @@ export default async function handler(request, response) {
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Company:</strong> ${escapeHtml(company || 'Not provided')}</p>
     <p><strong>Project type:</strong> ${escapeHtml(need || 'Not provided')}</p>
+    <p><strong>Guide source:</strong> ${escapeHtml(guide || 'Not provided')}</p>
+    <p><strong>Budget:</strong> ${escapeHtml(budget || 'Not provided')}</p>
+    <p><strong>Timeline:</strong> ${escapeHtml(timeline || 'Not provided')}</p>
+    <p><strong>Preferred call:</strong> ${escapeHtml([callDate, callTime, callZone, callZoneDetails].filter(Boolean).join(' ') || 'Not requested')}</p>
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replaceAll('\n', '<br>')}</p>
   `

@@ -9,8 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && node scripts/prerender.mjs && node scripts/check-prerender.mjs",
+    "preview": "vite preview",
+    "test:live-html": "node scripts/check-live-html.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",

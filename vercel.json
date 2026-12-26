@@ -1,18 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.ranfurly.us" }],
       "destination": "https://ranfurly.us/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
-    { "source": "/contact", "destination": "/" },
-    { "source": "/services", "destination": "/" },
-    { "source": "/services/:path*", "destination": "/" },
-    { "source": "/about", "destination": "/" },
-    { "source": "/approach", "destination": "/" }
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/guides", "destination": "/guides/index.html" },
+    { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/approach", "destination": "/approach/index.html" }
   ]
 }

@@ -55,7 +55,7 @@ export const servicePillars = [
     detail: 'We assess application and infrastructure risks, advise on practical controls, and work with engineers to implement and verify security improvements throughout the development lifecycle.',
     deliverables: ['Security-conscious application architecture and coding', 'Authentication and authorization implementation', 'Application configuration and access-control improvements', 'DevSecOps practices in delivery workflows', 'Application and infrastructure security reviews', 'Vulnerability remediation and verification'],
     process: ['Review the application, users, data, integrations, and environment', 'Identify and prioritize security risks', 'Apply appropriate controls during engineering', 'Implement agreed security improvements', 'Verify and document completed work'],
-    securityNote: 'Security reviews and remediation are delivered by RanFurly’s in-house security engineers in collaboration with the product and development team.',
+    securityNote: 'Security reviews and remediation are delivered by ranfurly’s in-house security engineers in collaboration with the product and development team.',
     services: [
       ['Secure Application Development', 'secure-application-development'], ['DevSecOps Engineering', 'devsecops-engineering'], ['Security Assessment Collaboration', 'security-assessment-collaboration'], ['Security Improvements & Remediation', 'security-remediation'],
     ],
@@ -73,6 +73,21 @@ export const servicePillars = [
     process: ['Understand the application, architecture, and known issues', 'Prioritize functional, technical, and operational needs', 'Create a practical improvement roadmap', 'Implement agreed changes and resolve defects', 'Test changes and important existing functionality', 'Release improvements and provide ongoing support'],
     services: [
       ['Technical Discovery & Planning', 'technical-discovery-planning'], ['Software Architecture', 'software-architecture'], ['Quality Assurance & Testing', 'quality-assurance-testing'], ['Application Modernization', 'application-modernization'], ['Performance & Reliability Improvements', 'performance-reliability'], ['Ongoing Maintenance & Support', 'maintenance-support'],
+    ],
+  },
+  {
+    slug: 'digital-transformation',
+    number: '06',
+    short: 'Digital Transformation',
+    title: 'Digital Transformation Consulting & Delivery',
+    menuDescription: 'Strategy · Process modernization · Integration · Adoption',
+    headline: 'Turn digital transformation goals into a practical delivery roadmap.',
+    intro: 'We help businesses modernize how they work by connecting people, processes, data, and technology. Start with a focused operational challenge or plan a broader transformation across your organization.',
+    detail: 'We map current workflows and systems with your team, identify opportunities for improvement, and prioritize changes around business value and delivery effort. We can then build and integrate the software that supports the roadmap, with adoption and ongoing measurement planned from the start.',
+    deliverables: ['Digital transformation discovery and strategy', 'Business process mapping and modernization', 'Legacy system and data integration planning', 'Workflow automation and digital service delivery', 'Phased implementation roadmaps', 'Adoption planning and outcome measurement'],
+    process: ['Understand business goals and current workflows', 'Map systems, data, and operational dependencies', 'Prioritize opportunities by value and effort', 'Agree on a phased roadmap and success measures', 'Deliver and integrate changes in stages', 'Support adoption and review outcomes'],
+    services: [
+      ['Digital Transformation Strategy', 'digital-transformation-strategy'], ['Business Process Modernization', 'business-process-modernization'], ['Legacy System Integration', 'legacy-system-integration'], ['Workflow Digitization', 'workflow-digitization'], ['Technology Roadmap Planning', 'technology-roadmap-planning'], ['Adoption & Outcome Planning', 'adoption-outcome-planning'],
     ],
   },
 ]

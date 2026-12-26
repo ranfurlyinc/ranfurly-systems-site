@@ -11,7 +11,7 @@ const stages = [
 ]
 
 const practices = [
-  { title: 'Security & DevSecOps', description: 'Security-conscious architecture, development, and delivery supported by RanFurly’s in-house security engineers.' },
+  { title: 'Security & DevSecOps', description: 'Security-conscious architecture, development, and delivery supported by ranfurly’s in-house security engineers.' },
   { title: 'Quality assurance', description: 'Code reviews, functional and integration testing, and automated validation.' },
   { title: 'Software architecture', description: 'Technical decisions that support maintainability, integration, and future development.' },
   { title: 'Automation & integration', description: 'Automated workflows, CI/CD pipelines, APIs, and connected business systems.' },
@@ -31,7 +31,7 @@ export default function ApproachPage() {
         <header className="approach-page__intro" data-reveal>
           <div>
             <p className="eyebrow"><span /> END-TO-END ENGINEERING</p>
-            <h1>From business idea<br />to <em>production.</em></h1>
+            <h1>From business idea{' '}<br />to <em>production.</em></h1>
           </div>
           <div className="approach-page__intro-aside">
             <p>We bring product strategy, software engineering, AI integration, quality assurance, security, and cloud infrastructure together to deliver software from initial concept through production and ongoing improvement.</p>
@@ -79,7 +79,7 @@ export default function ApproachPage() {
         <section className="lifecycle-practices" aria-labelledby="practices-heading" data-reveal>
           <div className="lifecycle-practices__copy">
             <p className="eyebrow"><span /> BUILT INTO THE WORK</p>
-            <h2 id="practices-heading">Disciplines that span<br /><em>the full lifecycle.</em></h2>
+            <h2 id="practices-heading">Disciplines that span{' '}<br /><em>the full lifecycle.</em></h2>
             <p>These capabilities support the entire process, maintaining consistency from initial planning through production. They are applied according to the project’s requirements.</p>
           </div>
           <div className="lifecycle-practices__list">

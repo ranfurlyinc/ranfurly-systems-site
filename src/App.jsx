@@ -6,11 +6,11 @@ import {
   Braces,
   Cloud,
   Layers3,
-  LockKeyhole,
   MapPin,
   Menu,
   ShieldCheck,
   Sparkles,
+  Workflow,
   X,
   ChevronDown,
 } from 'lucide-react'
@@ -18,19 +18,25 @@ import { servicePath, servicePillars } from './serviceCatalog.js'
 import { ServicesOverview, ServicePage } from './ServicesPages.jsx'
 import ApproachPage from './ApproachPage.jsx'
 import AboutPage from './AboutPage.jsx'
+import PrivacyPage from './PrivacyPage.jsx'
 import { RanfurlyHeroSection } from './components/RanfurlyHeroSection.jsx'
-import LifecycleBand from './components/LifecycleBand.jsx'
+import { bookingUrl, timelineOptions } from './ProjectPlanning.jsx'
+import { GuidesIndex, GuidePage } from './GuidesPages.jsx'
+import { guides } from './guides.js'
+import { getPageMetadata } from './pageMetadata.js'
+import { serializeStructuredData } from './structuredData.js'
 
 const contactEmail = 'hello@ranfurly.us'
 const whatsappUrl = 'https://wa.me/14089155585'
 const address = '2880 Zanker Rd, San Jose, CA 95134, USA'
-const servicePillarIcons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3]
+const servicePillarIcons = [Braces, Sparkles, Cloud, ShieldCheck, Layers3, Workflow]
 const homeServiceCards = [
   { title: 'Software Engineering', description: 'Design and build web, mobile, SaaS, and API products around your users and business workflows.' },
   { title: 'AI & Automation', description: 'Add useful AI features, document workflows, and automation to products and daily operations.' },
   { title: 'Cloud & DevOps', description: 'Prepare cloud infrastructure, containers, and delivery pipelines to run and evolve your software.' },
-  { title: 'Secure Engineering', description: 'Build with security in mind, supported by RanFurly’s in-house security engineers.' },
+  { title: 'Secure Engineering', description: 'Build with security in mind, supported by ranfurly’s in-house security engineers.' },
   { title: 'Product Quality & Support', description: 'Evaluate, improve, troubleshoot, and support applications as your users and requirements change.' },
+  { title: 'Digital Transformation', description: 'Modernize business processes, connect systems, and plan the adoption of digital tools.' },
 ]
 
 const serviceDeliverables = (pillarIndex, deliverableIndexes) => (
@@ -74,6 +80,13 @@ const engagements = [
     heading: 'Address security as part of the engineering work.',
     description: 'Review risks and implement practical improvements to application controls, infrastructure, and delivery workflows.',
     deliverables: serviceDeliverables(3, [0, 1, 4, 5]),
+  },
+  {
+    need: 'Modernize business operations',
+    serviceSlug: 'digital-transformation',
+    heading: 'Build a practical roadmap for digital transformation.',
+    description: 'Connect systems, modernize workflows, and plan changes around business priorities and adoption.',
+    deliverables: serviceDeliverables(5, [0, 1, 2, 4]),
   },
 ]
 
@@ -158,13 +171,14 @@ const differentiators = [
     featured: true,
   },
 ]
+const differentiatorIcons = [Sparkles, Layers3, Workflow, Braces, Cloud, ShieldCheck]
 
 function Brand() {
   return (
     <a className="brand" href="/" aria-label="ranfurly Systems, Inc. home">
       <img
         className="brand__logo"
-        src="/ranfurly-logo-dark.png"
+        src="/ranfurly-logo-light.png"
         alt="ranfurly"
         width="1534"
         height="353"
@@ -190,6 +204,7 @@ function Header({ home = false }) {
 
   return (
     <header className={`site-header${home ? ' site-header--home' : ''}`} onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
+      {home && <a className="home-skip-link" href="#main-content">Skip to main content</a>}
       <div className="container">
         <nav className="nav" aria-label="Main navigation">
           <Brand />
@@ -204,7 +219,7 @@ function Header({ home = false }) {
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
           <div id="primary-navigation" className={`nav__links${menuOpen ? ' nav__links--open' : ''}`}>
-            <a href="/" onClick={closeMenu}>Home</a>
+            <a href="/" onClick={closeMenu}>Home</a>{' '}
             <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { cancelServicesClose(); setServicesOpen(true) } }} onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
               <button className="nav-services__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((open) => !open)}>Services <ChevronDown size={15} aria-hidden="true" /></button>
               {servicesOpen && <div className="services-menu" id="services-mega-menu">
@@ -219,10 +234,9 @@ function Header({ home = false }) {
                 <div className="services-menu__footer"><p><strong>Not sure what you need?</strong> Tell us what you’re trying to build or improve. We’ll help identify the right approach.</p><a className="button button--small" href="/contact" onClick={() => { setServicesOpen(false); closeMenu() }}>Talk to an Expert <ArrowRight size={15} aria-hidden="true" /></a></div>
               </div>}
             </div>
-            <a href="/approach" onClick={closeMenu}>Approach</a>
-            <a href="/about" onClick={closeMenu}>About</a>
-            <a className="button button--small" href="/contact" onClick={closeMenu}>
-              Discuss a Project <ArrowUpRight size={16} aria-hidden="true" />
+            {' '}<a href="/contact" onClick={closeMenu}>Contact Us</a>{' '}
+            <a className="button button--small" href="https://dashboard.ranfurly.us" onClick={closeMenu}>
+              Login <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </nav>
@@ -236,10 +250,9 @@ function Hero() {
     <section className="hero" id="top">
       <div className="container hero__grid">
         <div className="hero__content">
-          <p className="eyebrow"><span /> Your end-to-end engineering partner</p>
-          <h1>We build software that moves businesses <em>forward.</em></h1>
+          <h1>Engineering the future of <em>business.</em></h1>
           <p className="hero__intro">
-            ranfurly designs and builds custom software, SaaS platforms, AI-powered applications and cloud infrastructure. From your first MVP to complex business systems, we bring the engineering together to build, deploy and maintain reliable products.
+            ranfurly Systems, Inc. partners with businesses to rethink, modernize, and build their digital capabilities. From transforming existing operations and engineering custom software to developing intelligent applications and cloud infrastructure, we turn complex business needs into dependable technology.
           </p>
           <div className="hero__actions">
             <a className="button" href="/contact">
@@ -263,19 +276,17 @@ function Engagements() {
     <section className="engagements section" id="delivery" aria-labelledby="engagements-heading" data-reveal>
       <div className="container">
         <div className="engagements__heading">
-          <p className="eyebrow"><span /> How we help</p>
-          <h2 id="engagements-heading">What do you need to<br />move <em>forward?</em></h2>
+          <h2 id="engagements-heading">What do you need to{' '}<br />move <em>forward?</em></h2>
         </div>
         <div className="engagement-console">
-          <div className="engagement-console__bar">
-            <span className="engagement-console__dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="engagement-console__address"><LockKeyhole size={13} aria-hidden="true" /> https://ranfurly.us</span>
-            <span aria-hidden="true" />
-          </div>
           <div className="engagement-console__body">
             <div className="engagement-picker" role="group" aria-label="Choose a project need" aria-describedby="engagement-picker-hint">
               <p className="engagement-picker__prompt">Choose your starting point</p>
               <p className="engagement-picker__hint" id="engagement-picker-hint">Select a need to see what ranfurly can deliver.</p>
+              <select className="engagement-picker__select" aria-label="Choose a project need" aria-controls="engagement-detail" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
+                {engagements.map((item, index) => <option key={item.need} value={index}>{item.need}</option>)}
+              </select>
+              <div className="engagement-picker__options">
               {engagements.map((item, index) => (
                 <button
                   className={`engagement-option${selected === index ? ' engagement-option--active' : ''}`}
@@ -289,6 +300,7 @@ function Engagements() {
                   <span className="engagement-option__indicator" aria-hidden="true"><ArrowRight size={16} /></span>
                 </button>
               ))}
+              </div>
             </div>
             <article className="engagement-detail" id="engagement-detail" key={selected} aria-live="polite">
               <h3>{engagement.heading}</h3>
@@ -304,6 +316,7 @@ function Engagements() {
             </article>
           </div>
         </div>
+        <p className="technology-cloud__title">Technologies we work with</p>
         <ul className="technology-cloud" aria-label="Technologies">
           {technologyStack.map((technology) => (
             <li className="technology-badge" key={technology.name}>
@@ -331,7 +344,6 @@ function Services() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <p className="eyebrow"><span /> Engineering capabilities</p>
             <h2>Engineering for the <em>full product journey.</em></h2>
           </div>
           <p>From the first release to scaling, security, and ongoing improvement, bring the essential engineering together with one team.</p>
@@ -343,14 +355,14 @@ function Services() {
             return <article className="service-card" key={pillar.slug} data-reveal>
               <div className="service-card__top">
                 <div className="service-card__icon"><Icon size={21} strokeWidth={1.7} aria-hidden="true" /></div>
-                <h3>{card.title}</h3>
+              <h3>{card.title}</h3>
               </div>
               <p>{card.description}</p>
-              <a className="service-card__link" href={servicePath(pillar.slug)}>Explore this pillar <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="service-card__link" href={servicePath(pillar.slug)}>Explore <ArrowRight size={15} aria-hidden="true" /></a>
             </article>
           })}
         </div>
-        <p className="services-footnote"><a href="/services">Explore all five service pillars <ArrowRight size={14} aria-hidden="true" /></a></p>
+        <p className="services-footnote"><a href="/services">Explore All Services <ArrowRight size={14} aria-hidden="true" /></a></p>
       </div>
     </section>
   )
@@ -367,12 +379,18 @@ function WhyRanFurly() {
           </div>
         </div>
         <div className="why-grid">
-          {differentiators.map(({ title, description, featured }) => (
+          {differentiators.map(({ title, description, featured }, index) => {
+            const Icon = differentiatorIcons[index]
+            return (
             <article className={`why-card${featured ? ' why-card--featured' : ''}`} key={title} data-reveal>
-              <h3>{title}</h3>
+              <div className="why-card__heading">
+                <span className="why-card__icon"><Icon size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+              </div>
               <p>{description}</p>
             </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
@@ -384,10 +402,8 @@ function Approach() {
     <section className="section approach" id="approach" data-reveal>
       <div className="container approach__grid">
         <div className="approach__intro">
-          <p className="eyebrow"><span /> A clear way forward</p>
-          <h2>From idea<br />to <em>in use.</em></h2>
+          <h2>From idea{' '}<br />to <em>in use.</em></h2>
           <p>A dedicated engineering team works directly with you from discovery through launch. Clear milestones keep priorities and progress visible, with support as your product evolves.</p>
-          <a className="button" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="steps-list">
           {steps.map((step, index) => (
@@ -398,21 +414,33 @@ function Approach() {
           ))}
         </div>
       </div>
-      <LifecycleBand />
+      <div className="container">
+        <aside className="project-invitation" aria-labelledby="project-invitation-title">
+          <div>
+            <h2 id="project-invitation-title">Let’s Engineer the future of <em>your business.</em></h2>
+            <p>Share your project type, goals and current stage. Our response SLA is one business day. You can request an NDA before sharing confidential details.</p>
+          </div>
+          <a className="button" href="/contact">Discuss your project <ArrowRight size={18} aria-hidden="true" /></a>
+        </aside>
+      </div>
     </section>
   )
 }
 
-function Footer() {
+function Footer({ home = false }) {
   return (
-    <footer className="footer">
+    <footer className={`footer${home ? ' footer--home' : ''}`}>
       <div className="container">
         <div className="footer__main">
           <div className="footer__bottom">
             <span>© {new Date().getFullYear()} ranfurly Systems, Inc.</span>
           </div>
+          {' '}
           <nav className="footer__links" aria-label="Footer links">
-            <a href="/contact">Contact Us <ArrowUpRight size={13} aria-hidden="true" /></a>
+            <a href="/about">About Us</a>
+            {' '}<a href="/approach">Approach</a>
+            {' '}<a href="/guides">Guides</a>
+            {' '}<a href="/privacy">Privacy Policy</a>
           </nav>
         </div>
       </div>
@@ -422,39 +450,32 @@ function Footer() {
 
 function ContactDetails() {
   return (
-    <aside className="contact-details" aria-label="ranfurly contact details" data-reveal>
-      <div className="contact-details__top">
-        <span className="contact-details__label">GET IN TOUCH</span>
+    <div className="inquiry-contact-details">
+      <p>Prefer to contact us directly?</p>
+      <div>
+        <a href={`mailto:${contactEmail}`}>{contactEmail} <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp +1 (408) 915-5585 <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
-      <a className="contact-detail" href={`mailto:${contactEmail}`} aria-label={`Email ${contactEmail}`}>
-        <span className="contact-detail__icon contact-detail__icon--email" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg></span>
-        <span><strong>{contactEmail}</strong></span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <a className="contact-detail" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Message us on WhatsApp at +1 (408) 915-5585">
-        <span className="contact-detail__icon contact-detail__icon--whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" /><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2.1 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.3 1.2-.8 1.5-.5.4-1.2.6-2 .4-1-.2-2.3-.8-3.5-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.7.3-2.2Z" /></svg></span>
-        <span><strong>+1 (408) 915-5585</strong></span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <a
-        className="contact-detail contact-detail--address"
-        href="https://maps.google.com/?q=2880+Zanker+Road,+San+Jose,+California"
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`View ${address} on a map`}
-      >
-        <span className="contact-detail__icon contact-detail__icon--location" aria-hidden="true"><MapPin size={19} /></span>
-        <span><strong>{address}</strong></span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <p className="contact-details__note">Whether you’re exploring an early idea or ready to start development, you’re welcome to get in touch.</p>
-    </aside>
+      <a href="https://maps.google.com/?q=2880+Zanker+Road,+San+Jose,+California" target="_blank" rel="noreferrer"><MapPin size={15} aria-hidden="true" /> {address}</a>
+    </div>
   )
 }
 
 function ContactForm() {
   const [status, setStatus] = useState('idle')
   const [feedback, setFeedback] = useState('')
+  const [callDate, setCallDate] = useState('')
+  const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
+  const service = params.get('service')
+  const guide = guides.find(({ slug }) => slug === params.get('guide'))?.slug
+  const projectTypes = {
+    'software-development': 'Build a new product',
+    'ai-automation': 'AI or workflow automation',
+    'cloud-devops': 'Cloud, DevOps, or security',
+    'security-engineering': 'Cloud, DevOps, or security',
+    'product-quality-support': 'Improve an existing product',
+    'digital-transformation': 'Digital transformation',
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -463,6 +484,8 @@ function ContactForm() {
 
     const form = event.currentTarget
     const values = Object.fromEntries(new FormData(form).entries())
+    if (values.nda) values.message = `NDA requested before sharing confidential details.\n\n${values.message}`
+    delete values.nda
 
     try {
       const response = await fetch('/api/contact', {
@@ -474,6 +497,7 @@ function ContactForm() {
       if (!response.ok) throw new Error(result.error || 'We could not send your message right now.')
 
       form.reset()
+      setCallDate('')
       setStatus('success')
       setFeedback('received')
     } catch {
@@ -484,9 +508,15 @@ function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit} data-reveal>
+      {guide && <input type="hidden" name="guide" value={guide} />}
       <div className="contact-form__heading">
-        <span className="contact-form__step">PROJECT INQUIRY</span>
+        <div>
+          <h1>Project inquiry</h1>
+          <p>Tell us a little about your project to get started.</p>
+        </div>
       </div>
+      <p className="contact-form__expectations">Response SLA for inquiries is one business day. Share your project type and goals below. Request an NDA before discussing confidential details.</p>
+      <p className="contact-form__expectations">Before submitting, read our <a className="privacy-link" href="/privacy#notice-at-collection">Notice at Collection</a> and <a className="privacy-link" href="/privacy">Privacy Policy</a>.</p>
       <div className="contact-form__grid">
         <label className="form-field">
           <span>Your name</span>
@@ -503,19 +533,40 @@ function ContactForm() {
       </label>
       <label className="form-field">
         <span>What do you need help with?</span>
-        <select name="need" defaultValue="" required>
+        <select name="need" defaultValue={projectTypes[service] || ''} required>
           <option value="" disabled>Select a project type</option>
           <option>Build a new product</option>
           <option>Improve an existing product</option>
           <option>AI or workflow automation</option>
+          <option>Digital transformation</option>
           <option>Cloud, DevOps, or security</option>
           <option>Something else</option>
         </select>
       </label>
+      <div className="contact-form__grid">
+        <label className="form-field">
+          <span>Timeline <small>(optional)</small></span>
+          <select name="timeline" defaultValue=""><option value="">Select a timeline</option>{timelineOptions.map((option) => <option key={option}>{option}</option>)}</select>
+        </label>
+      </div>
       <label className="form-field">
         <span>Tell us about your project</span>
         <textarea name="message" rows="6" placeholder="What are you hoping to build, improve, or solve? Share any useful context." maxLength="5000" required />
       </label>
+      <details className="call-request" onInvalidCapture={(event) => { event.currentTarget.open = true }}>
+        <summary>Request a call <small>(optional)</small></summary>
+        <p>Choose a preferred date and time. We’ll confirm availability by email.{bookingUrl && <> You can also <a className="privacy-link" href={bookingUrl}>open the scheduling calendar</a>.</>}</p>
+        <div className="contact-form__grid">
+          <label className="form-field"><span>Preferred date</span><input type="date" name="callDate" value={callDate} onFocus={(event) => { const now = new Date(); event.currentTarget.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}` }} onChange={(event) => setCallDate(event.target.value)} /></label>
+          <label className="form-field"><span>Preferred time</span><input type="time" name="callTime" required={Boolean(callDate)} /></label>
+        </div>
+        <label className="form-field"><span>Time zone</span><select name="callZone" defaultValue="" required={Boolean(callDate)}>
+          <option value="">Select a time zone</option>
+          <option>Pacific</option><option>Mountain</option><option>Central</option><option>Eastern</option><option>UTC</option><option>Other</option>
+        </select></label>
+        <label className="form-field"><span>Time zone details <small>(if other)</small></span><input name="callZoneDetails" placeholder="e.g. Europe/London" maxLength="80" /></label>
+      </details>
+      <label className="inquiry-nda"><input type="checkbox" name="nda" value="requested" /> Request an NDA before sharing confidential details</label>
       <div className="contact-form__trap" aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>
         <input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" />
@@ -528,7 +579,7 @@ function ContactForm() {
         </button>
       </div>
       <p className={`form-feedback${status === 'success' ? ' form-feedback--success' : ''}`} role="status" aria-live="polite">
-        {feedback === 'received' ? <><strong>Thanks for reaching out.</strong><br />We’ve received your inquiry. The RanFurly team will review the details and get back to you.</> : feedback}
+        {feedback === 'received' ? <><strong>Thanks for reaching out.</strong>{' '}<br />We’ve received your inquiry. The ranfurly team will review the details and get back to you.</> : feedback}
       </p>
     </form>
   )
@@ -539,24 +590,22 @@ function ContactPage() {
     <main className="contact-page">
       <div className="container">
         <a className="contact-page__back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Home</a>
-        <div className="contact-page__intro" data-reveal>
-          <p className="eyebrow"><span /> Contact</p>
-          <h1>Let’s talk about<br /><em>what you’re building.</em></h1>
-          <p>Have a software idea, a project to improve, or a technical challenge to solve? Tell us what you have in mind. We’ll review your requirements and discuss a practical way forward.</p>
-        </div>
-        <div className="contact-page__grid" data-reveal>
-          <ContactDetails />
+        <div className="contact-page__inquiry" data-reveal>
           <ContactForm />
+          <ContactDetails />
         </div>
       </div>
     </main>
   )
 }
 
-export default function App() {
-  const pathname = window.location.pathname.replace(/\/$/, '') || '/'
+export default function App({ initialPath } = {}) {
+  const pathname = initialPath || (typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') || '/' : '/')
   const isContactPage = pathname === '/contact'
   const isAboutPage = pathname === '/about'
+  const isPrivacyPage = pathname === '/privacy'
+  const isGuidesPage = pathname === '/guides'
+  const guideSlug = pathname.startsWith('/guides/') ? pathname.slice('/guides/'.length) : null
   const isApproachPage = pathname === '/approach'
   const isServicesOverview = pathname === '/services'
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice('/services/'.length) : null
@@ -584,42 +633,27 @@ export default function App() {
     }
   }, [])
 
-  if (isContactPage) {
-    document.title = 'Contact ranfurly Systems — Start a conversation'
-  } else if (isApproachPage) {
-    document.title = 'Our Approach | ranfurly Systems'
-    const description = document.querySelector('meta[name="description"]')
-    if (description) description.content = 'Explore ranfurly’s software delivery process, from discovery and architecture through engineering, security, deployment, and ongoing operations.'
-  } else if (isAboutPage) {
-    document.title = 'About RanFurly | Software Development & Engineering Company'
-    const description = document.querySelector('meta[name="description"]')
-    if (description) description.content = 'Discover RanFurly, a software engineering company delivering custom software development, AI solutions, cloud infrastructure and DevOps services.'
-    let canonical = document.querySelector('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.rel = 'canonical'
-      document.head.append(canonical)
-    }
-    canonical.href = 'https://ranfurly.us/about'
-  } else if (pathname === '/') {
-    document.title = 'ranfurly Systems'
-  }
-
   useEffect(() => {
-    let canonical = document.querySelector('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.rel = 'canonical'
-      document.head.append(canonical)
+    const { title, description, url } = getPageMetadata(pathname)
+    const schema = document.getElementById('site-structured-data')
+    if (schema) schema.textContent = serializeStructuredData(pathname)
+    document.title = title
+    for (const [selector, attribute, value] of [
+      ['meta[name="description"]', 'content', description],
+      ['meta[property="og:title"]', 'content', title],
+      ['meta[property="og:description"]', 'content', description],
+      ['meta[property="og:url"]', 'content', url],
+      ['link[rel="canonical"]', 'href', url],
+    ]) {
+      document.querySelector(selector)?.setAttribute(attribute, value)
     }
-    canonical.href = `https://ranfurly.us${pathname === '/' ? '/' : pathname}`
   }, [pathname])
 
   return (
     <>
       <Header home={pathname === '/'} />
-      {isContactPage ? <ContactPage /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
-        <main>
+      {isContactPage ? <ContactPage /> : isPrivacyPage ? <PrivacyPage /> : isGuidesPage ? <GuidesIndex /> : guideSlug ? <GuidePage slug={guideSlug} /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
+        <main id="main-content" tabIndex={-1}>
           <Hero />
           <Engagements />
           <Services />
@@ -627,7 +661,7 @@ export default function App() {
           <Approach />
         </main>
       )}
-      <Footer />
+      <Footer home={pathname === '/'} />
     </>
   )
 }

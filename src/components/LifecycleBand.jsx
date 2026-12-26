@@ -12,7 +12,7 @@ const lifecycleStages = [
 
 export default function LifecycleBand() {
   return (
-    <div className="lifecycle-band" role="group" aria-label="RanFurly's seven-stage delivery lifecycle" data-reveal>
+    <div className="lifecycle-band" role="group" aria-label="ranfurly's seven-stage delivery lifecycle" data-reveal>
       <div className="container lifecycle-band__inner">
         <p className="lifecycle-band__eyebrow">The delivery lifecycle</p>
         <div className="lifecycle-band__flow">
