@@ -75,19 +75,19 @@ const routeCircuit = (start, end) => {
  */
 const SCOPED_CSS = `
   .rf-hero-root {
-    --rf-bg-obsidian: #07120E;
-    --rf-bg-radial: #0D1F18;
-    --rf-surface-glass: rgba(14, 30, 23, 0.72);
-    --rf-surface-glass-hover: rgba(18, 39, 30, 0.88);
-    --rf-border-hairline: rgba(216, 245, 227, 0.09);
-    --rf-border-active: rgba(184, 255, 59, 0.42);
-    --rf-specular-top: rgba(184, 255, 59, 0.18);
+    --rf-bg-obsidian: #0d0d0c;
+    --rf-bg-radial: #171615;
+    --rf-surface-glass: rgba(23,22,21,0.72);
+    --rf-surface-glass-hover: rgba(30,29,27,0.88);
+    --rf-border-hairline: rgba(218,120,96,0.09);
+    --rf-border-active: rgba(173,67,41,0.42);
+    --rf-specular-top: rgba(173,67,41,0.18);
 
-    --rf-lime: #B8FF3B;
-    --rf-emerald: #34D399;
-    --rf-slate-mist: #8FA89B;
-    --rf-slate-dim: #5A7367;
-    --rf-off-white: #F3F7F4;
+    --rf-lime: #ad4329;
+    --rf-emerald: #913822;
+    --rf-slate-mist: #9d9c9a;
+    --rf-slate-dim: #686765;
+    --rf-off-white: #f5f5f5;
 
     --rf-font-sans: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     --rf-font-mono: var(--sans, "Montserrat", sans-serif);
@@ -122,7 +122,7 @@ const SCOPED_CSS = `
     flex-direction: column;
     justify-content: space-between;
     background:
-      radial-gradient(ellipse 65% 65% at 50% 45%, rgba(13, 31, 24, 0.95) 0%, rgba(7, 18, 14, 0.99) 74%),
+      radial-gradient(ellipse 65% 65% at 50% 45%, rgba(23,22,21,0.95) 0%, rgba(13,13,12,0.99) 74%),
       var(--rf-bg-obsidian);
     overflow: hidden;
   }
@@ -193,7 +193,7 @@ const SCOPED_CSS = `
 
   .rf-circuit-base {
     fill: none;
-    stroke: rgba(216, 245, 227, 0.12);
+    stroke: rgba(218,120,96,0.12);
     stroke-width: 1.25;
     stroke-linejoin: round;
     transition: stroke 0.35s ease, opacity 0.35s ease;
@@ -205,13 +205,13 @@ const SCOPED_CSS = `
     stroke-width: 1.75;
     stroke-linejoin: round;
     opacity: 0;
-    filter: drop-shadow(0 0 6px rgba(184, 255, 59, 0.55));
+    filter: drop-shadow(0 0 6px rgba(173,67,41,0.55));
     transition: opacity 0.35s ease;
   }
 
   .rf-circuit-packet {
     fill: none;
-    stroke: #E8FFAD;
+    stroke: #d5694e;
     stroke-width: 2.8;
     stroke-linecap: round;
     stroke-dasharray: 22 240;
@@ -231,14 +231,14 @@ const SCOPED_CSS = `
 
   .rf-circuit-port {
     fill: var(--rf-bg-obsidian);
-    stroke: rgba(216, 245, 227, 0.22);
+    stroke: rgba(218,120,96,0.22);
     stroke-width: 1.25;
     transition: all 0.3s ease;
   }
 
   .rf-circuit-group.is-focused .rf-circuit-port {
     fill: var(--rf-lime);
-    stroke: #E8FFAD;
+    stroke: #d5694e;
     filter: drop-shadow(0 0 6px var(--rf-lime));
   }
 
@@ -276,7 +276,7 @@ const SCOPED_CSS = `
     position: absolute;
     inset: -35px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(184, 255, 59, 0.22) 0%, rgba(52, 211, 153, 0.06) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(173,67,41,0.22) 0%, rgba(145,56,34,0.06) 45%, transparent 72%);
     transform: translateZ(-76px);
     filter: blur(18px);
     pointer-events: none;
@@ -298,38 +298,38 @@ const SCOPED_CSS = `
 
   .rf-slab-base {
     transform: translateZ(-54px);
-    background: linear-gradient(135deg, rgba(16, 36, 28, 0.92) 0%, rgba(8, 20, 15, 0.95) 100%);
-    border: 1px solid rgba(216, 245, 227, 0.14);
-    box-shadow: -12px 12px 32px rgba(2, 8, 5, 0.78), inset 1px 1px 0 rgba(216, 245, 227, 0.14);
+    background: linear-gradient(135deg, rgba(27,26,25,0.92) 0%, rgba(15,14,13,0.95) 100%);
+    border: 1px solid rgba(218,120,96,0.14);
+    box-shadow: -12px 12px 32px rgba(5,5,5,0.78), inset 1px 1px 0 rgba(218,120,96,0.14);
   }
 
   .rf-slab-mid {
     transform: translateZ(0px);
-    background: linear-gradient(135deg, rgba(22, 49, 37, 0.92) 0%, rgba(11, 26, 20, 0.96) 100%);
-    border: 1px solid rgba(184, 255, 59, 0.34);
-    box-shadow: -16px 16px 36px rgba(2, 8, 5, 0.75), inset 1px 1px 0 rgba(184, 255, 59, 0.28);
+    background: linear-gradient(135deg, rgba(37,36,34,0.92) 0%, rgba(19,19,18,0.96) 100%);
+    border: 1px solid rgba(173,67,41,0.34);
+    box-shadow: -16px 16px 36px rgba(5,5,5,0.75), inset 1px 1px 0 rgba(173,67,41,0.28);
   }
 
   .rf-slab-top {
     transform: translateZ(54px);
-    background: linear-gradient(135deg, rgba(28, 58, 44, 0.76) 0%, rgba(14, 30, 23, 0.72) 100%);
+    background: linear-gradient(135deg, rgba(45,43,41,0.76) 0%, rgba(23,22,21,0.72) 100%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(216, 245, 227, 0.22);
-    box-shadow: -18px 18px 34px rgba(2, 8, 5, 0.6), inset 1px 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(218,120,96,0.22);
+    box-shadow: -18px 18px 34px rgba(5,5,5,0.6), inset 1px 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   /* Context-Aware Layer Choreography */
   .rf-kinetic-stage[data-pillar="0"] .rf-slab-top {
     transform: translateZ(72px);
     border-color: var(--rf-lime);
-    box-shadow: -20px 20px 42px rgba(2, 8, 5, 0.72), 0 0 28px rgba(184, 255, 59, 0.26), inset 1px 1px 0 rgba(184, 255, 59, 0.5);
+    box-shadow: -20px 20px 42px rgba(5,5,5,0.72), 0 0 28px rgba(173,67,41,0.26), inset 1px 1px 0 rgba(173,67,41,0.5);
   }
 
   .rf-kinetic-stage[data-pillar="1"] .rf-slab-mid {
     transform: translateZ(78px) scale(1.03);
     border-color: var(--rf-lime);
-    box-shadow: -18px 18px 42px rgba(2, 8, 5, 0.8), 0 0 38px rgba(184, 255, 59, 0.34), inset 1px 1px 0 rgba(184, 255, 59, 0.55);
+    box-shadow: -18px 18px 42px rgba(5,5,5,0.8), 0 0 38px rgba(173,67,41,0.34), inset 1px 1px 0 rgba(173,67,41,0.55);
   }
 
   .rf-security-shield-ring {
@@ -354,7 +354,7 @@ const SCOPED_CSS = `
   .rf-kinetic-stage[data-pillar="3"] .rf-slab-base {
     transform: translateZ(-64px) scale(1.03);
     border-color: var(--rf-lime);
-    box-shadow: -14px 14px 40px rgba(2, 8, 5, 0.85), 0 0 34px rgba(184, 255, 59, 0.28), inset 1px 1px 0 rgba(184, 255, 59, 0.45);
+    box-shadow: -14px 14px 40px rgba(5,5,5,0.85), 0 0 34px rgba(173,67,41,0.28), inset 1px 1px 0 rgba(173,67,41,0.45);
   }
 
   .rf-slab-svg {
@@ -392,7 +392,7 @@ const SCOPED_CSS = `
     position: absolute;
     width: 2px;
     height: 112px;
-    background: linear-gradient(180deg, rgba(184, 255, 59, 0.65), rgba(184, 255, 59, 0.12), rgba(184, 255, 59, 0.55));
+    background: linear-gradient(180deg, rgba(173,67,41,0.65), rgba(173,67,41,0.12), rgba(173,67,41,0.55));
     transform-origin: top center;
     pointer-events: none;
     opacity: 0.55;
@@ -410,7 +410,7 @@ const SCOPED_CSS = `
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--rf-border-hairline);
-    box-shadow: 0 14px 32px -10px rgba(2, 8, 5, 0.72);
+    box-shadow: 0 14px 32px -10px rgba(5,5,5,0.72);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -439,8 +439,8 @@ const SCOPED_CSS = `
     background: var(--rf-surface-glass-hover);
     border-color: var(--rf-border-active);
     box-shadow:
-      0 18px 40px -10px rgba(2, 8, 5, 0.85),
-      0 0 24px rgba(184, 255, 59, 0.14),
+      0 18px 40px -10px rgba(5,5,5,0.85),
+      0 0 24px rgba(173,67,41,0.14),
       inset 0 1px 0 var(--rf-specular-top);
     transform: translateY(-3px);
   }
@@ -537,7 +537,7 @@ const SCOPED_CSS = `
     z-index: 20;
     width: 100%;
     border-top: 1px solid var(--rf-border-hairline);
-    background: rgba(7, 18, 14, 0.78);
+    background: rgba(13,13,12,0.78);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -582,7 +582,7 @@ const SCOPED_CSS = `
 
   .rf-stage-btn:hover {
     color: var(--rf-off-white);
-    background: rgba(216, 245, 227, 0.025);
+    background: rgba(218,120,96,0.025);
   }
 
   .rf-stage-btn.is-synced {
@@ -618,8 +618,8 @@ const SCOPED_CSS = `
     100% { stroke-dashoffset: 0; }
   }
   @keyframes rfCodePulse {
-    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(184, 255, 59, 0)); }
-    50% { transform: translateY(-1px); filter: drop-shadow(0 0 4px rgba(184, 255, 59, 0.8)); }
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(173,67,41,0)); }
+    50% { transform: translateY(-1px); filter: drop-shadow(0 0 4px rgba(173,67,41,0.8)); }
   }
   @keyframes rfCodeTrace {
     0% { stroke-dashoffset: 12; opacity: 0.45; }
@@ -635,8 +635,8 @@ const SCOPED_CSS = `
     50% { transform: scale(1.2); opacity: 1; }
   }
   @keyframes rfShieldGlow {
-    0%, 100% { filter: drop-shadow(0 0 0 rgba(184, 255, 59, 0)); }
-    50% { filter: drop-shadow(0 0 4px rgba(184, 255, 59, 0.8)); }
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(173,67,41,0)); }
+    50% { filter: drop-shadow(0 0 4px rgba(173,67,41,0.8)); }
   }
   @keyframes rfSyncFlow {
     from { stroke-dashoffset: 0; opacity: 0.45; }
@@ -868,15 +868,15 @@ export function RanfurlyHeroSection({
           pointer.smoothY,
           280
         );
-        grad.addColorStop(0, 'rgba(184, 255, 59, 0.055)');
-        grad.addColorStop(0.5, 'rgba(52, 211, 153, 0.02)');
-        grad.addColorStop(1, 'rgba(7, 18, 14, 0)');
+        grad.addColorStop(0, 'rgba(173,67,41,0.055)');
+        grad.addColorStop(0.5, 'rgba(145,56,34,0.02)');
+        grad.addColorStop(1, 'rgba(13,13,12,0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
       }
 
       const step = 64;
-      ctx.strokeStyle = 'rgba(216, 245, 227, 0.032)';
+      ctx.strokeStyle = 'rgba(218,120,96,0.032)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= w; x += step) {
@@ -889,7 +889,7 @@ export function RanfurlyHeroSection({
       }
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(184, 255, 59, 0.14)';
+      ctx.strokeStyle = 'rgba(173,67,41,0.14)';
       ctx.beginPath();
       for (let x = 0; x <= w; x += step) {
         for (let y = 0; y <= h; y += step) {
@@ -1065,14 +1065,14 @@ export function RanfurlyHeroSection({
                   <svg viewBox="0 0 252 252" fill="none">
                     <polygon
                       points="78,12 174,12 240,78 240,174 174,240 78,240 12,174 12,78"
-                      stroke="#B8FF3B"
+                      stroke="#ad4329"
                       strokeWidth="1.5"
                       strokeDasharray="10 6"
                       opacity="0.8"
                     />
                     <polygon
                       points="84,22 168,22 230,84 230,168 168,230 84,230 22,168 22,84"
-                      stroke="#34D399"
+                      stroke="#913822"
                       strokeWidth="1"
                       opacity="0.45"
                     />
@@ -1091,14 +1091,14 @@ export function RanfurlyHeroSection({
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPillar(3); } }}
                 >
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
-                    <path d="M24 46H160 M24 92H160 M24 138H160 M46 24V160 M92 24V160 M138 24V160" stroke="rgba(216,245,227,0.12)" strokeWidth="1" />
-                    <rect x="16" y="16" width="152" height="152" rx="14" stroke="rgba(52,211,153,0.35)" strokeDasharray="4 4" strokeWidth="1" />
-                    <circle cx="46" cy="46" r="3" fill="#B8FF3B" />
-                    <circle className="rf-cloud-ping" cx="46" cy="46" r="3" stroke="#B8FF3B" strokeWidth="1.2" />
-                    <circle cx="138" cy="46" r="3" fill="#34D399" />
-                    <circle className="rf-cloud-ping d2" cx="138" cy="46" r="3" stroke="#34D399" strokeWidth="1.2" />
-                    <circle cx="92" cy="138" r="3" fill="#B8FF3B" />
-                    <circle className="rf-cloud-ping d3" cx="92" cy="138" r="3" stroke="#B8FF3B" strokeWidth="1.2" />
+                    <path d="M24 46H160 M24 92H160 M24 138H160 M46 24V160 M92 24V160 M138 24V160" stroke="rgba(218,120,96,0.12)" strokeWidth="1" />
+                    <rect x="16" y="16" width="152" height="152" rx="14" stroke="rgba(145,56,34,0.35)" strokeDasharray="4 4" strokeWidth="1" />
+                    <circle cx="46" cy="46" r="3" fill="#ad4329" />
+                    <circle className="rf-cloud-ping" cx="46" cy="46" r="3" stroke="#ad4329" strokeWidth="1.2" />
+                    <circle cx="138" cy="46" r="3" fill="#913822" />
+                    <circle className="rf-cloud-ping d2" cx="138" cy="46" r="3" stroke="#913822" strokeWidth="1.2" />
+                    <circle cx="92" cy="138" r="3" fill="#ad4329" />
+                    <circle className="rf-cloud-ping d3" cx="92" cy="138" r="3" stroke="#ad4329" strokeWidth="1.2" />
                   </svg>
                 </div>
 
@@ -1114,12 +1114,12 @@ export function RanfurlyHeroSection({
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPillar(1); } }}
                 >
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
-                    <rect x="14" y="14" width="156" height="156" rx="14" stroke="rgba(184,255,59,0.22)" strokeWidth="1" />
-                    <circle className="rf-neural-ring" cx="92" cy="92" r="46" stroke="#B8FF3B" strokeWidth="1.5" />
-                    <circle className="rf-neural-ring delay" cx="92" cy="92" r="46" stroke="#34D399" strokeWidth="1.2" />
-                    <rect x="20" y="62" width="144" height="60" rx="16" fill="rgba(7,18,14,0.9)" stroke="#B8FF3B" strokeWidth="1.6" />
+                    <rect x="14" y="14" width="156" height="156" rx="14" stroke="rgba(173,67,41,0.22)" strokeWidth="1" />
+                    <circle className="rf-neural-ring" cx="92" cy="92" r="46" stroke="#ad4329" strokeWidth="1.5" />
+                    <circle className="rf-neural-ring delay" cx="92" cy="92" r="46" stroke="#913822" strokeWidth="1.2" />
+                    <rect x="20" y="62" width="144" height="60" rx="16" fill="rgba(13,13,12,0.9)" stroke="#ad4329" strokeWidth="1.6" />
                     <image
-                      href="/ranfurly-logo-dark.png"
+                      href="/brand/ranfurly-on-dark.svg"
                       x="27"
                       y="77"
                       width="130"
@@ -1141,14 +1141,14 @@ export function RanfurlyHeroSection({
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPillar(0); } }}
                 >
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
-                    <rect x="20" y="20" width="144" height="22" rx="6" fill="rgba(184,255,59,0.14)" stroke="rgba(184,255,59,0.4)" strokeWidth="1" />
-                    <circle cx="32" cy="31" r="2.5" fill="#B8FF3B" />
-                    <circle cx="42" cy="31" r="2.5" fill="rgba(243,247,244,0.45)" />
-                    <rect x="20" y="52" width="66" height="112" rx="8" fill="rgba(243,247,244,0.05)" stroke="rgba(216,245,227,0.22)" strokeWidth="1" />
-                    <rect x="96" y="52" width="68" height="50" rx="8" fill="rgba(184,255,59,0.09)" stroke="rgba(184,255,59,0.34)" strokeWidth="1" />
-                    <rect x="96" y="112" width="68" height="52" rx="8" fill="rgba(243,247,244,0.04)" stroke="rgba(216,245,227,0.18)" strokeWidth="1" />
-                    <circle cx="152" cy="64" r="3" fill="#B8FF3B" />
-                    <circle cx="74" cy="152" r="3" fill="#34D399" />
+                    <rect x="20" y="20" width="144" height="22" rx="6" fill="rgba(173,67,41,0.14)" stroke="rgba(173,67,41,0.4)" strokeWidth="1" />
+                    <circle cx="32" cy="31" r="2.5" fill="#ad4329" />
+                    <circle cx="42" cy="31" r="2.5" fill="rgba(245,245,245,0.45)" />
+                    <rect x="20" y="52" width="66" height="112" rx="8" fill="rgba(245,245,245,0.05)" stroke="rgba(218,120,96,0.22)" strokeWidth="1" />
+                    <rect x="96" y="52" width="68" height="50" rx="8" fill="rgba(173,67,41,0.09)" stroke="rgba(173,67,41,0.34)" strokeWidth="1" />
+                    <rect x="96" y="112" width="68" height="52" rx="8" fill="rgba(245,245,245,0.04)" stroke="rgba(218,120,96,0.18)" strokeWidth="1" />
+                    <circle cx="152" cy="64" r="3" fill="#ad4329" />
+                    <circle cx="74" cy="152" r="3" fill="#913822" />
                   </svg>
                 </div>
               </div>

@@ -178,10 +178,10 @@ function Brand() {
     <a className="brand" href="/" aria-label="ranfurly Systems, Inc. home">
       <img
         className="brand__logo"
-        src="/ranfurly-logo-light.png"
+        src="/brand/ranfurly-on-light.svg"
         alt="ranfurly"
-        width="1534"
-        height="353"
+        width="1723"
+        height="420"
       />
     </a>
   )
