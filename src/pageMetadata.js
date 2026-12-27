@@ -4,7 +4,7 @@ import { guides } from './guides.js'
 const brand = 'ranfurly Systems, Inc.'
 const pages = {
   '/': ['Software Engineering, AI & Cloud', 'ranfurly Systems, Inc. is a software engineering company in San Jose, California, providing digital transformation, custom software, AI workflows and cloud infrastructure.'],
-  '/about': ['About the Company', 'Learn about ranfurly Systems, Inc., a San Jose software engineering company delivering custom software, AI solutions and cloud infrastructure.'],
+  '/about': ['About Us & Our Team', 'Meet the founders and team behind ranfurly Systems, Inc., including our engineering, product design and business specialists.'],
   '/approach': ['Our Engineering Approach', 'Explore our software delivery process, from discovery and architecture through development, deployment and ongoing operations.'],
   '/services': ['Digital Transformation, Software & Cloud Services', 'Explore six service pillars including digital transformation, software development, AI automation, cloud infrastructure and product support.'],
   '/contact': ['Contact', 'Discuss a software, AI or cloud project with ranfurly Systems, Inc. in San Jose, California.'],

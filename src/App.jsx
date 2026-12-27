@@ -467,6 +467,7 @@ function ContactForm() {
   const [callDate, setCallDate] = useState('')
   const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
   const service = params.get('service')
+  const hiringEngineer = params.get('inquiry') === 'hire-engineer'
   const guide = guides.find(({ slug }) => slug === params.get('guide'))?.slug
   const projectTypes = {
     'software-development': 'Build a new product',
@@ -533,7 +534,7 @@ function ContactForm() {
       </label>
       <label className="form-field">
         <span>What do you need help with?</span>
-        <select name="need" defaultValue={projectTypes[service] || ''} required>
+        <select name="need" defaultValue={hiringEngineer ? 'Something else' : projectTypes[service] || ''} required>
           <option value="" disabled>Select a project type</option>
           <option>Build a new product</option>
           <option>Improve an existing product</option>
@@ -551,7 +552,7 @@ function ContactForm() {
       </div>
       <label className="form-field">
         <span>Tell us about your project</span>
-        <textarea name="message" rows="6" placeholder="What are you hoping to build, improve, or solve? Share any useful context." maxLength="5000" required />
+        <textarea name="message" rows="6" defaultValue={hiringEngineer ? 'I’d like to discuss hiring an engineer for my project.\n\nSkills needed: ' : ''} placeholder="What are you hoping to build, improve, or solve? Share any useful context." maxLength="5000" required />
       </label>
       <details className="call-request" onInvalidCapture={(event) => { event.currentTarget.open = true }}>
         <summary>Request a call <small>(optional)</small></summary>
