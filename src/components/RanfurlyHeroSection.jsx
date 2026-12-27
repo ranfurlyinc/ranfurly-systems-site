@@ -44,7 +44,6 @@ const LIFECYCLE_STAGES = [
   { index: '07', name: 'Maintain' },
 ];
 
-const CYCLE_DURATION_MS = 5000;
 
 const routeCircuit = (start, end) => {
   const dx = end.x - start.x;
@@ -80,11 +79,11 @@ const SCOPED_CSS = `
     --rf-surface-glass: rgba(23,22,21,0.72);
     --rf-surface-glass-hover: rgba(30,29,27,0.88);
     --rf-border-hairline: rgba(218,120,96,0.09);
-    --rf-border-active: rgba(173,67,41,0.42);
-    --rf-specular-top: rgba(173,67,41,0.18);
+    --rf-border-active: rgba(183,71,42,0.42);
+    --rf-specular-top: rgba(183,71,42,0.18);
 
-    --rf-lime: #ad4329;
-    --rf-emerald: #913822;
+    --rf-lime: #B7472A;
+    --rf-emerald: #963820;
     --rf-slate-mist: #9d9c9a;
     --rf-slate-dim: #686765;
     --rf-off-white: #f5f5f5;
@@ -205,7 +204,7 @@ const SCOPED_CSS = `
     stroke-width: 1.75;
     stroke-linejoin: round;
     opacity: 0;
-    filter: drop-shadow(0 0 6px rgba(173,67,41,0.55));
+    filter: drop-shadow(0 0 6px rgba(183,71,42,0.55));
     transition: opacity 0.35s ease;
   }
 
@@ -233,7 +232,7 @@ const SCOPED_CSS = `
     fill: var(--rf-bg-obsidian);
     stroke: rgba(218,120,96,0.22);
     stroke-width: 1.25;
-    transition: all 0.3s ease;
+    transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
   }
 
   .rf-circuit-group.is-focused .rf-circuit-port {
@@ -276,7 +275,7 @@ const SCOPED_CSS = `
     position: absolute;
     inset: -35px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(173,67,41,0.22) 0%, rgba(145,56,34,0.06) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(183,71,42,0.22) 0%, rgba(145,56,34,0.06) 45%, transparent 72%);
     transform: translateZ(-76px);
     filter: blur(18px);
     pointer-events: none;
@@ -306,8 +305,8 @@ const SCOPED_CSS = `
   .rf-slab-mid {
     transform: translateZ(0px);
     background: linear-gradient(135deg, rgba(37,36,34,0.92) 0%, rgba(19,19,18,0.96) 100%);
-    border: 1px solid rgba(173,67,41,0.34);
-    box-shadow: -16px 16px 36px rgba(5,5,5,0.75), inset 1px 1px 0 rgba(173,67,41,0.28);
+    border: 1px solid rgba(183,71,42,0.34);
+    box-shadow: -16px 16px 36px rgba(5,5,5,0.75), inset 1px 1px 0 rgba(183,71,42,0.28);
   }
 
   .rf-slab-top {
@@ -323,13 +322,13 @@ const SCOPED_CSS = `
   .rf-kinetic-stage[data-pillar="0"] .rf-slab-top {
     transform: translateZ(72px);
     border-color: var(--rf-lime);
-    box-shadow: -20px 20px 42px rgba(5,5,5,0.72), 0 0 28px rgba(173,67,41,0.26), inset 1px 1px 0 rgba(173,67,41,0.5);
+    box-shadow: -20px 20px 42px rgba(5,5,5,0.72), 0 0 28px rgba(183,71,42,0.26), inset 1px 1px 0 rgba(183,71,42,0.5);
   }
 
   .rf-kinetic-stage[data-pillar="1"] .rf-slab-mid {
     transform: translateZ(78px) scale(1.03);
     border-color: var(--rf-lime);
-    box-shadow: -18px 18px 42px rgba(5,5,5,0.8), 0 0 38px rgba(173,67,41,0.34), inset 1px 1px 0 rgba(173,67,41,0.55);
+    box-shadow: -18px 18px 42px rgba(5,5,5,0.8), 0 0 38px rgba(183,71,42,0.34), inset 1px 1px 0 rgba(183,71,42,0.55);
   }
 
   .rf-security-shield-ring {
@@ -354,7 +353,7 @@ const SCOPED_CSS = `
   .rf-kinetic-stage[data-pillar="3"] .rf-slab-base {
     transform: translateZ(-64px) scale(1.03);
     border-color: var(--rf-lime);
-    box-shadow: -14px 14px 40px rgba(5,5,5,0.85), 0 0 34px rgba(173,67,41,0.28), inset 1px 1px 0 rgba(173,67,41,0.45);
+    box-shadow: -14px 14px 40px rgba(5,5,5,0.85), 0 0 34px rgba(183,71,42,0.28), inset 1px 1px 0 rgba(183,71,42,0.45);
   }
 
   .rf-slab-svg {
@@ -392,7 +391,7 @@ const SCOPED_CSS = `
     position: absolute;
     width: 2px;
     height: 112px;
-    background: linear-gradient(180deg, rgba(173,67,41,0.65), rgba(173,67,41,0.12), rgba(173,67,41,0.55));
+    background: linear-gradient(180deg, rgba(183,71,42,0.65), rgba(183,71,42,0.12), rgba(183,71,42,0.55));
     transform-origin: top center;
     pointer-events: none;
     opacity: 0.55;
@@ -440,7 +439,7 @@ const SCOPED_CSS = `
     border-color: var(--rf-border-active);
     box-shadow:
       0 18px 40px -10px rgba(5,5,5,0.85),
-      0 0 24px rgba(173,67,41,0.14),
+      0 0 24px rgba(183,71,42,0.14),
       inset 0 1px 0 var(--rf-specular-top);
     transform: translateY(-3px);
   }
@@ -510,7 +509,7 @@ const SCOPED_CSS = `
   }
 
   .rf-node-title {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--rf-off-white);
     letter-spacing: -0.01em;
@@ -618,8 +617,8 @@ const SCOPED_CSS = `
     100% { stroke-dashoffset: 0; }
   }
   @keyframes rfCodePulse {
-    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(173,67,41,0)); }
-    50% { transform: translateY(-1px); filter: drop-shadow(0 0 4px rgba(173,67,41,0.8)); }
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(183,71,42,0)); }
+    50% { transform: translateY(-1px); filter: drop-shadow(0 0 4px rgba(183,71,42,0.8)); }
   }
   @keyframes rfCodeTrace {
     0% { stroke-dashoffset: 12; opacity: 0.45; }
@@ -635,8 +634,8 @@ const SCOPED_CSS = `
     50% { transform: scale(1.2); opacity: 1; }
   }
   @keyframes rfShieldGlow {
-    0%, 100% { filter: drop-shadow(0 0 0 rgba(173,67,41,0)); }
-    50% { filter: drop-shadow(0 0 4px rgba(173,67,41,0.8)); }
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(183,71,42,0)); }
+    50% { filter: drop-shadow(0 0 4px rgba(183,71,42,0.8)); }
   }
   @keyframes rfSyncFlow {
     from { stroke-dashoffset: 0; opacity: 0.45; }
@@ -787,7 +786,6 @@ export function RanfurlyHeroSection({
   // Mutable animation loop state stored in a single ref
   const animState = useRef({
     activeId: initialPillar,
-    cycleElapsed: 0,
     lastFrameTime: 0,
     tilt: { targetX: 0, targetY: 0, currentX: 0, currentY: 0 },
     pointer: { x: -999, y: -999, smoothX: -999, smoothY: -999 },
@@ -802,7 +800,6 @@ export function RanfurlyHeroSection({
     (id) => {
       setActiveId(id);
       animState.current.activeId = id;
-      animState.current.cycleElapsed = 0;
       if (typeof onPillarChange === 'function') {
         onPillarChange(CAPABILITIES[id]);
       }
@@ -818,6 +815,8 @@ export function RanfurlyHeroSection({
     const ctx = canvas ? canvas.getContext('2d') : null;
 
     let rafId = 0;
+    let visible = true;
+    let disposed = false;
     animState.current.lastFrameTime = performance.now();
 
     const resizeCanvas = () => {
@@ -834,6 +833,17 @@ export function RanfurlyHeroSection({
     const resizeObserver = new ResizeObserver(resizeCanvas);
     if (rootEl) resizeObserver.observe(rootEl);
     resizeCanvas();
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      rootEl?.classList.toggle("rf-motion-paused", !visible);
+      cancelAnimationFrame(rafId);
+      if (visible && !disposed && !prefersReducedMotion && !document.hidden) {
+        animState.current.lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+    if (rootEl) visibilityObserver.observe(rootEl);
 
     const handleWindowMouseMove = (e) => {
       if (!rootEl) return;
@@ -868,7 +878,7 @@ export function RanfurlyHeroSection({
           pointer.smoothY,
           280
         );
-        grad.addColorStop(0, 'rgba(173,67,41,0.055)');
+        grad.addColorStop(0, 'rgba(183,71,42,0.055)');
         grad.addColorStop(0.5, 'rgba(145,56,34,0.02)');
         grad.addColorStop(1, 'rgba(13,13,12,0)');
         ctx.fillStyle = grad;
@@ -889,7 +899,7 @@ export function RanfurlyHeroSection({
       }
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(173,67,41,0.14)';
+      ctx.strokeStyle = 'rgba(183,71,42,0.14)';
       ctx.beginPath();
       for (let x = 0; x <= w; x += step) {
         for (let y = 0; y <= h; y += step) {
@@ -908,7 +918,6 @@ export function RanfurlyHeroSection({
 
     const tick = (now) => {
       const state = animState.current;
-      const dt = Math.min(now - state.lastFrameTime, 100);
       state.lastFrameTime = now;
 
       // 1. Weighted 3D Prism Lerp Tilt
@@ -920,25 +929,30 @@ export function RanfurlyHeroSection({
         )}deg) rotateY(${state.tilt.currentY.toFixed(2)}deg)`;
       }
 
-      // 2. 5-Second Auto-Cycle Progress Bar
-      state.cycleElapsed += dt;
-      if (state.cycleElapsed >= CYCLE_DURATION_MS) {
-        const nextId = (state.activeId + 1) % CAPABILITIES.length;
-        selectPillar(nextId);
-      }
-
       // 3. Draw Blueprint Canvas (when not embedded)
       if (!embedded) {
         drawBlueprintGrid();
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (visible && !document.hidden && !disposed) rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const handleVisibilityChange = () => {
+      cancelAnimationFrame(rafId);
+      if (!document.hidden && visible && !prefersReducedMotion && !disposed) {
+        animState.current.lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    if (!prefersReducedMotion) rafId = requestAnimationFrame(tick);
+    else if (!embedded) drawBlueprintGrid();
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       if (!embedded) {
         window.removeEventListener('mousemove', handleWindowMouseMove);
@@ -1065,14 +1079,14 @@ export function RanfurlyHeroSection({
                   <svg viewBox="0 0 252 252" fill="none">
                     <polygon
                       points="78,12 174,12 240,78 240,174 174,240 78,240 12,174 12,78"
-                      stroke="#ad4329"
+                      stroke="#B7472A"
                       strokeWidth="1.5"
                       strokeDasharray="10 6"
                       opacity="0.8"
                     />
                     <polygon
                       points="84,22 168,22 230,84 230,168 168,230 84,230 22,168 22,84"
-                      stroke="#913822"
+                      stroke="#963820"
                       strokeWidth="1"
                       opacity="0.45"
                     />
@@ -1093,12 +1107,12 @@ export function RanfurlyHeroSection({
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
                     <path d="M24 46H160 M24 92H160 M24 138H160 M46 24V160 M92 24V160 M138 24V160" stroke="rgba(218,120,96,0.12)" strokeWidth="1" />
                     <rect x="16" y="16" width="152" height="152" rx="14" stroke="rgba(145,56,34,0.35)" strokeDasharray="4 4" strokeWidth="1" />
-                    <circle cx="46" cy="46" r="3" fill="#ad4329" />
-                    <circle className="rf-cloud-ping" cx="46" cy="46" r="3" stroke="#ad4329" strokeWidth="1.2" />
-                    <circle cx="138" cy="46" r="3" fill="#913822" />
-                    <circle className="rf-cloud-ping d2" cx="138" cy="46" r="3" stroke="#913822" strokeWidth="1.2" />
-                    <circle cx="92" cy="138" r="3" fill="#ad4329" />
-                    <circle className="rf-cloud-ping d3" cx="92" cy="138" r="3" stroke="#ad4329" strokeWidth="1.2" />
+                    <circle cx="46" cy="46" r="3" fill="#B7472A" />
+                    <circle className="rf-cloud-ping" cx="46" cy="46" r="3" stroke="#B7472A" strokeWidth="1.2" />
+                    <circle cx="138" cy="46" r="3" fill="#963820" />
+                    <circle className="rf-cloud-ping d2" cx="138" cy="46" r="3" stroke="#963820" strokeWidth="1.2" />
+                    <circle cx="92" cy="138" r="3" fill="#B7472A" />
+                    <circle className="rf-cloud-ping d3" cx="92" cy="138" r="3" stroke="#B7472A" strokeWidth="1.2" />
                   </svg>
                 </div>
 
@@ -1114,10 +1128,10 @@ export function RanfurlyHeroSection({
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPillar(1); } }}
                 >
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
-                    <rect x="14" y="14" width="156" height="156" rx="14" stroke="rgba(173,67,41,0.22)" strokeWidth="1" />
-                    <circle className="rf-neural-ring" cx="92" cy="92" r="46" stroke="#ad4329" strokeWidth="1.5" />
-                    <circle className="rf-neural-ring delay" cx="92" cy="92" r="46" stroke="#913822" strokeWidth="1.2" />
-                    <rect x="20" y="62" width="144" height="60" rx="16" fill="rgba(13,13,12,0.9)" stroke="#ad4329" strokeWidth="1.6" />
+                    <rect x="14" y="14" width="156" height="156" rx="14" stroke="rgba(183,71,42,0.22)" strokeWidth="1" />
+                    <circle className="rf-neural-ring" cx="92" cy="92" r="46" stroke="#B7472A" strokeWidth="1.5" />
+                    <circle className="rf-neural-ring delay" cx="92" cy="92" r="46" stroke="#963820" strokeWidth="1.2" />
+                    <rect x="20" y="62" width="144" height="60" rx="16" fill="rgba(13,13,12,0.9)" stroke="#B7472A" strokeWidth="1.6" />
                     <image
                       href="/brand/ranfurly-on-dark.svg"
                       x="27"
@@ -1141,14 +1155,14 @@ export function RanfurlyHeroSection({
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPillar(0); } }}
                 >
                   <svg className="rf-slab-svg" viewBox="0 0 184 184" fill="none">
-                    <rect x="20" y="20" width="144" height="22" rx="6" fill="rgba(173,67,41,0.14)" stroke="rgba(173,67,41,0.4)" strokeWidth="1" />
-                    <circle cx="32" cy="31" r="2.5" fill="#ad4329" />
+                    <rect x="20" y="20" width="144" height="22" rx="6" fill="rgba(183,71,42,0.14)" stroke="rgba(183,71,42,0.4)" strokeWidth="1" />
+                    <circle cx="32" cy="31" r="2.5" fill="#B7472A" />
                     <circle cx="42" cy="31" r="2.5" fill="rgba(245,245,245,0.45)" />
                     <rect x="20" y="52" width="66" height="112" rx="8" fill="rgba(245,245,245,0.05)" stroke="rgba(218,120,96,0.22)" strokeWidth="1" />
-                    <rect x="96" y="52" width="68" height="50" rx="8" fill="rgba(173,67,41,0.09)" stroke="rgba(173,67,41,0.34)" strokeWidth="1" />
+                    <rect x="96" y="52" width="68" height="50" rx="8" fill="rgba(183,71,42,0.09)" stroke="rgba(183,71,42,0.34)" strokeWidth="1" />
                     <rect x="96" y="112" width="68" height="52" rx="8" fill="rgba(245,245,245,0.04)" stroke="rgba(218,120,96,0.18)" strokeWidth="1" />
-                    <circle cx="152" cy="64" r="3" fill="#ad4329" />
-                    <circle cx="74" cy="152" r="3" fill="#913822" />
+                    <circle cx="152" cy="64" r="3" fill="#B7472A" />
+                    <circle cx="74" cy="152" r="3" fill="#963820" />
                   </svg>
                 </div>
               </div>

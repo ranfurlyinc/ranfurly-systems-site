@@ -190,20 +190,24 @@ function Brand() {
 function Header({ home = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
-  const menuCloseTimer = useRef(null)
+  const servicesRef = useRef(null)
+  const servicesTriggerRef = useRef(null)
 
   const closeMenu = () => {
     setMenuOpen(false)
     setServicesOpen(false)
   }
-  const cancelServicesClose = () => window.clearTimeout(menuCloseTimer.current)
-  const scheduleServicesClose = () => {
-    cancelServicesClose()
-    menuCloseTimer.current = window.setTimeout(() => setServicesOpen(false), 250)
-  }
+  useEffect(() => {
+    if (!servicesOpen) return undefined
+    const handleOutsidePress = (event) => {
+      if (!servicesRef.current?.contains(event.target)) setServicesOpen(false)
+    }
+    document.addEventListener('pointerdown', handleOutsidePress)
+    return () => document.removeEventListener('pointerdown', handleOutsidePress)
+  }, [servicesOpen])
 
   return (
-    <header className={`site-header${home ? ' site-header--home' : ''}`} onMouseEnter={cancelServicesClose} onMouseLeave={scheduleServicesClose}>
+    <header className={`site-header${home ? ' site-header--home' : ''}`}>
       {home && <a className="home-skip-link" href="#main-content">Skip to main content</a>}
       <div className="container">
         <nav className="nav" aria-label="Main navigation">
@@ -220,8 +224,8 @@ function Header({ home = false }) {
           </button>
           <div id="primary-navigation" className={`nav__links${menuOpen ? ' nav__links--open' : ''}`}>
             <a href="/" onClick={closeMenu}>Home</a>{' '}
-            <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { cancelServicesClose(); setServicesOpen(true) } }} onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
-              <button className="nav-services__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((open) => !open)}>Services <ChevronDown size={15} aria-hidden="true" /></button>
+            <div className={`nav-services${servicesOpen ? ' nav-services--open' : ''}`} ref={servicesRef} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false) }} onKeyDown={(event) => { if (event.key === 'Escape') { setServicesOpen(false); servicesTriggerRef.current?.focus() } }}>
+              <button className="nav-services__trigger" ref={servicesTriggerRef} type="button" aria-controls="services-mega-menu" aria-expanded={servicesOpen} onClick={() => setServicesOpen((open) => !open)}>Services <ChevronDown size={15} aria-hidden="true" /></button>
               {servicesOpen && <div className="services-menu" id="services-mega-menu">
                 <div className="services-menu__intro"><div><p>Explore our engineering capabilities, from the first product idea to production and ongoing support.</p></div><a href="/services" onClick={() => { setServicesOpen(false); closeMenu() }}>All services <ArrowUpRight size={15} aria-hidden="true" /></a></div>
                 <div className="services-menu__grid">
@@ -252,7 +256,7 @@ function Hero() {
         <div className="hero__content">
           <h1>Engineering the future of <em>business.</em></h1>
           <p className="hero__intro">
-            ranfurly Systems, Inc. partners with businesses to rethink, modernize, and build their digital capabilities. From transforming existing operations and engineering custom software to developing intelligent applications and cloud infrastructure, we turn complex business needs into dependable technology.
+            We build custom software, AI workflows, and cloud infrastructure for growing businesses. Our engineering team helps you modernize operations and take products from idea to launch.
           </p>
           <div className="hero__actions">
             <a className="button" href="/contact">
@@ -358,7 +362,7 @@ function Services() {
               <h3>{card.title}</h3>
               </div>
               <p>{card.description}</p>
-              <a className="service-card__link" href={servicePath(pillar.slug)}>Explore <ArrowRight size={15} aria-hidden="true" /></a>
+              <a className="service-card__link" href={servicePath(pillar.slug)}>Explore {pillar.title} <ArrowRight size={15} aria-hidden="true" /></a>
             </article>
           })}
         </div>
@@ -443,6 +447,9 @@ function Footer({ home = false }) {
             {' '}<a href="/privacy">Privacy Policy</a>
           </nav>
         </div>
+        <div className="footer__wordmark" aria-hidden="true">
+          <img src="/brand/ranfurly-footer-charcoal.svg" alt="" width="1723" height="420" />
+        </div>
       </div>
     </footer>
   )
@@ -516,7 +523,7 @@ function ContactForm() {
           <p>Tell us a little about your project to get started.</p>
         </div>
       </div>
-      <p className="contact-form__expectations">Response SLA for inquiries is one business day. Share your project type and goals below. Request an NDA before discussing confidential details.</p>
+      <p className="contact-form__expectations">We usually respond within one business day. You can request an NDA before sharing confidential details.</p>
       <p className="contact-form__expectations">Before submitting, read our <a className="privacy-link" href="/privacy#notice-at-collection">Notice at Collection</a> and <a className="privacy-link" href="/privacy">Privacy Policy</a>.</p>
       <div className="contact-form__grid">
         <label className="form-field">
@@ -653,6 +660,7 @@ export default function App({ initialPath } = {}) {
   return (
     <>
       <Header home={pathname === '/'} />
+      <div className={pathname === '/' ? 'home-page' : undefined}>
       {isContactPage ? <ContactPage /> : isPrivacyPage ? <PrivacyPage /> : isGuidesPage ? <GuidesIndex /> : guideSlug ? <GuidePage slug={guideSlug} /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main id="main-content" tabIndex={-1}>
           <Hero />
@@ -663,6 +671,7 @@ export default function App({ initialPath } = {}) {
         </main>
       )}
       <Footer home={pathname === '/'} />
+      </div>
     </>
   )
 }
