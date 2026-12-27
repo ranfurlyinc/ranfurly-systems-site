@@ -448,7 +448,7 @@ function Footer({ home = false }) {
           </nav>
         </div>
         <div className="footer__wordmark" aria-hidden="true">
-          <img src="/brand/ranfurly-footer-charcoal.svg" alt="" width="1723" height="420" />
+          <img src="/brand/ranfurly-footer-wordmark.svg" alt="" width="1723" height="376" />
         </div>
       </div>
     </footer>
@@ -660,7 +660,7 @@ export default function App({ initialPath } = {}) {
   return (
     <>
       <Header home={pathname === '/'} />
-      <div className={pathname === '/' ? 'home-page' : undefined}>
+      <div className={pathname === '/' ? 'home-page' : 'inner-page'}>
       {isContactPage ? <ContactPage /> : isPrivacyPage ? <PrivacyPage /> : isGuidesPage ? <GuidesIndex /> : guideSlug ? <GuidePage slug={guideSlug} /> : isAboutPage ? <AboutPage /> : isApproachPage ? <ApproachPage /> : isServicesOverview ? <ServicesOverview /> : serviceSlug ? <ServicePage slug={serviceSlug} /> : pathname !== '/' ? <ServicePage slug="unknown" /> : (
         <main id="main-content" tabIndex={-1}>
           <Hero />

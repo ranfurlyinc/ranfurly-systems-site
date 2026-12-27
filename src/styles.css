@@ -2793,3 +2793,284 @@ h1, h2 {
 }
 /* Keep navigation above the homepage's isolated glass surfaces. */
 .site-header--home { z-index: 60; }
+
+/* Why RanFurly — consistent light surfaces and readable card hierarchy. */
+.home-page #main-content .why {
+  background: transparent;
+  color: var(--charcoal);
+  overflow: visible;
+}
+.home-page #main-content .why__heading {
+  margin-bottom: clamp(20px, 3vw, 34px);
+}
+.home-page #main-content .why__heading-row {
+  align-items: end;
+  gap: 24px;
+}
+.home-page #main-content .why__heading h2 {
+  color: var(--charcoal);
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.1;
+}
+.home-page #main-content .why__heading-row > p {
+  color: #505050;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.home-page #main-content .why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.home-page #main-content .why-card {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid #d9d5d0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(33,33,33,.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.home-page #main-content .why-card--featured {
+  border-color: rgba(183,71,42,.45);
+  background: #fffaf7;
+}
+.home-page #main-content .why-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.home-page #main-content .why-card__icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ecd4cb;
+  border-radius: 12px;
+  background: #f8eae4;
+  color: #963820;
+  box-shadow: none;
+}
+.home-page #main-content .why-card h3 {
+  margin: 0;
+  color: var(--charcoal);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.home-page #main-content .why-card p {
+  margin: 0;
+  color: #505050;
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 900px) {
+  .home-page #main-content .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .home-page #main-content .why-grid { grid-template-columns: 1fr; gap: 12px; }
+  .home-page #main-content .why__heading-row { display: block; }
+  .home-page #main-content .why__heading-row > p { margin: 10px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page #main-content .why-card { transition: none; }
+  .home-page #main-content .why-card:hover { transform: none; }
+}
+
+/* Homepage color consistency */
+.home-page {
+  background-image:
+    linear-gradient(rgba(33,33,33,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33,33,33,.045) 1px, transparent 1px),
+    radial-gradient(ellipse at 95% 4%, rgba(230,167,142,.22), transparent 22%),
+    radial-gradient(ellipse at 5% 72%, rgba(224,224,224,.38), transparent 28%);
+}
+.home-page #main-content {
+  --home-text: #212121;
+  --home-muted: #505050;
+  --home-green: #212121;
+  --home-border: #e0e0e0;
+  color: var(--charcoal);
+}
+.home-page #main-content :is(h1, h2, h3, h4, h1 em, h2 em) {
+  color: var(--charcoal);
+}
+.home-page #main-content :is(.hero__intro, .section-heading > p,
+  .why__heading-row > p, .why-card p, .service-card p,
+  .approach__intro > p, .step p, .engagement-picker__hint,
+  .engagement-detail > p, .engagement-detail__deliverables li,
+  .project-invitation p) {
+  color: #505050;
+}
+.home-page #main-content :is(.service-card, .why-card, .step,
+  .engagement-console, .technology-badge) {
+  color: var(--charcoal);
+  border-color: var(--light-gray);
+}
+.home-page #main-content :is(.service-card__icon, .why-card__icon, .step__number) {
+  background: #f8eae4;
+  color: #963820;
+  border: 1px solid #ecd4cb;
+  box-shadow: none;
+}
+.home-page #main-content .engagement-console { background: #fff; }
+.home-page #main-content .engagement-picker { border-color: var(--light-gray); }
+.home-page #main-content :is(.engagement-picker__prompt, .engagement-detail h3,
+  .engagement-detail__deliverables h4, .engagement-option) {
+  color: var(--charcoal);
+}
+.home-page #main-content .engagement-option--active {
+  background: #f8eae4;
+  border-color: #dfb4a5;
+}
+.home-page #main-content .engagement-option--active::before,
+.home-page #main-content .engagement-detail__deliverables li::before,
+.home-page #main-content .engagement-option--active .engagement-option__indicator {
+  background: var(--orange);
+  color: #fff;
+}
+.home-page #main-content :is(.service-card__link, .engagement-detail__link,
+  .engagement-detail__link svg, .text-link) {
+  color: var(--charcoal);
+}
+.home-page #main-content :is(.service-card__link, .engagement-detail__link,
+  .text-link):hover,
+.home-page #main-content .engagement-detail__link:hover svg {
+  color: var(--orange);
+}
+.home-page #main-content .project-invitation {
+  background: radial-gradient(ellipse at 95% 10%, #f0d3c6, transparent 55%), #e8ded6;
+  border-color: #d8ccc2;
+  box-shadow: 0 8px 24px rgba(33,33,33,.08);
+}
+.home-page #main-content .project-invitation::before,
+.home-page #main-content .project-invitation::after { display: none; }
+.home-page #main-content .button {
+  color: #fff;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.home-page #main-content .button:hover {
+  background: var(--orange-hover);
+  border-color: var(--orange-hover);
+}
+.home-page :where(a, button, select):focus-visible {
+  outline-color: var(--orange);
+}
+
+/* Oversized vector wordmark with a controlled bottom crop. */
+.footer__wordmark {
+  position: relative;
+  padding-top: clamp(24px, 4vw, 58px);
+  border-top: 1px solid var(--light-gray);
+  overflow: hidden;
+}
+.footer__wordmark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(32px, 5vw, 72px);
+  height: 2px;
+  background: var(--orange);
+}
+.footer__wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 -2.5%;
+}
+
+.footer .footer__bottom,
+.footer .footer__links a {
+  font-weight: 700;
+}
+
+/* Extend the homepage theme to interior pages. */
+.inner-page {
+  --grid-size: 52px;
+  background-color: var(--warm-paper);
+  background-image:
+    linear-gradient(rgba(33,33,33,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33,33,33,.045) 1px, transparent 1px),
+    radial-gradient(ellipse at 95% 4%, rgba(230,167,142,.22), transparent 24%);
+  background-size: var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size), 100% 100%;
+  color: var(--charcoal);
+}
+.inner-page > main {
+  background: transparent;
+  color: var(--charcoal);
+}
+.inner-page main :is(.about-hero, .about-team, .about-services, .about-process,
+  .about-why, .about-cta, .quality-deliver, .quality-process, .quality-services) {
+  background: transparent;
+  color: var(--charcoal);
+}
+.inner-page main :is(h1, h2, h3, h4, h1 em, h2 em) {
+  color: var(--charcoal);
+}
+.inner-page main :is(.about-why__intro > p, .about-cta p,
+  .about-cta .eyebrow, .about-why__intro .eyebrow) {
+  color: #505050;
+}
+.inner-page main :is(.services-pillar-card, .service-content-card, .service-subservice,
+  .software-outcome, .cloud-capabilities article, .cloud-services-grid article,
+  .quality-process__grid article, .security-process__grid article,
+  .about-capability, .team-card, .guides-grid article, .guide-cta,
+  .lifecycle-stage, .lifecycle-practice, .lifecycle-detail, .contact-form) {
+  background: linear-gradient(145deg, #fff, #fdfbf9 60%, #eee9e4);
+  border-color: var(--light-gray);
+  box-shadow: 0 4px 16px rgba(33,33,33,.07);
+}
+.inner-page main :is(.software-intro, .ai-hero, .cloud-hero, .security-hero,
+  .quality-hero, .software-stack-visual, .cloud-pipeline, .ai-flow,
+  .cloud-cta, .ai-final-cta, .software-idea-cta, .services-cta,
+  .continuous-engineering, .contact-details) {
+  color: var(--charcoal);
+  background: radial-gradient(ellipse at 95% 0%, #f0d3c6, transparent 48%), #f4eee8;
+  border-color: var(--light-gray);
+}
+.inner-page main :is(.services-cta, .contact-details, .about-cta) :is(p, h2, h3, strong, small),
+.inner-page main :is(.cloud-cta, .ai-final-cta, .software-idea-cta) p {
+  color: #505050;
+}
+.inner-page main :is(.service-card__icon, .services-pillar-card__icon,
+  .about-capability__top i, .software-outcome__icon, .continuous-engineering__icon) {
+  background: #f8eae4;
+  color: #963820;
+  border-color: #ecd4cb;
+}
+.inner-page .button {
+  color: #fff;
+  background: var(--orange);
+  border-color: var(--orange);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.inner-page .button:hover {
+  background: var(--orange-hover);
+  border-color: var(--orange-hover);
+}
+.inner-page :where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--orange);
+}
+.inner-page main :is(.eyebrow > span, .software-stack-visual__dot) {
+  background: var(--orange);
+}
+.inner-page .footer {
+  background: var(--warm-paper);
+  border-color: var(--light-gray);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .inner-page main :is(.services-pillar-card, .service-content-card, .service-subservice,
+    .software-outcome, .about-capability, .team-card, .lifecycle-stage, .contact-form) {
+    background: #fff;
+    border-color: #757575;
+  }
+}
