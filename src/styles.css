@@ -2796,7 +2796,7 @@ h1, h2 {
 
 /* Why RanFurly — consistent light surfaces and readable card hierarchy. */
 .home-page #main-content .why {
-  background: transparent;
+  background: #f5f4f2;
   color: var(--charcoal);
   overflow: visible;
 }
